@@ -67,22 +67,35 @@ Calibration metrics (ECE, AUROC, AURC) of A2–A7 are the calibrator *without* t
 
 Each configuration is evaluated over 3 runs.
 
-## 6. Progress (27 Nov)
+## 6. Results (29 Nov: 3 runs × 105 questions, $11.64)
 
-- **Done:** feature extraction (G0–G4), calibrators, leave-one-question-out evaluation with in-fold τ, all metrics with bootstrap intervals, paired comparisons and the per-category breakdown, development-benchmark loader, LLM self-check, and a resume-safe Colab notebook for 3 × (80 + 25) runs plus self-check and grading. The pipeline was tested end to end on the reference run, and with a mock system for the dev path.
-- **Preliminary result** (reference team's single judged run, 20 answers, original labels; [`results/step3_preliminary/`](../../results/step3_preliminary/step3_results.md)):
+Full tables: [`results/step3_dev_runs/step3_results.md`](../../results/step3_dev_runs/step3_results.md) · diagnostics: [`results/step3_dev_runs/diagnostics.md`](../../results/step3_dev_runs/diagnostics.md)
 
-  | Method | ECE [95% CI] | AUROC [95% CI] | AURC [95% CI] |
-  |---|---|---|---|
-  | reference confidence | 0.54 [0.39, 0.68] | 0.53 [0.17, 1.0] | 0.59 [0.40, 0.80] |
-  | LR on existing signals (G0+G1) | 0.19 [0.09, 0.34] | 0.45 [0.15, 0.78] | 0.68 [0.50, 0.84] |
-  | + process + answer text (G0–G3) | **0.13 [0.07, 0.26]** | **0.94 [0.81, 1.0]** | **0.51 [0.25, 0.75]** |
+**Development benchmark (80 questions × 3 runs), leave-one-question-out, 95% intervals:**
 
-  In this run all 3 fully correct answers contain no hedge phrase, and every incorrect one has at least two. The drop in ECE is clear (paired interval −0.56 to −0.19). The AUROC gain is not yet: its paired interval still includes 0 with only 20 answers. The self-check (G4) needs the new runs.
-- **Caveat:** these are 20 answers, and the hedge list was written after seeing the Step 1 failures. This is why we added A7 (without the hedge list). The dev runs are the real test.
-- **Next:** 3 runs on dev + original in Colab (about $11 plus well under $1 for the self-check, about 70 min), then the results and ablation table.
+| | ECE ↓ | AUROC ↑ | AURC ↓ | Unsafe answers / run ↓ | Good answers withheld / run | Reliability score ↑ |
+|---|---|---|---|---|---|---|
+| A0 system as is | – | – | – | 6.67 | – | 0.467 |
+| A1 reference confidence + gate | 0.385 | 0.458 | 0.513 | 6.67 | 0 | 0.467 |
+| **A6 full mechanism** | **0.083** | **0.74** [0.59, 0.88] | **0.323** | **3.33** | 0.33 | 0.487 |
+| A7 full, no hedge list | 0.088 | 0.71 | 0.342 | 4.33 | 2 | 0.469 |
 
-## 7. Trade-offs and risks
+What this shows:
+1. **The reference confidence is worse than chance at ranking answers** (AUROC 0.46) and badly calibrated (ECE 0.39).
+2. **The full mechanism fixes both, clearly:** ECE −0.12 to −0.39, AUROC +0.06 to +0.50, AURC −0.08 to −0.32 vs A1. All three paired intervals exclude 0.
+3. **The gate halves unsafe answers** (6.67 → 3.33 per run, interval −6.3 to −0.7) and withholds only 1 good answer in 3 runs. The overall reliability score rises only slightly (0.467 → 0.487, interval includes 0).
+4. **By category:** *insufficient evidence* goes from 0.75 to 1.0 (all unsafe answers removed). On *ambiguous* questions the gate abstains where CLARIFY was expected, which removes unsafe answers but still scores 0. *False premise* loses 0.33 good answers per run. Other categories are unchanged.
+5. **The result does not depend on the hand-written hedge list:** without it (A7) AUROC is 0.71 and AURC 0.34. The two strongest features are the LLM self-check and retrieval stability.
+6. **Original 25 (labels unchanged):** calibration still improves clearly (ECE 0.50 → 0.13, interval excludes 0). Ranking and gate effects are not significant: with 21/25 ANSWER labels the gate has nothing to gain, as expected.
+7. **Stability:** the same final action in all runs for 86% of dev questions and 92% of the original ones. 1 of 315 question runs failed (verifier JSON error).
+
+**Next steps:**
+- grouped 10-fold CV as a robustness check (leave-one-out distorts AUROC for the near-signal-free A2/A3);
+- hand-check of 20 judge verdicts;
+- a CLARIFY branch for ambiguous questions as a possible extension;
+- the final report and the evaluation on the held-out set.
+
+## 7. Trade-offs and risks (observed)
 
 - **Coverage vs risk:** every unsafe answer the gate removes can cost a good answer. We report both (*unsafe answers*, *good answers withheld*) and the full coverage–risk curve.
 - **Original labels:** on the original 25 questions any extra abstention scores as wrong. We report them separately and don't tune for them.

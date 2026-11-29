@@ -26,7 +26,7 @@ Indexes, API keys and large files are **not** in git. Indexes come from the shar
 | 1 · Reproduction run | Done: 25 questions, 21/25 actions match | [`docs/audit/reproduction_note.md`](docs/audit/reproduction_note.md), [`results/20261117_colab_full_run/`](results/20261117_colab_full_run/README.md) |
 | 2 · Benchmark | Final: 10 self-validated cases, emailed to the instructor by Mon 23 Nov | [`benchmark/G02_benchmark.xlsx`](benchmark/G02_benchmark.xlsx), [`docs/benchmark/`](docs/benchmark/README.md) |
 | 2 · Coverage gaps | Documented separately | [`docs/benchmark/coverage_gaps.md`](docs/benchmark/coverage_gaps.md) |
-| 3 · Improvement | Track A (confidence calibration): mechanism built and tested; dev-benchmark runs next | [`docs/step3/design.md`](docs/step3/design.md), [`notebooks/02_step3_runs.ipynb`](notebooks/02_step3_runs.ipynb), [`benchmark/dev/`](benchmark/dev/) |
+| 3 · Improvement | Track A done on dev set: ECE 0.39 → 0.08, AUROC 0.46 → 0.74, unsafe answers halved (3 runs) | [`docs/step3/design.md`](docs/step3/design.md), [`results/step3_dev_runs/`](results/step3_dev_runs/step3_results.md), [`notebooks/02_step3_runs.ipynb`](notebooks/02_step3_runs.ipynb) |
 
 ## Getting started (Colab)
 1. In Drive, add a shortcut to `RAG_Project_Artifact` in **My Drive**.
@@ -46,7 +46,7 @@ Indexes, API keys and large files are **not** in git. Indexes come from the shar
 | Validation of benchmark cases (draft 006–014) | Hanieh Jebeli | Done |
 | Validation of benchmark cases (draft 001–005), final selection of 10 | Divya Shori | Done |
 | Improvement track one-pager (Track A vs B) for Q&A 3 | Hanieh Jebeli | Done (Track A: confidence calibration, `docs/reports/G02_Step3_track_onepager.pdf`) |
-| Step 3 mechanism: calibrator, abstention gate, evaluation code, run notebook, design doc | Divya Shori | Built and tested; dev runs pending |
+| Step 3 mechanism: calibrator, abstention gate, evaluation code, run notebook, design doc | Divya Shori | Done: 3 runs on dev + original, results in `results/step3_dev_runs/` |
 
 
 ## Milestones
