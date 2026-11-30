@@ -11,11 +11,12 @@ The reference system gives every answer a confidence score, but that score is al
 | In plain words | Before | After |
 |---|---|---|
 | Is the confidence honest? (calibration error, lower = better) | 0.39 | **0.08** |
-| Does a higher confidence mean a better answer? (AUROC: 0.5 = coin flip, 1 = perfect) | 0.46 (worse than a coin flip) | **0.74** |
+| Does a higher confidence mean a better answer? (AUROC: 0.5 = coin flip, 1 = perfect) | 0.46 (no better than chance) | **0.74** |
 | Answers given where the system should have said "I don't know" or asked back (per run) | 6.7 | **3.3** |
 | Good answers wrongly held back (per run) | – | 0.3 |
 
 - These differences are **real, not luck**: we checked with 95% intervals over questions.
+- **Where the gain comes from:** making the confidence *honest* (low calibration error) is easy: simply rescaling the old score already does it, but then every answer gets almost the same score. Our new signals add what rescaling can't: the confidence now **sorts good answers from bad ones** (0.46 → 0.74). Say it this way on the slides.
 - It works **best on "insufficient evidence" questions**: all bad answers there are gone.
 - The **most useful signals** are:
   - a short extra AI check, "does this answer actually answer the question?";
@@ -52,7 +53,7 @@ The reference system gives every answer a confidence score, but that score is al
 | Push and merge the Step 3 branch (pull request `divya/step3-calibration` → `main`) | Divya (review: Hanieh) | Mon 1 Dec |
 | **Judge check:** for 20 answers, write your own verdict (correct / partially correct / incorrect) in `judge_check_FOR_FARANAK.csv`. Use only the question, the reference answer and the system answer. Open the key file only afterwards, to compare. | Faranak | Tue 2 Dec |
 | Slides for the 3 Dec Q&A: mechanism, results, trade-offs, ablation | Divya + Hanieh | Tue 2 Dec |
-| Robustness check: same analysis with grouped 10-fold instead of leave-one-question-out (one function in `calibrate.py`) | Hanieh | before final report |
+| Robustness check: 10-fold cross-validation with folds **and** bootstrap grouped by `family_id` (5 families cover 18/80 dev questions) | Hanieh | before final report |
 | Possible extension: on ambiguous questions, ask a clarifying question instead of abstaining | team decision after 3 Dec | – |
 | Final report: analyses, results, limitations, reflection, decision traces, **individual contributions**, **AI-tool-use statement** (`docs/ai_use_log.md`) | all | **23 Dec (ILIAS)** |
 

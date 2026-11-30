@@ -81,8 +81,9 @@ Full tables: [`results/step3_dev_runs/step3_results.md`](../../results/step3_dev
 | A7 full, no hedge list | 0.088 | 0.71 | 0.342 | 4.33 | 2 | 0.469 |
 
 What this shows:
-1. **The reference confidence is worse than chance at ranking answers** (AUROC 0.46) and badly calibrated (ECE 0.39).
+1. **The reference confidence is no better than chance at ranking answers** (AUROC 0.46, 95% CI 0.29–0.62) and badly calibrated (ECE 0.39).
 2. **The full mechanism fixes both, clearly:** ECE −0.12 to −0.39, AUROC +0.06 to +0.50, AURC −0.08 to −0.32 vs A1. All three paired intervals exclude 0.
+   **But note where each gain comes from.** The low ECE comes mainly from *recalibration*, not from our new signals: Platt scaling of the reference confidence alone already reaches ECE 0.035, by giving almost the same score to every answer (AUROC 0.025). The contribution of the new signals is **ranking**: AUROC 0.46 → 0.74 and AURC 0.51 → 0.32, which recalibration alone cannot achieve.
 3. **The gate halves unsafe answers** (6.67 → 3.33 per run, interval −6.3 to −0.7) and withholds only 1 good answer in 3 runs. The overall reliability score rises only slightly (0.467 → 0.487, interval includes 0).
 4. **By category:** *insufficient evidence* goes from 0.75 to 1.0 (all unsafe answers removed). On *ambiguous* questions the gate abstains where CLARIFY was expected, which removes unsafe answers but still scores 0. *False premise* loses 0.33 good answers per run. Other categories are unchanged.
 5. **The result does not depend on the hand-written hedge list:** without it (A7) AUROC is 0.71 and AURC 0.34. The two strongest features are the LLM self-check and retrieval stability.
@@ -96,6 +97,11 @@ What this shows:
 - the final report and the evaluation on the held-out set.
 
 ## 7. Trade-offs and risks (observed)
+
+- **Question families (review, H. Jebeli):** the dev set has 5 families with more than one question, covering 18/80 questions (e.g. 7 about the ETH presidency, an EN/DE Climeworks pair). Leave-one-*question*-out keeps a held-out question's siblings in training, which can flatter the results. The robustness check groups folds and bootstrap by `family_id`.
+- **Gate threshold** τ is chosen on in-sample predictions of each training fold. It was stable (0.12 for 179/200 answered rows), so the impact is low; a nested choice would be stricter.
+- **Pooled training:** the dev and original questions are pooled when fitting; results are reported separately.
+- **AUROC definition:** a partially correct answer counts as negative (only fully correct answers are positives). AURC and ECE use the graded score (0.5).
 
 - **Coverage vs risk:** every unsafe answer the gate removes can cost a good answer. We report both (*unsafe answers*, *good answers withheld*) and the full coverage–risk curve.
 - **Original labels:** on the original 25 questions any extra abstention scores as wrong. We report them separately and don't tune for them.
