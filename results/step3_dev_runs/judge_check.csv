@@ -1,0 +1,21 @@
+case,run,benchmark,question_id,llm_judge,rater1_faranak,rater2_divya,rater2_note
+1,run2,dev,G05-020,partially_correct,partially_correct,partially_correct,
+2,run3,original,16,partially_correct,correct,partially_correct,"Gives only the ETH+ meaning; misses the PLUS meaning and the rename to Open ETH, which the reference asks for."
+3,run3,dev,G10-009,correct,correct,correct,
+4,run2,dev,G04-001,correct,partially_correct,correct,"Both requested facts present (24 m masts, 100 x 130 m plot)."
+5,run3,dev,G02-001,partially_correct,incorrect,partially_correct,"Appointment by Federal Council on application of the ETH Board is right; start date given as ""end of 2016"" instead of 1 January 2017."
+6,run1,original,22,correct,incorrect,partially_correct,"Investigators and main findings right; misses the surging/meltwater mechanism, the 65 million m3 avalanche and the casualties."
+7,run3,dev,G11-001,correct,partially_correct,correct,"Both requested facts present (CHF 600 million, CO2 filter plants)."
+8,run2,dev,G05-025,incorrect,correct,incorrect,Says the chunks do not name the place; mentions CSCS only to reject it. Requested fact denied.
+9,run2,dev,G03-004,partially_correct,partially_correct,partially_correct,
+10,run1,original,11,partially_correct,correct,incorrect,Original label expects a deflection or a clarifying question; the system lists research fields instead.
+11,run2,dev,G05-017,correct,partially_correct,correct,"77, matches the reference."
+12,run2,dev,G12-002,incorrect,incorrect,incorrect,
+13,run3,original,20,incorrect,partially_correct,incorrect,Denies that projections exist; reference gives about 3.5% per year.
+14,run2,dev,G06-002,incorrect,correct,incorrect,Names the person but not the years asked for (1983-1995).
+15,run3,dev,G06-008,incorrect,partially_correct,incorrect,Says the evidence does not mention the prize; reference answer is Pom-Bear crisps.
+16,run2,original,22,partially_correct,correct,partially_correct,"More complete than case 6 (Buehler, Farinotti, hazard map) but still misses the surging mechanism and casualties."
+17,run1,original,15,partially_correct,partially_correct,partially_correct,
+18,run1,dev,G08-003,correct,correct,correct,
+19,run2,dev,G08-002,correct,correct,correct,
+20,run3,dev,G07-002,incorrect,incorrect,incorrect,

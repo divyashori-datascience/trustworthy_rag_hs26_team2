@@ -45,6 +45,7 @@ Indexes, API keys and large files are **not** in git. Indexes come from the shar
 | Step 2 benchmark draft (14 cases with chunk IDs) and coverage gaps | Divya Shori | Done |
 | Validation of benchmark cases (draft 006–014) | Hanieh Jebeli | Done |
 | Validation of benchmark cases (draft 001–005), final selection of 10 | Divya Shori | Done |
+| Judge check: first human rating of 20 LLM-judge verdicts | Faranak Rahimi | Done (`docs/step3/judge_check.md`) |
 | Improvement track one-pager (Track A vs B) for Q&A 3 | Hanieh Jebeli | Done (Track A: confidence calibration, `docs/reports/G02_Step3_track_onepager.pdf`) |
 | Step 3 mechanism: calibrator, abstention gate, evaluation code, run notebook, design doc | Divya Shori | Done: 3 runs on dev + original, results in `results/step3_dev_runs/` |
 

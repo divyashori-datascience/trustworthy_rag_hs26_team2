@@ -92,7 +92,7 @@ What this shows:
 
 **Next steps:**
 - grouped 10-fold CV as a robustness check (leave-one-out distorts AUROC for the near-signal-free A2/A3);
-- hand-check of 20 judge verdicts;
+- hand-check of 20 judge verdicts (done, draft: `docs/step3/judge_check.md`);
 - a CLARIFY branch for ambiguous questions as a possible extension;
 - the final report and the evaluation on the held-out set.
 
@@ -106,7 +106,7 @@ What this shows:
 - **Coverage vs risk:** every unsafe answer the gate removes can cost a good answer. We report both (*unsafe answers*, *good answers withheld*) and the full coverage–risk curve.
 - **Original labels:** on the original 25 questions any extra abstention scores as wrong. We report them separately and don't tune for them.
 - **Small data:** about 80 questions × 3 runs, and runs of the same question are not independent, hence grouped folds. We keep the model small: logistic regression, about 19 features.
-- **Judge noise:** correctness comes from the reference LLM judge prompt. We hand-check a sample of verdicts.
+- **Judge noise:** correctness comes from the reference LLM judge prompt. Spot check of 20 verdicts (`docs/step3/judge_check.md`): with a rubric, the judge agrees with the adjudicated label on 10 of the 12 disputed cases. A blind first rating without a rubric agreed on only 8/20 (κ 0.09), mostly because answers that deny the fact were read as acceptable. The judge also grades near-identical answers differently (cases 6 and 16), so the outcome labels are noisy.
 - **Hedge features can be gamed, and are tuned to what we saw:** an answer can be wrong without hedging. That is why G3 is one rung of the ablation, and A7 tests the mechanism without it.
 - **Self-check cost and latency:** one extra Haiku call per answer, roughly $0.001 and about 1 s. We report it in the efficiency numbers.
 - **The gate abstains; it does not repair:** answer quality itself doesn't improve.
