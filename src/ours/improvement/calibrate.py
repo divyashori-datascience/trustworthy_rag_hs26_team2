@@ -66,18 +66,33 @@ def _best_tau(rows, p):
     return best
 
 
-def loqo(rows: list[dict], method: str) -> dict:
+def _folds(rows, answered, cv, k=10, seed=0):
+    """Test folds as lists of row indices.
+
+    cv="question": one fold per question (all runs of it), i.e. leave-one-question-out.
+    cv="family10": questions on the same story (family_id) always stay in the same fold;
+    families are shuffled once and spread over k folds.
+    """
+    if cv == "question":
+        keys = sorted({rows[i]["qid"] for i in answered})
+        return [[i for i in answered if rows[i]["qid"] == q] for q in keys]
+    fams = sorted({rows[i]["family"] for i in answered})
+    order = np.random.default_rng(seed).permutation(len(fams))
+    fold_of = {fams[j]: n % k for n, j in enumerate(order)}
+    return [f for f in ([i for i in answered if fold_of[rows[i]["family"]] == f] for f in range(k)) if f]
+
+
+def out_of_fold(rows: list[dict], method: str, cv: str = "question") -> dict:
     """Out-of-fold confidence and gate threshold for every ANSWERED row.
 
-    rows: dicts with keys qid, feats, out (from outcomes.outcome), y (graded or None).
+    rows: dicts with keys qid, family, feats, out (from outcomes.outcome), y (graded or None).
     Returns {row_index: (p, tau)}.
     """
     answered = [i for i, r in enumerate(rows) if r["out"]["action"] == "answer"]
-    qids = sorted({rows[i]["qid"] for i in answered})
     res = {}
-    for q in qids:
-        test_idx = [i for i in answered if rows[i]["qid"] == q]
-        train_all = [i for i in answered if rows[i]["qid"] != q]
+    for test_idx in _folds(rows, answered, cv):
+        held = set(test_idx)
+        train_all = [i for i in answered if i not in held]
         train_fit = [rows[i] for i in train_all if rows[i]["y"] is not None]
         test = [rows[i] for i in test_idx]
         p_test = _fit_predict(method, train_fit, test)
@@ -87,3 +102,8 @@ def loqo(rows: list[dict], method: str) -> dict:
         for i, p in zip(test_idx, p_test):
             res[i] = (float(p), tau)
     return res
+
+
+def loqo(rows: list[dict], method: str) -> dict:
+    """Leave-one-question-out (the main evaluation)."""
+    return out_of_fold(rows, method, "question")

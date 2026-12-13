@@ -47,19 +47,20 @@ def load_rows(run_dirs, benches=("dev", "original")) -> list[dict]:
                     continue
                 t = json.loads(tp.read_text(encoding="utf-8"))
                 o = outcome(it, t, judg.get(it["id"]))
-                rows.append({"run": run.name, "bench": b, "qid": f"{b}:{it['id']}", "item": it,
+                rows.append({"run": run.name, "bench": b, "qid": f"{b}:{it['id']}",
+                             "family": f"{b}:{it.get('family', it['id'])}", "item": it,
                              "category": it["category"], "feats": features(t, sc.get(it["id"])),
                              "out": o, "y": o["y"], "has_selfcheck": bool(sc)})
     return rows
 
 
 # ---------------------------------------------------------------- per-row results
-def row_results(rows, method):
+def row_results(rows, method, cv="question"):
     """Per row: final action/score after the gate, and (p, y) for graded answers."""
     if method == "as_is":
         pred = {}
     else:
-        pred = calibrate.loqo(rows, method)
+        pred = calibrate.out_of_fold(rows, method, cv)
     res = []
     for i, r in enumerate(rows):
         o, acc = r["out"], r["item"]["acceptable"]
@@ -94,11 +95,11 @@ def _stats(rr, idx, n_runs):
     }
 
 
-def _bootstrap(rows, rr, rr_bases, idx, n_runs, rng):
-    """95% CIs over questions, and paired differences to the reference configurations."""
+def _bootstrap(rows, rr, rr_bases, idx, n_runs, rng, unit="qid"):
+    """95% CIs over questions (or question families), and paired differences to the references."""
     by_q = defaultdict(list)
     for i in idx:
-        by_q[rows[i]["qid"]].append(i)
+        by_q[rows[i][unit]].append(i)
     qs = list(by_q)
     keys = ("ece", "auroc", "aurc", "reliability_score", "unsafe_per_run")
     samples = defaultdict(list)
@@ -118,12 +119,15 @@ def _bootstrap(rows, rr, rr_bases, idx, n_runs, rng):
     return ci, dci
 
 
-def evaluate(rows, methods=None, seed=0) -> dict:
+def evaluate(rows, methods=None, seed=0, cv="question") -> dict:
+    """cv: "question" = leave-one-question-out (main results);
+    "family10" = 10 folds grouped by question family, bootstrap over families (robustness)."""
     methods = methods or (["as_is"] + calibrate.METHODS)
+    unit = "family" if cv.startswith("family") else "qid"
     if not any(r["has_selfcheck"] for r in rows):
         methods = [m for m in methods if m not in ("lr_G4", "lr_noHedge")]
     n_runs = len({r["run"] for r in rows})
-    rr_all = {m: row_results(rows, m) for m in methods}
+    rr_all = {m: row_results(rows, m, cv) for m in methods}
     out = {}
     for b in sorted({r["bench"] for r in rows}):
         idx = [i for i, r in enumerate(rows) if r["bench"] == b]
@@ -131,9 +135,9 @@ def evaluate(rows, methods=None, seed=0) -> dict:
         for m in methods:
             s = {k: (round(v, 3) if isinstance(v, float) else v) for k, v in _stats(rr_all[m], idx, n_runs).items()}
             bases = {k: rr_all[k] for k in ("as_is", "baseline") if k in rr_all and k != m}
-            ci, dci = _bootstrap(rows, rr_all[m], bases, idx, n_runs, np.random.default_rng(seed))
+            ci, dci = _bootstrap(rows, rr_all[m], bases, idx, n_runs, np.random.default_rng(seed), unit)
             out[b][m] = {**s, "ci95": ci, "diff_ci95": dci}
-    return {"methods": methods, "n_runs": n_runs, "by_bench": out,
+    return {"methods": methods, "n_runs": n_runs, "cv": cv, "by_bench": out,
             "by_category": by_category(rows, rr_all)}
 
 
@@ -179,7 +183,9 @@ LABEL = {"as_is": "A0 · as is (no gate)", "baseline": "A1 · reference confiden
 
 
 def to_markdown(res: dict, agreement: dict) -> str:
-    L = [f"# Step 3 results ({res['n_runs']} run(s), leave-one-question-out, 95% bootstrap CIs over questions)", ""]
+    cvname = {"question": "leave-one-question-out, 95% bootstrap CIs over questions",
+              "family10": "10-fold CV grouped by question family, 95% bootstrap CIs over families"}[res.get("cv", "question")]
+    L = [f"# Step 3 results ({res['n_runs']} run(s), {cvname})", ""]
     for b in [b for b in ("dev", "original") if b in res["by_bench"]]:
         R = res["by_bench"][b]
         L += [f"## {b} benchmark" + (" (original labels, unchanged)" if b == "original" else ""), "",
@@ -243,10 +249,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("runs", nargs="+")
     ap.add_argument("--out", default="results/step3")
+    ap.add_argument("--cv", default="question", choices=["question", "family10"])
     args = ap.parse_args()
     out = pathlib.Path(args.out); out.mkdir(parents=True, exist_ok=True)
     rows = load_rows(args.runs)
-    res = evaluate(rows)
+    res = evaluate(rows, cv=args.cv)
     agr = run_agreement(rows)
     (out / "step3_metrics.json").write_text(json.dumps({"results": res, "agreement": agr}, indent=1))
     md = to_markdown(res, agr)

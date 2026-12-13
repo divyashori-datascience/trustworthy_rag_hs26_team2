@@ -1,7 +1,8 @@
 """Load the benchmarks used in Step 3 into one common format.
 
 Each item is a dict with:
-    id, question, category, expected (primary final outcome),
+    id, question, category, family (questions on the same story share one),
+    expected (primary final outcome),
     acceptable (set of acceptable final outcomes, lower case),
     reference (gold / reference answer or None)
 
@@ -43,6 +44,7 @@ def load_dev(path=None) -> list[dict]:
             "question": r["question"],
             "category": r["category"],
             "group": r["group_id"],
+            "family": r.get("family_id") or r["case_id"],
             "expected": r["expected_final_outcome"].lower(),
             "acceptable": acc,
             "reference": _clean_ref(r.get("reference_answer")),
@@ -62,6 +64,7 @@ def load_original(path=None) -> list[dict]:
             "question": L["question"],
             "category": "original",
             "group": "original",
+            "family": f"Q{qid}",
             "expected": exp,
             "acceptable": {exp},
             "reference": L.get("gold_answer"),
