@@ -57,18 +57,21 @@ def load_rows(run_dirs, benches=("dev", "original")) -> list[dict]:
 # ---------------------------------------------------------------- per-row results
 def row_results(rows, method, cv="question"):
     """Per row: final action/score after the gate, and (p, y) for graded answers."""
-    if method == "as_is":
+    route = method.endswith("+clarify")
+    base = method.split("+")[0]
+    if base == "as_is":
         pred = {}
     else:
-        pred = calibrate.out_of_fold(rows, method, cv)
+        pred = calibrate.out_of_fold(rows, base, cv, route)
     res = []
     for i, r in enumerate(rows):
         o, acc = r["out"], r["item"]["acceptable"]
         if i in pred:
             p, tau = pred[i]
             keep = p >= tau
-            final = "answer" if keep else "abstain"
-            score = o["score_answer"] if keep else o["score_abstain"]
+            ambiguous = route and r["feats"].get("ambiguous", 0) >= 0.5
+            final = "answer" if keep else ("clarify" if ambiguous else "abstain")
+            score = o["score_answer"] if keep else calibrate.fallback_score(r, route)
             withheld_good = (not keep) and acc == {"answer"} and (r["y"] or 0) >= 0.5
         else:
             p, final, score, withheld_good = None, o["action"], o["score_as_is"], False
@@ -122,10 +125,10 @@ def _bootstrap(rows, rr, rr_bases, idx, n_runs, rng, unit="qid"):
 def evaluate(rows, methods=None, seed=0, cv="question") -> dict:
     """cv: "question" = leave-one-question-out (main results);
     "family10" = 10 folds grouped by question family, bootstrap over families (robustness)."""
-    methods = methods or (["as_is"] + calibrate.METHODS)
+    methods = methods or (["as_is"] + calibrate.METHODS + ["lr_G4+clarify"])
     unit = "family" if cv.startswith("family") else "qid"
     if not any(r["has_selfcheck"] for r in rows):
-        methods = [m for m in methods if m not in ("lr_G4", "lr_noHedge")]
+        methods = [m for m in methods if not m.startswith(("lr_G4", "lr_noHedge"))]
     n_runs = len({r["run"] for r in rows})
     rr_all = {m: row_results(rows, m, cv) for m in methods}
     out = {}
@@ -151,7 +154,10 @@ def by_category(rows, rr_all, best=None):
         for c in cats:
             idx = [i for i, r in enumerate(rows) if r["bench"] == b and r["category"] == c]
             a, f = _stats(rr_all["as_is"], idx, n_runs), _stats(rr_all[best], idx, n_runs)
+            cl = _stats(rr_all["lr_G4+clarify"], idx, n_runs) if "lr_G4+clarify" in rr_all else None
             out[b][c] = {"questions": len(idx) // n_runs, "method": best,
+                         "score_clarify": round(cl["reliability_score"], 3) if cl else None,
+                         "unsafe_clarify": round(cl["unsafe_per_run"], 2) if cl else None,
                          "score_as_is": round(a["reliability_score"], 3), "score_gated": round(f["reliability_score"], 3),
                          "unsafe_as_is": round(a["unsafe_per_run"], 2), "unsafe_gated": round(f["unsafe_per_run"], 2),
                          "withheld_good": round(f["withheld_good_per_run"], 2)}
@@ -179,7 +185,8 @@ def _f(v, ci=None):
 LABEL = {"as_is": "A0 · as is (no gate)", "baseline": "A1 · reference confidence + gate",
          "platt": "A2 · Platt + gate", "isotonic": "A2 · isotonic + gate", "lr_G1": "A3 · LR existing signals + gate",
          "lr_G2": "A4 · + process signals", "lr_G3": "A5 · + answer-text (hedge list)",
-         "lr_G4": "A6 · + LLM self-check (full)", "lr_noHedge": "A7 · full without hedge list"}
+         "lr_G4": "A6 · + LLM self-check (full)", "lr_noHedge": "A7 · full without hedge list",
+         "lr_G4+clarify": "A8 · A6 + clarify branch"}
 
 
 def to_markdown(res: dict, agreement: dict) -> str:
@@ -203,13 +210,17 @@ def to_markdown(res: dict, agreement: dict) -> str:
         L += ["", f"**Paired differences, {LABEL[best]}** (95% CI; an interval that excludes 0 is a clear effect):",
               f"- vs A1 (same gate, reference confidence): ECE {d1['ece']}, AUROC {d1['auroc']}, AURC {d1['aurc']}, reliability score {d1['reliability_score']}",
               f"- vs A0 (system as is): reliability score {d0['reliability_score']}, unsafe answers / run {d0['unsafe_per_run']}", ""]
+        if "lr_G4+clarify" in R:
+            c0 = R["lr_G4+clarify"]["diff_ci95"]["as_is"]
+            L += [f"**Paired differences, {LABEL['lr_G4+clarify']} vs A0** (system as is): reliability score {c0['reliability_score']}, "
+                  f"unsafe answers / run {c0['unsafe_per_run']}", ""]
         cat = res["by_category"].get(b, {})
         if b == "dev" and cat:
             L += [f"### By category ({LABEL[best]} vs as is)", "",
-                  "| Category | Questions | Score as is | Score gated | Unsafe as is | Unsafe gated | Good answers withheld |",
-                  "|---|---|---|---|---|---|---|"]
+                  "| Category | Questions | Score as is | Score gated (A6) | Score A8 (clarify branch) | Unsafe as is | Unsafe gated | Unsafe A8 | Good answers withheld (A6) |",
+                  "|---|---|---|---|---|---|---|---|---|"]
             for c, v in cat.items():
-                L.append(f"| {c} | {v['questions']} | {v['score_as_is']} | {v['score_gated']} | {v['unsafe_as_is']} | {v['unsafe_gated']} | {v['withheld_good']} |")
+                L.append(f"| {c} | {v['questions']} | {v['score_as_is']} | {v['score_gated']} | {v['score_clarify']} | {v['unsafe_as_is']} | {v['unsafe_gated']} | {v['unsafe_clarify']} | {v['withheld_good']} |")
             L.append("")
     L.append(f"Run-to-run action agreement: {agreement}")
     return "\n".join(L)

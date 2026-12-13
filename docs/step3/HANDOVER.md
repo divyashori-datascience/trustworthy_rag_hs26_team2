@@ -55,8 +55,8 @@ The reference system gives every answer a confidence score, but that score is al
 | Second rating of the 12 disputed judge-check cases (`judge_check.csv`, column `rater2_divya`) | Divya | Done 13 Dec |
 | Slides for the 3 Dec Q&A: mechanism, results, trade-offs, ablation | Hanieh | Done 2 Dec |
 | Robustness check: 10-fold cross-validation with folds **and** bootstrap grouped by `family_id` (`results/step3_dev_runs/robustness_family10.md`) | Divya | Done 13 Dec |
-| Possible extension: on ambiguous questions, ask a clarifying question instead of abstaining | team decision after 3 Dec | – |
-| Final report: analyses, results, limitations, reflection, decision traces, **individual contributions**, **AI-tool-use statement** (`docs/ai_use_log.md`) | all; outline in `docs/reports/final_report_outline.md` | **23 Dec (ILIAS)** |
+| Extension: clarify branch for ambiguous questions (A8). Tried 13 Dec, does not help, because the profiler rarely flags ambiguity (`results/step3_dev_runs/clarify_branch.md`) | Divya | Done 13 Dec |
+| Final report: draft in `docs/reports/G02_Final_report_DRAFT.pdf` (source `docs/reports/final/report.md`). Team review, then fill in individual contributions and the AI-tool-use statement | all | **23 Dec (ILIAS)** |
 
 ## Words you'll see
 

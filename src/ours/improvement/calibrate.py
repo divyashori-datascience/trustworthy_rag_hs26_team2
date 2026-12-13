@@ -13,6 +13,11 @@ Methods (the ablation ladder):
     lr_G3      + G3 (answer-text signals, hand-written hedge list)
     lr_G4      + G4 (LLM self-check)                      <- full mechanism
     lr_noHedge G0+G1+G2+G4, i.e. full mechanism WITHOUT the hand-written hedge list
+
+Gate routing (A8, "clarify branch"): with route=True, an answer the gate stops becomes
+CLARIFY instead of ABSTAIN when the reference profiler flagged the question as ambiguous
+(feature "ambiguous", already in every trace). The threshold is then chosen for this
+routed policy, inside the fold as before.
 """
 from __future__ import annotations
 
@@ -54,10 +59,17 @@ def _fit_predict(method, train, test):
     return model.predict_proba(_X(test, cols))[:, 1]
 
 
-def _best_tau(rows, p):
+def fallback_score(r, route=False):
+    """Value of the row if the gate stops the answer: abstain, or clarify when routed."""
+    if route and r["feats"].get("ambiguous", 0) >= 0.5:
+        return r["out"]["score_clarify"]
+    return r["out"]["score_abstain"]
+
+
+def _best_tau(rows, p, route=False):
     """Threshold that maximises the mean end-to-end score on these answered rows."""
     sa = np.array([r["out"]["score_answer"] for r in rows])
-    sb = np.array([r["out"]["score_abstain"] for r in rows])
+    sb = np.array([fallback_score(r, route) for r in rows])
     best, best_val = 0.0, -1.0
     for tau in TAU_GRID:
         val = np.where(p >= tau, sa, sb).mean()
@@ -82,7 +94,7 @@ def _folds(rows, answered, cv, k=10, seed=0):
     return [f for f in ([i for i in answered if fold_of[rows[i]["family"]] == f] for f in range(k)) if f]
 
 
-def out_of_fold(rows: list[dict], method: str, cv: str = "question") -> dict:
+def out_of_fold(rows: list[dict], method: str, cv: str = "question", route: bool = False) -> dict:
     """Out-of-fold confidence and gate threshold for every ANSWERED row.
 
     rows: dicts with keys qid, family, feats, out (from outcomes.outcome), y (graded or None).
@@ -98,7 +110,7 @@ def out_of_fold(rows: list[dict], method: str, cv: str = "question") -> dict:
         p_test = _fit_predict(method, train_fit, test)
         # threshold chosen on the training fold's own (in-sample) predictions
         p_train = _fit_predict(method, train_fit, [rows[i] for i in train_all])
-        tau = _best_tau([rows[i] for i in train_all], p_train)
+        tau = _best_tau([rows[i] for i in train_all], p_train, route)
         for i, p in zip(test_idx, p_test):
             res[i] = (float(p), tau)
     return res

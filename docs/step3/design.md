@@ -93,7 +93,7 @@ What this shows:
 **Next steps:**
 - grouped 10-fold CV as a robustness check (done 13 Dec, `results/step3_dev_runs/robustness_family10.md`: every significant effect holds; A6 AUROC 0.74, unsafe answers 6.7 → 3.0 per run);
 - hand-check of 20 judge verdicts (done, draft: `docs/step3/judge_check.md`);
-- a CLARIFY branch for ambiguous questions as a possible extension;
+- a CLARIFY branch for ambiguous questions (tried 13 Dec as A8, negative result: `results/step3_dev_runs/clarify_branch.md`);
 - the final report and the evaluation on the held-out set.
 
 ## 7. Trade-offs and risks (observed)
