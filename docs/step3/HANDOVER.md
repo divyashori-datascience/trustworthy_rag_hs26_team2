@@ -52,7 +52,7 @@ The reference system gives every answer a confidence score, but that score is al
 |---|---|---|
 | Push and merge the Step 3 branch (pull request `divya/step3-calibration` → `main`) | Divya (review: Hanieh) | Mon 1 Dec |
 | **Judge check:** for 20 answers, write your own verdict (correct / partially correct / incorrect) in `judge_check_FOR_FARANAK.csv`. Use only the question, the reference answer and the system answer. Open the key file only afterwards, to compare. | Faranak | Done 30 Nov |
-| Second rating of the 12 disputed judge-check cases (draft in `judge_check.csv`, column `rater2_divya`): confirm or change | Divya | before final report |
+| Second rating of the 12 disputed judge-check cases (`judge_check.csv`, column `rater2_divya`) | Divya | Done 13 Dec |
 | Slides for the 3 Dec Q&A: mechanism, results, trade-offs, ablation | Hanieh | Done 2 Dec |
 | Robustness check: 10-fold cross-validation with folds **and** bootstrap grouped by `family_id` (5 families cover 18/80 dev questions) | Hanieh | before final report |
 | Possible extension: on ambiguous questions, ask a clarifying question instead of abstaining | team decision after 3 Dec | – |

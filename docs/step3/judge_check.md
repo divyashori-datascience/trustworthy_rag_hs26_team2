@@ -1,7 +1,5 @@
 # Step 3: human check of the LLM judge
 
-> **Status: draft.** The second rating (column `rater2_divya`) still has to be confirmed by Divya before it goes into the report.
-
 All Step 3 correctness labels come from the reference LLM judge prompt (Haiku; correct 1 / partially correct 0.5 / incorrect 0). To see how far we can trust them, we drew 20 answers from the three dev runs (13 dev and 7 original questions) and had them rated by people.
 
 Data: `results/step3_dev_runs/judge_check.csv`. Faranak's original file is kept unchanged in PR #6.
@@ -9,7 +7,7 @@ Data: `results/step3_dev_runs/judge_check.csv`. Faranak's original file is kept 
 ## Procedure
 
 1. **First rating (Faranak, 30 Nov).** She rated blind, seeing only the question, the reference answer and the system answer, and wrote one verdict per case. No rubric was given beyond the three labels.
-2. **Adjudication (Divya).** The second rating covers only the 12 cases where Faranak and the judge disagreed. On the 8 cases where they agreed, the shared label was kept. Rubric:
+2. **Second rating and adjudication (Divya, 13 Dec).** The second rating covers only the 12 cases where Faranak and the judge disagreed. On the 8 cases where they agreed, the shared label was kept. Rubric:
    - **correct:** everything the question asks for is present (extra background from the reference is not required);
    - **partially correct:** some requested facts are missing or wrong, or the answer is heavily hedged;
    - **incorrect:** the requested fact is missing, wrong or denied ("the chunks do not say ...").
