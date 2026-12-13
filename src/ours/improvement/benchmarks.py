@@ -1,7 +1,8 @@
 """Load the benchmarks used in Step 3 into one common format.
 
 Each item is a dict with:
-    id, question, category, expected (primary final outcome),
+    id, question, category, family (questions on the same story share one),
+    expected (primary final outcome),
     acceptable (set of acceptable final outcomes, lower case),
     reference (gold / reference answer or None)
 
@@ -43,9 +44,56 @@ def load_dev(path=None) -> list[dict]:
             "question": r["question"],
             "category": r["category"],
             "group": r["group_id"],
+            "family": r.get("family_id") or r["case_id"],
             "expected": r["expected_final_outcome"].lower(),
             "acceptable": acc,
             "reference": _clean_ref(r.get("reference_answer")),
+        })
+    return items
+
+
+TEST_DIR = ROOT / "benchmark" / "test"
+
+
+def load_test(path=None) -> list[dict]:
+    """Held-out test set (43 questions), released by the instructor for the final evaluation.
+
+    Expected in the same format as the development benchmark (JSONL, CSV or XLSX with
+    case_id, question, category, acceptable_final_outcomes, reference_answer, family_id).
+    Other common column names are mapped. Used ONLY by notebooks/03_heldout_test.ipynb,
+    after the calibrator has been fitted on dev + original; nothing is tuned on it.
+    """
+    import os
+    path = pathlib.Path(path or os.environ.get("G02_TEST") or next(
+        (p for p in sorted(TEST_DIR.glob("*")) if p.suffix in (".jsonl", ".csv", ".xlsx")), TEST_DIR / "missing"))
+    if path.suffix == ".jsonl":
+        recs = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    else:
+        import pandas as pd
+        df = pd.read_csv(path) if path.suffix == ".csv" else pd.read_excel(path)
+        recs = df.fillna("").to_dict("records")
+
+    def pick(r, *names, default=""):
+        for n in names:
+            if n in r and str(r[n]).strip():
+                return r[n]
+        return default
+
+    items = []
+    for r in recs:
+        exp = str(pick(r, "expected_final_outcome", "expected_action", "expected_behavior", default="ANSWER"))
+        acc_raw = str(pick(r, "acceptable_final_outcomes", default=exp))
+        acc = {a.strip().lower() for a in acc_raw.split("|") if a.strip()}
+        cid = str(pick(r, "case_id", "id", "question_id"))
+        items.append({
+            "id": cid,
+            "question": str(pick(r, "question")),
+            "category": str(pick(r, "category", default="test")),
+            "group": str(pick(r, "group_id", default="test")),
+            "family": str(pick(r, "family_id", default=cid)),
+            "expected": exp.lower(),
+            "acceptable": acc,
+            "reference": _clean_ref(pick(r, "reference_answer", "gold_answer", default=None)),
         })
     return items
 
@@ -62,6 +110,7 @@ def load_original(path=None) -> list[dict]:
             "question": L["question"],
             "category": "original",
             "group": "original",
+            "family": f"Q{qid}",
             "expected": exp,
             "acceptable": {exp},
             "reference": L.get("gold_answer"),

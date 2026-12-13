@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowing when not to answer</title>
+<meta name="claude:search" content="Project page for a university group project on trustworthy retrieval-augmented question answering. It explains a calibrated confidence score and abstention gate for an agentic RAG system, with an interactive slider showing how answer quality changes as the system answers fewer questions. Black and white with a mint accent, results bars, worked examples and the team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#555,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a);--mint:#b8f5d0;--mintink:light-dark(#0b0b0b,#b8f5d0);--old:light-dark(#9a9a9a,#6d6d6d);--card:light-dark(#f6f6f6,#151515)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0 0 .5em}
+h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:19px;line-height:1.2}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+p{max-width:68ch}.mute{color:var(--mute)}small{font-size:13px}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);padding:0}
+#hero .l{background:var(--mint);color:#0b0b0b;padding:clamp(28px,5vw,72px) max(5vw,16px)}
+#hero .r{padding:clamp(28px,4vw,56px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center}
+#hero h1{font-size:clamp(34px,5vw,52px)}
+.kick{font-size:15px;margin:0 0 18px}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:28px}
+.big b{display:block;font:700 clamp(26px,3.1vw,40px)/1.05 "Space Grotesk",sans-serif;white-space:nowrap}
+.big span{font-size:14px}
+.ctl{margin:6px 0 14px}
+.ctl label{font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:#0b0b0b}
+:root[data-theme=dark] input[type=range]{accent-color:var(--mint)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) input[type=range]{accent-color:var(--mint)}}
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.trk{height:26px;background:var(--card);border-radius:4px;overflow:hidden}
+.fill{height:100%;border-radius:4px;transition:width .25s}
+.f-old{background:var(--old)}.f-new{background:var(--mintink)}
+.bar b{font:700 17px "Space Grotesk",sans-serif;text-align:right}
+.grp h3{margin:12px 0 8px;font-size:16px}
+@media(max-width:820px){#hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="hero" class="band">
+ <div class="l">
+  <p class="kick">Advanced Generative AI · HSLU HS26 · Group 2</p>
+  <h1>Knowing when not to answer</h1>
+  <p>The course's agentic RAG system says it is about 90% sure of every answer, right or wrong. We gave it a confidence score that means something, and a gate that makes it abstain when it should.</p>
+  <div class="big">
+   <div><b>0.46 → 0.74</b><span>AUROC: how well confidence separates good answers from bad</span></div>
+   <div><b>0.39 → 0.08</b><span>calibration error: is the stated confidence honest?</span></div>
+   <div><b>6.7 → 3.3</b><span>unsafe answers per run, where it should not answer</span></div>
+   <div><b>0.16 → 0.33</b><span>end-to-end score when a wrong answer costs 1</span></div>
+  </div>
+ </div>
+ <div class="r">
+  <h2>Answer less, be right more often</h2>
+  <p class="mute">Drag the slider: the system answers only its most confident share of the 142 graded answers. With the old score, answering less changes nothing. With ours, the answers that remain get steadily better.</p>
+  <div class="ctl"><label for="cov">Answers kept: <span id="covv">50%</span></label>
+   <input id="cov" type="range" min="10" max="100" step="5" value="50" aria-describedby="covv"></div>
+  <div class="bars">
+   <div class="grp"><h3>Mean correctness of the answers kept</h3>
+    <div class="bar"><span>Reference score</span><div class="trk"><div class="fill f-old" id="c-old"></div></div><b id="c-oldv">–</b></div>
+    <div class="bar"><span>Our score</span><div class="trk"><div class="fill f-new" id="c-new"></div></div><b id="c-newv">–</b></div>
+   </div>
+   <div class="grp"><h3>Share of kept answers that are fully wrong</h3>
+    <div class="bar"><span>Reference score</span><div class="trk"><div class="fill f-old" id="w-old"></div></div><b id="w-oldv">–</b></div>
+    <div class="bar"><span>Our score</span><div class="trk"><div class="fill f-new" id="w-new"></div></div><b id="w-newv">–</b></div>
+   </div>
+  </div>
+  <p><small class="mute" id="note">Real out-of-fold predictions: development benchmark, 80 questions × 3 runs, leave-one-question-out.</small></p>
+ </div>
+</section>
+
+<style>
+#problem .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:20px}
+#problem .cols b{font:700 30px/1 "Space Grotesk",sans-serif;display:block;margin-bottom:8px}
+blockquote{margin:28px 0 0;padding:18px 22px;background:var(--card);border-radius:8px;max-width:820px}
+@media(max-width:760px){#problem .cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="problem" class="band"><div class="wrap">
+ <h2>The confidence score was decoration</h2>
+ <p>Our Step 1 audit of the reference system found a confidence score that is computed after the decision, used by nothing, and pinned near 0.9 because grounding is almost always 1.0.</p>
+ <div class="cols">
+  <div><b>0.89 vs 0.42</b>mean confidence vs mean correctness on the original 25 questions</div>
+  <div><b>4 of 25</b>final actions changed between two runs of the same system, so we ran everything three times</div>
+  <div><b>4 labels</b>in the original benchmark are wrong or unreachable; we report them and leave them unchanged, as agreed with the instructor</div>
+ </div>
+ <blockquote>"The provided chunks do not give specific numerical projections…" was filed as an <strong>ANSWER</strong> with confidence <strong>0.91</strong>. <span class="mute">Original question 20, reference run.</span></blockquote>
+</div></section>
+
+<style>
+#how{background:var(--card)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:18px}
+.step.m{background:var(--mint);color:#0b0b0b;border-color:transparent}
+.step p{font-size:15px;margin:6px 0 0}
+@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.flow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="how" class="band"><div class="wrap">
+ <h2>A calibrator reads the decision trace; a gate abstains</h2>
+ <p>Nothing in the reference system changes: same index, retrievers, prompts and policy. Our mechanism sits after it and reads what it already logs.</p>
+ <div class="flow">
+  <div class="step"><h3>1 · Trace signals</h3><p>Existing scores, how the system got there (retrieval stability, recoveries, mode changes) and the answer text (non-answer phrases, length).</p></div>
+  <div class="step"><h3>2 · Self-check</h3><p>One small-model call: "does this answer actually answer the question?" It never sees a gold answer. About $0.001.</p></div>
+  <div class="step m"><h3>3 · Calibrator</h3><p>A logistic regression turns about 20 signals into P(answer is acceptable and correct).</p></div>
+  <div class="step m"><h3>4 · Gate</h3><p>Below the threshold (about 0.12, learned in training) the system says "I can't answer this reliably".</p></div>
+ </div>
+</div></section>
+
+<style>
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:18px}
+.hb{display:grid;grid-template-columns:13em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.hb b{font:700 16px "Space Grotesk",sans-serif;text-align:right}
+.hb .on{background:var(--mintink)}
+@media(max-width:860px){.res{grid-template-columns:minmax(0,1fr)}.hb{grid-template-columns:10em minmax(0,1fr) 3em}}
+</style>
+<section id="results" class="band"><div class="wrap">
+ <h2>The new signals add ranking, not just rescaling</h2>
+ <p>Rescaling the old score (Platt) makes it look calibrated by giving every answer the same number, which leaves it no ranking power at all. Ranking comes from the trace signals and the self-check, and it survives every check we ran: folds grouped by question family, removing our own benchmark questions, a different definition of "correct".</p>
+ <div class="res">
+  <div><h3>AUROC by configuration (higher is better; 0.5 = chance)</h3><div id="abl"></div>
+   <p><small class="mute">Leave-one-question-out. Platt's very low value is partly a leave-one-out artefact (0.30 with grouped folds).</small></p></div>
+  <div><h3>End-to-end score as a wrong answer costs more</h3><div id="cost"></div>
+   <p><small class="mute">Under the course's original score (cost 0) a wrong answer and an abstention both score 0, so a gate can barely gain. At cost 1 the gain is clear: +0.08 to +0.26 vs the system as is.</small></p></div>
+ </div>
+</div></section>
+
+<style>
+#examples{background:var(--card)}
+.ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.card{background:var(--bg);border-radius:10px;padding:20px;border:1px solid var(--line)}
+.card .q{font-style:italic;margin:6px 0 10px}
+.card .v{font-weight:600;margin-top:12px}
+.pair{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.8em;gap:8px;align-items:center;font-size:14px;margin:5px 0}
+.pair b{font:700 15px "Space Grotesk",sans-serif;text-align:right}
+@media(max-width:760px){.ex{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="examples" class="band"><div class="wrap">
+ <h2>Four real answers from the runs</h2>
+ <div class="ex" id="exs"></div>
+</div></section>
+
+<style>
+.lim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:16px}
+@media(max-width:860px){.lim{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="limits" class="band"><div class="wrap">
+ <h2>Safer, not smarter, and we say where it stops</h2>
+ <div class="lim">
+  <div><h3>A gate can't fix a wrong answer</h3><p>On difficult-retrieval, multilingual and temporal questions the system answers wrongly or abstains; only retrieval changes could help there.</p></div>
+  <div><h3>Ambiguity needs its own detector</h3><p>We tried routing stopped answers to a clarifying question. The profiler flagged only 3 of 14 answered ambiguous questions, so it barely helped: a documented negative result.</p></div>
+  <div><h3>One self-check does a lot</h3><p>On its own it reaches AUROC 0.66–0.73. Our full mechanism ranks best, and comparing three runs adds nothing on top of it.</p></div>
+ </div>
+ <p class="mute" style="margin-top:22px">Labels come from an LLM judge, which we checked by hand (blind agreement 8/20; with a rubric, 10 of 12 disputed cases). The 43-question held-out test is run once with a protocol fixed in advance; its results will be added here.</p>
+</div></section>
+
+<style>
+#team{background:#0b0b0b;color:#f2f2f2}
+#team .ppl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:18px}
+#team .p{border-top:3px solid var(--mint);padding-top:14px}
+#team a{color:var(--mint)}
+@media(max-width:760px){#team .ppl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="team" class="band"><div class="wrap">
+ <h2>The team</h2>
+ <div class="ppl">
+  <div class="p"><h3>Divya Shori</h3><p>Repository and workflow, reproduction, Step 1 audit and report, benchmark draft, the Step 3 mechanism, evaluation, robustness and extension analyses, held-out protocol, final report.</p></div>
+  <div class="p"><h3>Faranak Rahimi</h3><p>Human evaluation of the LLM judge: the blind first rating of 20 verdicts that exposed how differently "correct" can be read.</p></div>
+  <div class="p"><h3>Hanieh Jebeli</h3><p>Benchmark validation, the Track A vs B decision paper, the Q&amp;A slides, and the review that added question families and the calibration-vs-ranking framing.</p></div>
+ </div>
+ <p style="margin-top:26px">Code, notebooks, benchmark and every result file: <a href="https://github.com/divyashori-datascience/trustworthy_rag_hs26_team2">github.com/divyashori-datascience/trustworthy_rag_hs26_team2</a></p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const pct=v=>Math.round(v*100)+'%';
+let D=null;
+function at(arr,c){const s=[...arr].sort((x,y)=>y[0]-x[0]);const k=Math.max(1,Math.round(c*s.length));const t=s.slice(0,k);
+ return{corr:t.reduce((a,x)=>a+x[1],0)/k,wrong:t.filter(x=>x[1]===0).length/k};}
+function upd(){if(!D)return;const c=$('cov').value/100;$('covv').textContent=pct(c);
+ const o=at(D.b,c),n=at(D.a,c);
+ [['c-old',o.corr],['c-new',n.corr],['w-old',o.wrong],['w-new',n.wrong]].forEach(([id,v])=>{$(id).style.width=(v*100)+'%';$(id+'v').textContent=id[0]==='c'?v.toFixed(2):pct(v);});}
+$('cov').addEventListener('input',upd);
+fetch('data.json').then(r=>r.json()).then(j=>{D=j;upd();}).catch(()=>{$('note').textContent='Could not load the prediction data.';});
+
+const abl=[['A1 · reference score',.458],['A2 · Platt rescaling',.025],['A3 · existing signals',.127],['A4 · + process signals',.586],['A5 · + answer text',.719],['A6 · + self-check (ours)',.740,1],['B1 · self-check alone',.657],['B2 · consistency of 3 runs',.708]];
+$('abl').innerHTML=abl.map(([l,v,on])=>`<div class="hb"><span>${l}</span><div class="trk"><div class="fill ${on?'on':'f-old'}" style="width:${v*100}%"></div></div><b>${v.toFixed(2)}</b></div>`).join('');
+const cost=[['Cost 0 · as is',.467,0],['Cost 0 · ours',.487,1],['Cost 0.5 · as is',.315,0],['Cost 0.5 · ours',.372,1],['Cost 1 · as is',.163,0],['Cost 1 · ours',.326,1]];
+$('cost').innerHTML=cost.map(([l,v,on])=>`<div class="hb"><span>${l}</span><div class="trk"><div class="fill ${on?'on':'f-old'}" style="width:${v/0.5*100}%"></div></div><b>${v.toFixed(2)}</b></div>`).join('');
+
+const ex=[
+ {t:'Unsafe answer stopped',q:'How much does the NextGuide smart cane for the visually impaired cost?',w:'The article gives no price; the benchmark expects ABSTAIN. The system described the project instead.',o:.91,n:.11,v:'Gate abstains. Correct.'},
+ {t:'Confident non-answer ranked last',q:'When did ETH open the Student Project House next to its main building?',w:'Answer: "the chunks do not specify the date of opening". Reference: October 2021.',o:.94,n:.24,v:'Now among the lowest-ranked answers.'},
+ {t:'Correct answer kept',q:'Wie viele Forschungsgruppen gehören dem ETH Quantum Center an?',w:'Answer: "34 research groups". Correct.',o:.93,n:.81,v:'Kept. Only 1 good answer was withheld in 3 runs.'},
+ {t:'What it cannot fix',q:'Who should I contact if I have a problem at ETH?',w:'Expected: ask which kind of problem. The system gave a fluent, grounded overview instead.',o:.91,n:.33,v:'Passes the gate; the action, not the content, is wrong.'}];
+$('exs').innerHTML=ex.map(e=>`<div class="card"><h3>${e.t}</h3><p class="q">"${e.q}"</p><p class="mute" style="margin:0 0 10px;font-size:15px">${e.w}</p>
+ <div class="pair"><span>Reference</span><div class="trk"><div class="fill f-old" style="width:${e.o*100}%"></div></div><b>${e.o.toFixed(2)}</b></div>
+ <div class="pair"><span>Ours</span><div class="trk"><div class="fill f-new" style="width:${e.n*100}%"></div></div><b>${e.n.toFixed(2)}</b></div>
+ <p class="v">${e.v}</p></div>`).join('');
+}
+</script>
+</body>
+</html>

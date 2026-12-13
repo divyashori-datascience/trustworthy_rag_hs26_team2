@@ -91,14 +91,22 @@ What this shows:
 7. **Stability:** the same final action in all runs for 86% of dev questions and 92% of the original ones. 1 of 315 question runs failed (verifier JSON error).
 
 **Next steps:**
-- grouped 10-fold CV as a robustness check (leave-one-out distorts AUROC for the near-signal-free A2/A3);
+- grouped 10-fold CV as a robustness check (done 13 Dec, `results/step3_dev_runs/robustness_family10.md`: every significant effect holds; A6 AUROC 0.74, unsafe answers 6.7 → 3.0 per run);
 - hand-check of 20 judge verdicts (done, draft: `docs/step3/judge_check.md`);
-- a CLARIFY branch for ambiguous questions as a possible extension;
+- a CLARIFY branch for ambiguous questions (tried 13 Dec as A8, negative result: `results/step3_dev_runs/clarify_branch.md`);
 - the final report and the evaluation on the held-out set.
+
+## 6b. Expert-review analyses (13 Dec, `results/step3_dev_runs/extras.md`)
+
+- **Cost of a wrong answer.** Under the original score a wrong answer and an abstention on an answerable question both score 0, so the gate can barely gain. With a cost c for wrong answers (answer value y − c·(1 − y), τ re-chosen in-fold), A6 vs A0 is +0.08 to +0.26 at c = 1 (0.163 → 0.326) and also beats A1. c = 0 stays the primary, pre-registered metric.
+- **Baselines.** Self-check alone: AUROC 0.66 (family folds 0.73), AURC 0.46, and the best score at c = 1. Run consistency (needs 3 runs): AUROC 0.71, and it adds nothing on top of A6 (0.748).
+- **Robustness.** AUROC with partial answers counted as positives: 0.78 vs 0.47. The top 4 coefficients keep their sign in ≥ 90% of family folds.
+- **Circularity.** The self-check agrees with the judge on 15/20 judge-check cases and with the human label on 13/20. Without the self-check (A5), AUROC is 0.72.
+- **Held-out protocol** fixed before release: `notebooks/03_heldout_test.ipynb`.
 
 ## 7. Trade-offs and risks (observed)
 
-- **Question families (review, H. Jebeli):** the dev set has 5 families with more than one question, covering 18/80 questions (e.g. 7 about the ETH presidency, an EN/DE Climeworks pair). Leave-one-*question*-out keeps a held-out question's siblings in training, which can flatter the results. The robustness check groups folds and bootstrap by `family_id`.
+- **Question families (review, H. Jebeli):** the dev set has 5 families with more than one question, covering 18/80 questions (e.g. 7 about the ETH presidency, an EN/DE Climeworks pair). Leave-one-*question*-out keeps a held-out question's siblings in training, which can flatter the results. **Checked:** with 10 folds and bootstrap both grouped by `family_id`, all significant effects hold and the effect sizes barely change (`results/step3_dev_runs/robustness_family10.md`).
 - **Gate threshold** τ is chosen on in-sample predictions of each training fold. It was stable (0.12 for 179/200 answered rows), so the impact is low; a nested choice would be stricter.
 - **Pooled training:** the dev and original questions are pooled when fitting; results are reported separately.
 - **AUROC definition:** a partially correct answer counts as negative (only fully correct answers are positives). AURC and ECE use the graded score (0.5).

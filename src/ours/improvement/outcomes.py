@@ -6,7 +6,8 @@ For every (run, question) row:
          or 0 when the benchmark does not accept ANSWER for this question
          (e.g. an abstain or clarify case that the system answered anyway).
          None when ANSWER is acceptable but there is no reference answer to grade against.
-* score_answer / score_abstain   the row's value if the system answers / abstains.
+* score_answer / score_abstain / score_clarify   the row's value if the system answers /
+         abstains / asks a clarifying question.
          These drive the abstention gate and the end-to-end reliability score.
 
 Correctness comes from the reference team's LLM judge prompt (same wording, same
@@ -66,12 +67,14 @@ def outcome(item: dict, trace: dict, verdict: Optional[dict]) -> dict:
         y = None
     score_answer = (1.0 if y is None else y) if "answer" in acc else 0.0
     score_abstain = 1.0 if "abstain" in acc else 0.0
+    score_clarify = 1.0 if "clarify" in acc else 0.0
     return {
         "action": action,
         "action_ok": action in acc,
         "y": y if action == "answer" else None,
         "score_answer": score_answer,
         "score_abstain": score_abstain,
+        "score_clarify": score_clarify,
         "score_as_is": score_answer if action == "answer" else (1.0 if action in acc else 0.0),
     }
 
