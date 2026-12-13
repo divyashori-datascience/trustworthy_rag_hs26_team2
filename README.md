@@ -45,6 +45,8 @@ Indexes, API keys and large files are **not** in git. Indexes come from the shar
 | Step 2 benchmark draft (14 cases with chunk IDs) and coverage gaps | Divya Shori | Done |
 | Validation of benchmark cases (draft 006–014) | Hanieh Jebeli | Done |
 | Validation of benchmark cases (draft 001–005), final selection of 10 | Divya Shori | Done |
+| Judge check: first human rating of 20 LLM-judge verdicts | Faranak Rahimi | Done (`docs/step3/judge_check.md`) |
+| Judge check: second rating of the 12 disputed cases, agreement analysis | Divya Shori | Done |
 | Improvement track one-pager (Track A vs B) for Q&A 3 | Hanieh Jebeli | Done (Track A: confidence calibration, `docs/reports/G02_Step3_track_onepager.pdf`) |
 | Step 3 mechanism: calibrator, abstention gate, evaluation code, run notebook, design doc | Divya Shori | Done: 3 runs on dev + original, results in `results/step3_dev_runs/` |
 
@@ -53,7 +55,7 @@ Indexes, API keys and large files are **not** in git. Indexes come from the shar
 - [x] **Thu 19 Nov · Q&A 1:** reference system running; ≥3 trace-based cases; initial failure modes
 - [x] **Mon 23 Nov 09:00:** benchmark Excel by email (10 validated cases, ≥4 categories, ≥2 standard factual)
 - [x] **Wed 26 Nov · Q&A 3:** metrics aligned, improvement track chosen
-- [ ] **Wed 3 Dec · Q&A:** mechanism design, implementation progress, target metrics, trade-offs, ablation plan
+- [x] **Wed 3 Dec · Q&A:** mechanism design, implementation progress, target metrics, trade-offs, ablation plan
 - [ ] **Wed 23 Dec · Final submission (ILIAS):** final report + link to this repo (shared with the course instructor's GitHub account)
 
 ## Submission requirements (course instructor, Nov 2026)
