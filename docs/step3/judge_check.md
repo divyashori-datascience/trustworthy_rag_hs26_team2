@@ -2,7 +2,7 @@
 
 All Step 3 correctness labels come from the reference LLM judge prompt (Haiku; correct 1 / partially correct 0.5 / incorrect 0). To see how far we can trust them, we drew 20 answers from the three dev runs (13 dev and 7 original questions) and had them rated by people.
 
-Data: `results/step3_dev_runs/judge_check.csv`. Faranak's original file is kept unchanged in PR #6.
+Data: `results/step3_dev_runs/judge_check.csv`. Faranak's original file is kept unchanged as `results/step3_dev_runs/judge_check_faranak_raw.csv`.
 
 ## Procedure
 
