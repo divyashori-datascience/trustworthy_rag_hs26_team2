@@ -96,6 +96,14 @@ What this shows:
 - a CLARIFY branch for ambiguous questions (tried 13 Dec as A8, negative result: `results/step3_dev_runs/clarify_branch.md`);
 - the final report and the evaluation on the held-out set.
 
+## 6b. Expert-review analyses (13 Dec, `results/step3_dev_runs/extras.md`)
+
+- **Cost of a wrong answer.** Under the original score a wrong answer and an abstention on an answerable question both score 0, so the gate can barely gain. With a cost c for wrong answers (answer value y − c·(1 − y), τ re-chosen in-fold), A6 vs A0 is +0.08 to +0.26 at c = 1 (0.163 → 0.326) and also beats A1. c = 0 stays the primary, pre-registered metric.
+- **Baselines.** Self-check alone: AUROC 0.66 (family folds 0.73), AURC 0.46, and the best score at c = 1. Run consistency (needs 3 runs): AUROC 0.71, and it adds nothing on top of A6 (0.748).
+- **Robustness.** AUROC with partial answers counted as positives: 0.78 vs 0.47. The top 4 coefficients keep their sign in ≥ 90% of family folds.
+- **Circularity.** The self-check agrees with the judge on 15/20 judge-check cases and with the human label on 13/20. Without the self-check (A5), AUROC is 0.72.
+- **Held-out protocol** fixed before release: `notebooks/03_heldout_test.ipynb`.
+
 ## 7. Trade-offs and risks (observed)
 
 - **Question families (review, H. Jebeli):** the dev set has 5 families with more than one question, covering 18/80 questions (e.g. 7 about the ETH presidency, an EN/DE Climeworks pair). Leave-one-*question*-out keeps a held-out question's siblings in training, which can flatter the results. **Checked:** with 10 folds and bootstrap both grouped by `family_id`, all significant effects hold and the effect sizes barely change (`results/step3_dev_runs/robustness_family10.md`).

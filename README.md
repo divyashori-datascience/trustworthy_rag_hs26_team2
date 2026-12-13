@@ -26,7 +26,9 @@ Indexes, API keys and large files are **not** in git. Indexes come from the shar
 | 1 · Reproduction run | Done: 25 questions, 21/25 actions match | [`docs/audit/reproduction_note.md`](docs/audit/reproduction_note.md), [`results/20261117_colab_full_run/`](results/20261117_colab_full_run/README.md) |
 | 2 · Benchmark | Final: 10 self-validated cases, emailed to the instructor by Mon 23 Nov | [`benchmark/G02_benchmark.xlsx`](benchmark/G02_benchmark.xlsx), [`docs/benchmark/`](docs/benchmark/README.md) |
 | 2 · Coverage gaps | Documented separately | [`docs/benchmark/coverage_gaps.md`](docs/benchmark/coverage_gaps.md) |
-| 3 · Improvement | Track A done on dev set: ECE 0.39 → 0.08, AUROC 0.46 → 0.74, unsafe answers halved (3 runs) | **Start here:** [`docs/step3/HANDOVER.md`](docs/step3/HANDOVER.md), [`docs/step3/design.md`](docs/step3/design.md), [`results/step3_dev_runs/`](results/step3_dev_runs/step3_results.md), [`notebooks/02_step3_runs.ipynb`](notebooks/02_step3_runs.ipynb) |
+| Final report | Draft for team review | [`docs/reports/G02_Final_report_DRAFT.pdf`](docs/reports/G02_Final_report_DRAFT.pdf) |
+| 3 · Held-out test | Notebook ready, waiting for the 43 questions | [`notebooks/03_heldout_test.ipynb`](notebooks/03_heldout_test.ipynb) |
+| 3 · Improvement | Track A done on dev set: ECE 0.39 → 0.08, AUROC 0.46 → 0.74, unsafe answers halved; end-to-end score doubled when a wrong answer costs 1 (3 runs, robust to family-grouped folds) | **Start here:** [`docs/step3/HANDOVER.md`](docs/step3/HANDOVER.md), [`docs/step3/design.md`](docs/step3/design.md), [`results/step3_dev_runs/`](results/step3_dev_runs/step3_results.md), [`notebooks/02_step3_runs.ipynb`](notebooks/02_step3_runs.ipynb) |
 
 ## Getting started (Colab)
 1. In Drive, add a shortcut to `RAG_Project_Artifact` in **My Drive**.
@@ -50,6 +52,8 @@ Indexes, API keys and large files are **not** in git. Indexes come from the shar
 | Improvement track one-pager (Track A vs B) for Q&A 3 | Hanieh Jebeli | Done (Track A: confidence calibration, `docs/reports/G02_Step3_track_onepager.pdf`) |
 | Step 3 extension A8: clarify branch (negative result) | Divya Shori | Done (`results/step3_dev_runs/clarify_branch.md`) |
 | Final report draft (`docs/reports/G02_Final_report_DRAFT.pdf`) | Divya Shori | Draft for team review |
+| Step 3 expert-review analyses: cost-sensitive scoring, baselines (self-check alone, run consistency), coefficient stability, self-check circularity check | Divya Shori | Done (`results/step3_dev_runs/extras.md`) |
+| Held-out test: protocol and ready-to-run notebook | Divya Shori | Ready (`notebooks/03_heldout_test.ipynb`), waiting for the test set |
 | Step 3 robustness check: 10-fold CV grouped by question family | Divya Shori | Done (`results/step3_dev_runs/robustness_family10.md`) |
 | Step 3 mechanism: calibrator, abstention gate, evaluation code, run notebook, design doc | Divya Shori | Done: 3 runs on dev + original, results in `results/step3_dev_runs/` |
 

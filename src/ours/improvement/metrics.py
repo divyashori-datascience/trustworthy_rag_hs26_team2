@@ -37,6 +37,16 @@ def auroc(p, y) -> float:
     return float(wins / (len(pos) * len(neg)))
 
 
+def auroc_partial(p, y) -> float:
+    """Sensitivity check: partially correct answers count as positives (y >= 0.5)."""
+    p, y = np.asarray(p, float), np.asarray(y, float)
+    pos, neg = p[y >= 0.5], p[y < 0.5]
+    if len(pos) == 0 or len(neg) == 0:
+        return float("nan")
+    wins = (pos[:, None] > neg[None, :]).sum() + 0.5 * (pos[:, None] == neg[None, :]).sum()
+    return float(wins / (len(pos) * len(neg)))
+
+
 def risk_coverage(p, y):
     """Answer only the k most confident rows, k = 1..n. Returns (coverage, risk) arrays."""
     p, y = np.asarray(p, float), np.asarray(y, float)

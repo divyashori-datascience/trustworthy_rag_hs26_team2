@@ -13,6 +13,9 @@ Methods (the ablation ladder):
     lr_G3      + G3 (answer-text signals, hand-written hedge list)
     lr_G4      + G4 (LLM self-check)                      <- full mechanism
     lr_noHedge G0+G1+G2+G4, i.e. full mechanism WITHOUT the hand-written hedge list
+    lr_SC      the LLM self-check alone (is one verification call enough?)
+    lr_CONS    run consistency alone (sampling-style uncertainty; needs ~3 runs per question)
+    lr_G4C     full mechanism + run consistency
 
 Gate routing (A8, "clarify branch"): with route=True, an answer the gate stops becomes
 CLARIFY instead of ABSTAIN when the reference profiler flagged the question as ambiguous
@@ -30,6 +33,9 @@ from sklearn.preprocessing import StandardScaler
 from .features import columns
 
 METHODS = ["baseline", "platt", "isotonic", "lr_G1", "lr_G2", "lr_G3", "lr_G4", "lr_noHedge"]
+# Extra baselines / extension (final report): self-check alone, run consistency alone,
+# full mechanism + run consistency.
+EXTRA = ["lr_SC", "lr_CONS", "lr_G4C"]
 TAU_GRID = np.round(np.linspace(0.0, 1.0, 41), 3)
 
 
@@ -114,6 +120,30 @@ def out_of_fold(rows: list[dict], method: str, cv: str = "question", route: bool
         for i, p in zip(test_idx, p_test):
             res[i] = (float(p), tau)
     return res
+
+
+def coefficients(rows: list[dict], method: str = "lr_G4", cv: str = "family10") -> dict:
+    """Standardised LR coefficients fitted on each training fold: mean, sd and the share of
+    folds with the same sign as the mean (stability check, ~20 features on ~140 answers)."""
+    cols = columns(method.split("_", 1)[1])
+    answered = [i for i, r in enumerate(rows) if r["out"]["action"] == "answer"]
+    coefs = []
+    for test_idx in _folds(rows, answered, cv):
+        held = set(test_idx)
+        train = [rows[i] for i in answered if i not in held and rows[i]["y"] is not None]
+        ytr = np.array([r["y"] for r in train], float)
+        Xtr = _X(train, cols)
+        X2, y2, w2 = np.vstack([Xtr, Xtr]), np.r_[np.ones(len(ytr)), np.zeros(len(ytr))], np.r_[ytr, 1 - ytr]
+        keep = w2 > 0
+        model = make_pipeline(StandardScaler(), LogisticRegression(C=1.0, max_iter=2000))
+        model.fit(X2[keep], y2[keep], logisticregression__sample_weight=w2[keep])
+        coefs.append(model[-1].coef_[0])
+    C = np.array(coefs)
+    m, sd = C.mean(0), C.std(0)
+    same = (np.sign(C) == np.sign(m)).mean(0)
+    order = np.argsort(-np.abs(m))
+    return {cols[j]: {"mean": round(float(m[j]), 3), "sd": round(float(sd[j]), 3),
+                      "same_sign": round(float(same[j]), 2)} for j in order}
 
 
 def loqo(rows: list[dict], method: str) -> dict:

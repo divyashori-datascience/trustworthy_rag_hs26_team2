@@ -29,7 +29,8 @@ The reference system gives every answer a confidence score, but that score is al
 | What | Where |
 |---|---|
 | This summary + full design (mechanism, metrics, ablation, risks) | `docs/step3/HANDOVER.md`, `docs/step3/design.md` |
-| Results tables | `results/step3_dev_runs/step3_results.md` |
+| Results tables | `results/step3_dev_runs/step3_results.md`; extra analyses (cost-sensitive scoring, baselines, coefficients) in `extras.md`; robustness in `robustness_family10.md` |
+| Held-out test notebook (run when the test set arrives) | `notebooks/03_heldout_test.ipynb`: put the test file in Drive `AdvGenAI/step3_test/input/`, then run all |
 | Costs, errors, which signals matter | `results/step3_dev_runs/diagnostics.md` |
 | The code | `src/ours/improvement/` (features, calibrator, metrics, analysis) |
 | Colab notebook that runs everything | `notebooks/02_step3_runs.ipynb` |

@@ -46,6 +46,10 @@ GROUPS = {
 }
 G2 = GROUPS["G2"] + ["ret_jaccard", "cite_share"]
 GROUPS["G2"] = G2
+# Run consistency (baseline / extension, NOT part of the main mechanism): agreement of this
+# answer with the answers of the other runs of the same question. Needs several runs per
+# question at answer time, i.e. about 3x the cost. Filled in by step3.load_rows.
+GROUPS["C"] = ["consistency"]
 
 SELFCHECK_SCORE = {"yes": 1.0, "partly": 0.5, "no": 0.0}
 
@@ -107,7 +111,17 @@ LADDERS = {
     "G3": ["G0", "G1", "G2", "G3"],
     "G4": ["G0", "G1", "G2", "G3", "G4"],
     "noHedge": ["G0", "G1", "G2", "G4"],      # without the hand-written hedge list
+    "SC": ["G4"],                               # baseline: the self-check alone
+    "CONS": ["C"],                              # baseline: run consistency alone
+    "G4C": ["G0", "G1", "G2", "G3", "G4", "C"],  # extension: full mechanism + consistency
 }
+
+
+def token_jaccard(a: str, b: str) -> float:
+    """Word-overlap similarity of two answers (lower-cased, punctuation stripped)."""
+    ta = set(re.findall(r"\w+", (a or "").lower()))
+    tb = set(re.findall(r"\w+", (b or "").lower()))
+    return len(ta & tb) / len(ta | tb) if (ta or tb) else 0.0
 
 
 def columns(ladder: str) -> list[str]:
