@@ -22,4 +22,7 @@ Replace every `<tool>` with the real tool name and version. Each person adds the
 | Nov | Divya | `<tool>` | Drafting benchmark candidates | Every case validated by hand against the source chunks (Divya 001–005, Hanieh 006–014) |
 | Dec | Divya | `<tool>` | Draft of the second rating for the 12 disputed judge-check cases | Each verdict re-read and confirmed or changed by Divya against the rubric |
 | | Faranak | | | |
-| | Hanieh | | | |
+| Nov | Hanieh | Claude (Anthropic, Claude.ai) | Helper code for spreadsheet formulas | Manually verified and tested |
+| Nov | Hanieh | Claude (Anthropic, Claude.ai) | LaTeX formatting assistance | Results checked and peer-reviewed |
+| Nov–Dec | Hanieh | Claude (Anthropic, Claude.ai) | Code review assistance | Manually verified against source code |
+| Dec | Hanieh | Claude (Anthropic, Claude.ai), Canva | Presentation formatting and wording assistance | Content and results manually verified |
