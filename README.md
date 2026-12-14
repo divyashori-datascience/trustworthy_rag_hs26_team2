@@ -1,68 +1,111 @@
-# Evaluating and Improving Trustworthy Agentic RAG Systems
+# Knowing When Not to Answer: Evaluating and Improving a Trustworthy Agentic RAG System
 
-**Advanced Generative AI · HSLU HS26 · Team 2** · Divya Shori, Faranak Rahimi, Hanieh Jebeli
+**Advanced Generative AI · HSLU HS26 · Group 2** · Divya Shori, Faranak Rahimi, Hanieh Jebeli
 
-We start from Cyriel & Vincent's reliable agentic RAG reference system (FS26), audit it, extend the reliability benchmark, implement one focused improvement and evaluate the tradeoffs.
+We audited the course's reference agentic RAG system (Step 1), contributed benchmark cases (Step 2), and built one improvement (Step 3, Track A): a **calibrated confidence score with an abstention gate**. The reference system stays unchanged.
 
-## Layout
+## Results at a glance
 
-| Path | What | Rule |
+On the instructor's 80-question development benchmark (3 runs, leave-one-question-out, 95% bootstrap intervals):
+
+| | Reference system | With our mechanism |
 |---|---|---|
-| `reference/` | Reference implementation, unchanged (from `Baseline.zip`) | **Never edit.** It's our baseline. |
-| `src/ours/` | Everything we add: `traces/` (audit scripts), `benchmark/` (chunk-ID lookup), `eval/` (run comparison), `improvement/` (Step 3) | Reusable code lives here, not in notebooks. |
-| `notebooks/` | Numbered Colab notebooks, **one owner each** | Don't edit someone else's notebook (avoids merge conflicts). |
-| `benchmark/` | Our group's benchmark submission + the shared dev set once released | |
-| `results/<run_id>/` | Traces, metrics, `run_meta.json` per run | Never overwrite; one folder per run. |
-| `docs/` | Audit notes (`audit/`), benchmark notes (`benchmark/`), report PDFs (`reports/`) | |
+| Does confidence separate good from bad answers? (AUROC ↑) | 0.46 (chance) | **0.74** |
+| Is the stated confidence honest? (ECE ↓) | 0.39 | **0.08** |
+| Unsafe answers per run (answers where it should not answer) ↓ | 6.7 | **3.3** |
+| End-to-end score when a wrong answer costs 1 ↑ | 0.16 | **0.33** |
+| End-to-end score, original metric (wrong answer = abstention = 0) | 0.467 | 0.487 (not significant) |
+
+All effects marked in bold hold with folds grouped by question family and without our own benchmark questions. The mechanism makes the system **more trustworthy, not more accurate**: a gate can hold back a bad answer but cannot turn it into a good one. The development benchmark was written by all groups to break the system, which is why absolute scores are low. Every number above compares the two systems on the same questions.
+
+## Start here
+
+| If you want to… | Open |
+|---|---|
+| Read the final report | [`docs/reports/G02_Final_report_DRAFT.pdf`](docs/reports/G02_Final_report_DRAFT.pdf) (draft for team review) |
+| See the results interactively | [`docs/showcase/index.html`](docs/showcase/index.html): coverage slider on our real predictions, worked examples, team |
+| Understand Step 3 in plain language | [`docs/step3/HANDOVER.md`](docs/step3/HANDOVER.md) |
+| See the full design and every result table | [`docs/step3/design.md`](docs/step3/design.md), [`results/step3_dev_runs/`](results/step3_dev_runs/) |
+| Run the held-out test (when released) | [`notebooks/03_heldout_test.ipynb`](notebooks/03_heldout_test.ipynb) |
+
+## Project steps
+
+| Step | What we did | Status | Main files |
+|---|---|---|---|
+| **1 · Audit** | Reproduced the reference system (21/25 actions match), audited all 25 traces, 3 diagnostic cases, failure taxonomy, index-coverage finding | Done | [`docs/reports/G02_Step1_report.pdf`](docs/reports/G02_Step1_report.pdf), [`docs/audit/`](docs/audit/README.md), [`notebooks/01_failure_demo.ipynb`](notebooks/01_failure_demo.ipynb) |
+| **2 · Benchmark** | 10 self-validated cases covering all 9 categories, with chunk IDs; coverage gaps documented separately | Done, submitted 23 Nov | [`benchmark/G02_benchmark.xlsx`](benchmark/G02_benchmark.xlsx), [`docs/benchmark/`](docs/benchmark/README.md) |
+| **3 · Improvement** | Track A: calibrator on decision-trace features plus self-check, abstention gate; ablation A0–A8, baselines, robustness, cost-sensitive scoring, judge check | Done on dev set | [`docs/step3/design.md`](docs/step3/design.md), [`src/ours/improvement/`](src/ours/improvement/), [`notebooks/02_step3_runs.ipynb`](notebooks/02_step3_runs.ipynb) |
+| **Held-out test** | Protocol fixed in advance: fit once on dev, apply once to the 43 test questions | Notebook ready, waiting for data | [`notebooks/03_heldout_test.ipynb`](notebooks/03_heldout_test.ipynb) |
+| **Final report** | Analyses, results, limitations, reflection, worked examples, contributions | Draft for team review | [`docs/reports/G02_Final_report_DRAFT.pdf`](docs/reports/G02_Final_report_DRAFT.pdf) (source: [`docs/reports/final/`](docs/reports/final/)) |
+
+### Step 3 result files (`results/step3_dev_runs/`)
+
+| File | Contents |
+|---|---|
+| [`step3_results.md`](results/step3_dev_runs/step3_results.md) | Main results and ablation A0–A7, dev and original 25 |
+| [`robustness_family10.md`](results/step3_dev_runs/robustness_family10.md) | Same evaluation with folds and bootstrap grouped by question family |
+| [`extras.md`](results/step3_dev_runs/extras.md) | Cost-sensitive scoring, baselines (self-check alone, run consistency), coefficient stability, self-check vs judge vs human labels |
+| [`clarify_branch.md`](results/step3_dev_runs/clarify_branch.md) | Extension A8 (route to CLARIFY): negative result and why |
+| [`diagnostics.md`](results/step3_dev_runs/diagnostics.md) | Cost, failed runs, action counts, strongest features |
+| [`judge_check.csv`](results/step3_dev_runs/judge_check.csv), [`judge_check_faranak_raw.csv`](results/step3_dev_runs/judge_check_faranak_raw.csv) | Human check of 20 LLM-judge verdicts (analysis: [`docs/step3/judge_check.md`](docs/step3/judge_check.md)) |
+| [`oof_predictions_dev.json`](results/step3_dev_runs/oof_predictions_dev.json) | Out-of-fold confidences behind the report figure and the project page |
+
+Raw runs (every trace, grade and self-check) are in the shared Drive folder `AdvGenAI/step3/run1–run3`.
+
+## Repository layout
+
+```
+reference/        reference implementation, unchanged (never edit)
+src/ours/         our code: traces/ (audit), benchmark/ (chunk IDs), eval/ (run comparison), improvement/ (Step 3)
+notebooks/        00 setup · 01 failure demo · 02 Step 3 runs · 03 held-out test
+tools/            notebook builders and the extra-analysis script
+benchmark/        our submission (G02_benchmark.xlsx) and the instructor's dev set (dev/)
+results/          one folder per run; Step 3 results in step3_dev_runs/
+docs/             audit/, benchmark/, step3/, reports/ (PDFs + final report source), showcase/ (project page)
+```
 
 Indexes, API keys and large files are **not** in git. Indexes come from the shared course Drive (`RAG_Project_Artifact/storage/full_corpus`); keys go in Colab Secrets.
 
-## Where things are
+## How to reproduce
 
-| Step | Status | Start here |
-|---|---|---|
-| 1 · Reference system audit | Done (draft for team review) | [`docs/reports/G02_Step1_report.pdf`](docs/reports/G02_Step1_report.pdf), [`docs/audit/`](docs/audit/README.md) |
-| 1 · Failure demo (Q&A 1) | Ready: replay + index check + live run for 5 cases | [`notebooks/01_failure_demo.ipynb`](notebooks/01_failure_demo.ipynb) |
-| 1 · Reproduction run | Done: 25 questions, 21/25 actions match | [`docs/audit/reproduction_note.md`](docs/audit/reproduction_note.md), [`results/20261117_colab_full_run/`](results/20261117_colab_full_run/README.md) |
-| 2 · Benchmark | Final: 10 self-validated cases, emailed to the instructor by Mon 23 Nov | [`benchmark/G02_benchmark.xlsx`](benchmark/G02_benchmark.xlsx), [`docs/benchmark/`](docs/benchmark/README.md) |
-| 2 · Coverage gaps | Documented separately | [`docs/benchmark/coverage_gaps.md`](docs/benchmark/coverage_gaps.md) |
-| 3 · Improvement | Proposed: Track A (confidence calibration), to confirm at Q&A 3 | [`docs/reports/G02_Step3_track_onepager.pdf`](docs/reports/G02_Step3_track_onepager.pdf), [`docs/audit/failure_taxonomy.md`](docs/audit/failure_taxonomy.md) |
+1. In Google Drive, add a shortcut to `RAG_Project_Artifact` in **My Drive**.
+2. In Colab, add `ANTHROPIC_API_KEY` under Secrets and give the notebook access. Use a T4 GPU runtime.
+3. Run the notebooks in order:
+   - `00_setup_reference_system` sets up and checks the reference system;
+   - `01_failure_demo` covers the Step 1 cases;
+   - `02_step3_runs` runs 3 times on dev + original 25, then self-check, grading and the main analysis (about $12);
+   - `03_heldout_test` is the final test.
+4. To re-run the analyses on saved runs (no model calls):
+   - `python -m src.ours.improvement.step3 RUN1 RUN2 RUN3 --cv question` (main results; `--cv family10` for the robustness check, `--cost 1` for cost-sensitive scoring);
+   - `python tools/step3_extras.py RUN1 RUN2 RUN3` (baselines, cost sensitivity, coefficients, self-check check).
 
-## Getting started (Colab)
-1. In Drive, add a shortcut to `RAG_Project_Artifact` in **My Drive**.
-2. Colab → 🔑 Secrets → `ANTHROPIC_API_KEY` (notebook access on).
-3. Runtime → T4 GPU.
-4. Open `notebooks/00_setup_reference_system.ipynb` and run all the cells.
+## Team and contributions
 
-## Owners
+| Member | Contributions |
+|---|---|
+| **Divya Shori** | Repository and workflow; Colab setup and reproduction; Step 1 audit (trace audit, diagnostic cases, failure taxonomy, index coverage) and report; Step 2 benchmark draft, coverage gaps, validation of cases 001–005 and final selection; Step 3 mechanism, evaluation code and runs, robustness check, cost-sensitive analysis, baselines, clarify-branch extension, held-out protocol and notebook; second rating in the judge check; final report and project page |
+| **Faranak Rahimi** | Step 3 judge check: blind first rating of 20 LLM-judge verdicts |
+| **Hanieh Jebeli** | Validation of benchmark cases 006–014; improvement-track one-pager (Track A vs B, [`docs/reports/G02_Step3_track_onepager.pdf`](docs/reports/G02_Step3_track_onepager.pdf)); Q&A slides (3 Dec); review of the Step 3 code and design (question families, calibration-vs-ranking framing) |
 
-| Work | Owner | Status |
-|---|---|---|
-| Repository setup, structure and contribution workflow | Divya Shori | Done |
-| Colab setup notebook and reproduction of the reference system (test queries + full 25-question run) | Divya Shori | Done |
-| Step 1 audit: trace audit, diagnostic cases (Q4, Q1, Q18), failure taxonomy, index coverage analysis | Divya Shori | Done |
-| Step 1 report (`docs/reports/G02_Step1_report.pdf`) | Divya Shori | Done |
-| Step 2 benchmark draft (14 cases with chunk IDs) and coverage gaps | Divya Shori | Done |
-| Validation of benchmark cases (draft 006–014) | Hanieh Jebeli | Done |
-| Validation of benchmark cases (draft 001–005), final selection of 10 | Divya Shori | Done |
-| Improvement track one-pager (Track A vs B) for Q&A 3 | Hanieh Jebeli | Done (Track A: confidence calibration, `docs/reports/G02_Step3_track_onepager.pdf`) |
-
+*Each member checks their own row before submission.*
 
 ## Milestones
-- [x] **Thu 19 Nov · Q&A 1:** reference system running; ≥3 trace-based cases; initial failure modes
-- [x] **Mon 23 Nov 09:00:** benchmark Excel by email (10 validated cases, ≥4 categories, ≥2 standard factual)
-- [ ] **Wed 26 Nov · Q&A 3:** metrics aligned, improvement track chosen
-- [ ] **Wed 23 Dec · Final submission (ILIAS):** final report + link to this repo (shared with the course instructor's GitHub account)
 
-## Submission requirements (course instructor, Nov 2026)
-- One notebook per step (1–5) is fine, plus a **separate concise final report** (analyses, results, limitations, reflections).
-- Benchmark Excel: **by email** to the course instructor by 23 Nov, 09:00.
-- Final submission on **ILIAS** with the report and a link to this repo (code, notebooks, benchmark, supporting artifacts).
-- Evaluate the 25 original questions on their **original labels**, wrong ones included; describe the label problems in the report, don't fix them (Q&A 1, 19 Nov).
-- Must include **decision traces**, **individual contributions** (see Owners) and **AI-tool-use statements** (`docs/ai_use_log.md`).
+- [x] **Thu 19 Nov · Q&A 1:** reference system running, trace-based cases, initial failure modes
+- [x] **Mon 23 Nov:** benchmark submitted (10 validated cases)
+- [x] **Wed 26 Nov · Q&A:** metrics aligned, Track A chosen
+- [x] **Wed 3 Dec · Q&A:** mechanism, results, trade-offs and ablation presented
+- [x] **13 Dec:** robustness, baselines and cost-sensitive analyses; final report draft; held-out notebook ready
+- [ ] **Held-out test:** run once when the instructor releases the 43 questions
+- [ ] **Team review of the report**, then individual contributions and AI-tool-use statement completed
+- [ ] **Wed 23 Dec · Final submission (ILIAS):** final report and a link to this repository
+
+## Course requirements we follow
+
+- A separate concise final report (analyses, results, limitations, reflections), with **decision traces**, **individual contributions** and an **AI-tool-use statement** ([`docs/ai_use_log.md`](docs/ai_use_log.md)).
+- The 25 original questions are evaluated on their **original labels**, wrong ones included. Label problems are described, not fixed (Q&A 1, 19 Nov).
+- The held-out test set is never used for building or tuning.
 
 ## How we work
-Branch → pull request → review by a teammate → merge to `main`. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## AI tool use
-We log AI assistance as we go in `docs/ai_use_log.md` (tool, what it was used for, how we checked it), because the final report requires it.
+Branch → pull request → review → merge to `main` (see [CONTRIBUTING.md](CONTRIBUTING.md)). Commits are under each member's own name. API keys never go into code.
