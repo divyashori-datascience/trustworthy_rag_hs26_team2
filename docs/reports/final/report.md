@@ -290,7 +290,7 @@ The profiler did not flag the question as ambiguous. Better ambiguity detection 
 |---|---|
 | Divya Shori | Repository and workflow; Colab setup and reproduction; Step 1 audit and report; Step 2 benchmark draft, coverage gaps, validation of cases 001–005; Step 3 mechanism, evaluation code, runs, robustness and cost-sensitivity analyses, baselines, clarify-branch extension, held-out protocol and notebook; second rating in the judge check; final report |
 | Faranak Rahimi | Step 3 judge check: blind first rating of 20 LLM-judge verdicts *[team to complete]* |
-| Hanieh Jebeli | Validation of benchmark cases 006–014; improvement-track one-pager (Track A vs B); Q&A slides (3 Dec); review of the Step 3 code and design (question families, calibration-vs-ranking framing) *[team to complete]* |
+| Hanieh Jebeli | Validation of benchmark cases 006–014; benchmark submission and fix of the completeness-check formulas in G02_benchmark.xlsx; improvement-track one-pager (Track A vs B, LaTeX); Q&A slides and speaker notes, presented the Q&A on 3 Dec; review of the Step 3 code and design (question families, calibration-vs-ranking framing) |
 
 # 10. AI tool use statement
 
