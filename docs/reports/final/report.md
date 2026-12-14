@@ -295,6 +295,7 @@ The profiler did not flag the question as ambiguous. Better ambiguity detection 
 # 10. AI tool use statement
 
 *[Each member to complete from `docs/ai_use_log.md`: which tools, for which parts, how the output was checked.]*
+**Faranak Rahimi:** Used OpenAI ChatGPT (GPT-6) to clarify the judge-check process, evaluation criteria, GitHub workflow, and report review. Checked the instructions and evaluation records manually and made the final judgments independently.
 
 Inside the system, LLMs are part of the method: the reference system's own models, the reference judge prompt for correctness labels, and our self-check. We also used AI assistants for coding help, documentation and drafting this report. Every number in this report was produced by our code and cross-checked against the result files in the repository. Benchmark cases were verified by hand against the source chunks.
 
