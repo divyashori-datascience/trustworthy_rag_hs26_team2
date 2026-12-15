@@ -289,7 +289,7 @@ The profiler did not flag the question as ambiguous. Better ambiguity detection 
 | Member | Contributions |
 |---|---|
 | Divya Shori | Repository and workflow; Colab setup and reproduction; Step 1 audit and report; Step 2 benchmark draft, coverage gaps, validation of cases 001–005; Step 3 mechanism, evaluation code, runs, robustness and cost-sensitivity analyses, baselines, clarify-branch extension, held-out protocol and notebook; second rating in the judge check; final report |
-| Faranak Rahimi |Step 3: Independently evaluated 20 LLM-judge verdicts and documented the results in Google Drive and GitHub.|*
+| Faranak Rahimi |Step 3: Independently evaluated 20 LLM-judge verdicts and documented the results in Google Drive and GitHub.|
 | Hanieh Jebeli | Validation of benchmark cases 006–014; improvement-track one-pager (Track A vs B); Q&A slides (3 Dec); review of the Step 3 code and design (question families, calibration-vs-ranking framing) *[team to complete]* |
 
 # 10. AI tool use statement
