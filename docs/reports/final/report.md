@@ -289,6 +289,8 @@ The profiler did not flag the question as ambiguous. Better ambiguity detection 
 | Member | Contributions |
 |---|---|
 | Divya Shori | Repository and workflow; Colab setup and reproduction; Step 1 audit and report; Step 2 benchmark draft, coverage gaps, validation of cases 001–005; Step 3 mechanism, evaluation code, runs, robustness and cost-sensitivity analyses, baselines, clarify-branch extension, held-out protocol and notebook; second rating in the judge check; final report |
+| Faranak Rahimi | Step 3 judge check: blind first rating of 20 LLM-judge verdicts *[team to complete]* |
+| Hanieh Jebeli | Validation of benchmark cases 006–014; benchmark submission and fix of the completeness-check formulas in G02_benchmark.xlsx; improvement-track one-pager (Track A vs B, LaTeX); Q&A slides and speaker notes, presented the Q&A on 3 Dec; review of the Step 3 code and design (question families, calibration-vs-ranking framing) |
 | Faranak Rahimi |Step 3: Independently evaluated 20 LLM-judge verdicts and documented the results in Google Drive and GitHub.|
 | Hanieh Jebeli | Validation of benchmark cases 006–014; improvement-track one-pager (Track A vs B); Q&A slides (3 Dec); review of the Step 3 code and design (question families, calibration-vs-ranking framing) *[team to complete]* |
 
@@ -298,7 +300,7 @@ The profiler did not flag the question as ambiguous. Better ambiguity detection 
 **Faranak Rahimi:** Used OpenAI ChatGPT (GPT-6) to clarify the judge-check process, evaluation criteria, GitHub workflow, and report review. Checked the instructions and evaluation records manually and made the final judgments independently.
 
 Inside the system, LLMs are part of the method: the reference system's own models, the reference judge prompt for correctness labels, and our self-check. We also used AI assistants for coding help, documentation and drafting this report. Every number in this report was produced by our code and cross-checked against the result files in the repository. Benchmark cases were verified by hand against the source chunks.
-
+**Hanieh Jebeli:** Used Claude (Anthropic Opus 5.5) as a helper code, formula checks, LaTeX formatting, code review, and presentation support. All outputs were manually verified and edited before use.
 # Appendix: where everything is
 
 | What | Where in the repository |
