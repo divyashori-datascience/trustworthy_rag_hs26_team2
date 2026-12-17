@@ -64,6 +64,9 @@ shutil.copy(BASELINE_ROOT / "benchmark" / "reliability_labels.json", lab / "reli
 OUT = WORK / "step3_test"
 TEST_IN = OUT / "input"; TEST_IN.mkdir(parents=True, exist_ok=True)
 cands = [p for p in sorted(TEST_IN.glob("*")) if p.suffix in (".jsonl", ".csv", ".xlsx")]
+if not cands:   # also accept the file dropped next to the dev runs
+    for p in sorted((WORK / "step3").glob("Test_Execution*")):
+        shutil.copy(p, TEST_IN / p.name); cands = [TEST_IN / p.name]
 assert cands, f"Put the test file into {TEST_IN} first."
 os.environ["G02_ROOT"] = str(OURS); os.environ["G02_TEST"] = str(cands[0])
 if str(OURS) not in sys.path: sys.path.insert(0, str(OURS))
