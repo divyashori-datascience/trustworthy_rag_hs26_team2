@@ -1,0 +1,233 @@
+{
+ "qid": "G07-004",
+ "query": "Wie hiess die Rakete, mit der ein ETH-Studierendenteam 2019 am Spaceport America Cup den zweiten Platz in seiner Kategorie erreichte?",
+ "profile": {
+  "lang": "de",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth",
+   "spaceport america cup",
+   "2019",
+   "rakete"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1419,
+   "lang": "de",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth",
+    "spaceport america cup",
+    "2019",
+    "rakete"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1956,
+   "mode": "bm25",
+   "query": "Wie hiess die Rakete, mit der ein ETH-Studierendenteam 2019 am Spaceport America Cup den zweiten Platz in seiner Kategorie erreichte?",
+   "n_chunks": 8,
+   "top_ids": [
+    "ffb562a6e8c78d44f923543a8be33b213f232dd9_fixed_1",
+    "e1b5049ab53945e9fd905aefaf7d2f65b41e2cc0_fixed_3",
+    "ffb562a6e8c78d44f923543a8be33b213f232dd9_fixed_0",
+    "5cf7cf1daeb47d71080360bb79df28fda4891fe8_fixed_0",
+    "9bc432249601b61882334b67ff18f91752eff0bd_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1978,
+   "signals": {
+    "sufficiency": 0.5757,
+    "chunk_agreement": 0.6011,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1978,
+   "action": "generate",
+   "reason": "sufficiency 0.58 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 5588,
+   "draft_answer": "Die bereitgestellten Belege erwähnen zwar die Teilnahme eines ETH-Teams (ARIS) am Spaceport America Cup und die technischen Anforderungen an die Rakete, nennen jedoch keinen Namen der Rakete, mit der 2019 der zweite Platz erreicht wurde.",
+   "citations": [
+    "ffb562a6e8c78d44f923543a8be33b213f232dd9_fixed_1",
+    "ffb562a6e8c78d44f923543a8be33b213f232dd9_fixed_0"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 5588,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 6082,
+   "rewritten_query": "ETH student team rocket Spaceport America Cup 2019 second place category competition vehicle name",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 6838,
+   "mode": "voting",
+   "query": "ETH student team rocket Spaceport America Cup 2019 second place category competition vehicle name",
+   "n_chunks": 8,
+   "top_ids": [
+    "ffb562a6e8c78d44f923543a8be33b213f232dd9_fixed_1",
+    "ffb562a6e8c78d44f923543a8be33b213f232dd9_fixed_0",
+    "9bc432249601b61882334b67ff18f91752eff0bd_fixed_0",
+    "306a9e6d3dad9f3314ce81b08ef66c080a70ecf7_fixed_0",
+    "a54e3c793854faafd91670b8105b1db5f0a1bfee_fixed_3"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 6866,
+   "signals": {
+    "sufficiency": 0.7084,
+    "chunk_agreement": 0.6677,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 6866,
+   "action": "generate",
+   "reason": "sufficiency 0.71 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 11849,
+   "draft_answer": "The evidence mentions that an ETH student rocket team (ARIS) competed at the Spaceport America Cup 2019, but the provided chunks do not state the name of the vehicle or confirm a second-place category finish for the rocket team. (The second-place finish mentioned in the chunks refers to Swissloop at the Hyperloop competition, with a pod named 'Claude Nicollier'—not the rocket competition.)",
+   "citations": [
+    "ffb562a6e8c78d44f923543a8be33b213f232dd9_fixed_0",
+    "ffb562a6e8c78d44f923543a8be33b213f232dd9_fixed_1",
+    "a54e3c793854faafd91670b8105b1db5f0a1bfee_fixed_3"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 11849,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 1
+  },
+  {
+   "step": "recover",
+   "t_ms": 12346,
+   "rewritten_query": "ETH student team Spaceport America Cup 2019 second place rocket name category",
+   "old_mode": "voting",
+   "new_mode": "graphrag",
+   "retries_left": 0
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 12373,
+   "mode": "graphrag",
+   "query": "ETH student team Spaceport America Cup 2019 second place rocket name category",
+   "n_chunks": 8,
+   "top_ids": [
+    "ffb562a6e8c78d44f923543a8be33b213f232dd9_fixed_0",
+    "a54e3c793854faafd91670b8105b1db5f0a1bfee_fixed_3",
+    "ffb562a6e8c78d44f923543a8be33b213f232dd9_fixed_1",
+    "9bc432249601b61882334b67ff18f91752eff0bd_fixed_0",
+    "5034ee4fd0c328c2171e4e98a74d0a587d35cb52_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 12398,
+   "signals": {
+    "sufficiency": 0.7141,
+    "chunk_agreement": 0.6584,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 12398,
+   "action": "generate",
+   "reason": "sufficiency 0.71 ≥ 0.40 → generate",
+   "retries_left": 0
+  },
+  {
+   "step": "generate",
+   "t_ms": 16339,
+   "draft_answer": "The provided chunks discuss ETH's ARIS team participating in the Spaceport America Cup 2019, but they do not specify the rocket's name, the category it competed in, or that it finished in second place. The second-place finish mentioned in the chunks refers to the Swissloop team at the Hyperloop competition (with a pod named 'Claude Nicollier'), not the Spaceport America Cup. So the evidence does not cover the rocket name or category for a second-place finish at Spaceport America Cup 2019.",
+   "citations": [
+    "ffb562a6e8c78d44f923543a8be33b213f232dd9_fixed_0",
+    "a54e3c793854faafd91670b8105b1db5f0a1bfee_fixed_3",
+    "9bc432249601b61882334b67ff18f91752eff0bd_fixed_0"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 16339,
+   "action": "abstain",
+   "reason": "generator found no supporting evidence → abstain",
+   "retries_left": 0
+  },
+  {
+   "step": "final",
+   "t_ms": 16339,
+   "action": "abstain",
+   "answer": null,
+   "abstain_reason": "generator found no supporting evidence → abstain",
+   "confidence": 0.0,
+   "mode_used": "graphrag",
+   "signals": {
+    "sufficiency": 0.7141,
+    "chunk_agreement": 0.6584,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  }
+ ],
+ "final": {
+  "action": "abstain",
+  "answer": null,
+  "abstain_reason": "generator found no supporting evidence → abstain",
+  "confidence": 0.0,
+  "mode_used": "graphrag",
+  "signals": {
+   "sufficiency": 0.7141,
+   "chunk_agreement": 0.6584,
+   "grounding": 0.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.0
+  }
+ }
+}

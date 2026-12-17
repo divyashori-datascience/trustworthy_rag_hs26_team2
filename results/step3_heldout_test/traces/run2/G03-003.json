@@ -1,0 +1,208 @@
+{
+ "qid": "G03-003",
+ "query": "How many companies were spun out of ETH Zurich while Detlef Günther was responsible for knowledge transfer?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth zurich",
+   "detlef günther",
+   "knowledge transfer",
+   "spin-out companies"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1213,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth zurich",
+    "detlef günther",
+    "knowledge transfer",
+    "spin-out companies"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1266,
+   "mode": "bm25",
+   "query": "How many companies were spun out of ETH Zurich while Detlef Günther was responsible for knowledge transfer?",
+   "n_chunks": 8,
+   "top_ids": [
+    "add82cd39c8a8ca675ce03297b1d5b88035062a0_fixed_3",
+    "17398e5af1c8640137d223f2ac077f1e6bc3fda6_fixed_1",
+    "add82cd39c8a8ca675ce03297b1d5b88035062a0_fixed_9",
+    "6acb7cad9bf7aaac9921c168f59658c008781517_fixed_2",
+    "074a3270f0151523b9359556e76e305dd177c8c3_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1296,
+   "signals": {
+    "sufficiency": 0.4783,
+    "chunk_agreement": 0.5774,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1296,
+   "action": "generate",
+   "reason": "sufficiency 0.48 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 2734,
+   "draft_answer": "The provided chunks do not contain information about Detlef Günther's role in knowledge transfer or the number of companies spun out of ETH Zurich during his tenure.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 2734,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 3221,
+   "rewritten_query": "knowledge transfer spin-out companies ETH Zurich Detlef Günther technology transfer office commercialization startups",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 3949,
+   "mode": "voting",
+   "query": "knowledge transfer spin-out companies ETH Zurich Detlef Günther technology transfer office commercialization startups",
+   "n_chunks": 8,
+   "top_ids": [
+    "f7344911a425c45fde15e61b5baece68e996085b_fixed_0",
+    "980e651c034073054b4ce14a297d842808a6c3aa_fixed_0",
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_0",
+    "978863a3cfda98aea8209fb9372751eaa550212e_fixed_2",
+    "978863a3cfda98aea8209fb9372751eaa550212e_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 3979,
+   "signals": {
+    "sufficiency": 0.5968,
+    "chunk_agreement": 0.7071,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 3979,
+   "action": "generate",
+   "reason": "sufficiency 0.60 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 12064,
+   "draft_answer": "The evidence describes ETH Zurich's technology transfer office, called 'ETH transfer', which serves as the contact point for ETH members wanting to set up spin-off companies. It is headed by Silvio Bonaccio, who professionalised ETH transfer and built up the spin-off area from scratch 11 years ago. ETH transfer provides advice and support before and during the founding process, helps young entrepreneurs network with stakeholders, acquire premises, access ETH infrastructure, and find coaches. It also runs the Pioneer Fellowship programme (launched in 2010), which awards stipends of up to CHF 150,000 over 18 months to students and doctoral candidates who want to turn research results into market-ready products. In 2012, 22 new spin-offs were founded, with over a third in ICT, and others in mechanical engineering, consulting/services, electrical engineering, nanotechnology, biotech/pharma and medical devices. The provided chunks do not mention Detlef Günther in connection with knowledge/technology transfer — the head of ETH transfer named in the evidence is Silvio Bonaccio.",
+   "citations": [
+    "f7344911a425c45fde15e61b5baece68e996085b_fixed_0",
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_0",
+    "978863a3cfda98aea8209fb9372751eaa550212e_fixed_2",
+    "978863a3cfda98aea8209fb9372751eaa550212e_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 12064,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 14852,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "All claims in the draft are supported by the evidence chunks, including the role of ETH transfer, Silvio Bonaccio's leadership, the Pioneer Fellowship details, and the 2012 spin-off statistics. The draft correctly notes that Detlef Günther is not mentioned in the evidence.",
+   "signals": {
+    "sufficiency": 0.5968,
+    "chunk_agreement": 0.7071,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8387
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 14852,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 14852,
+   "action": "answer",
+   "answer": "The evidence describes ETH Zurich's technology transfer office, called 'ETH transfer', which serves as the contact point for ETH members wanting to set up spin-off companies. It is headed by Silvio Bonaccio, who professionalised ETH transfer and built up the spin-off area from scratch 11 years ago. ETH transfer provides advice and support before and during the founding process, helps young entrepreneurs network with stakeholders, acquire premises, access ETH infrastructure, and find coaches. It also runs the Pioneer Fellowship programme (launched in 2010), which awards stipends of up to CHF 150,000 over 18 months to students and doctoral candidates who want to turn research results into market-ready products. In 2012, 22 new spin-offs were founded, with over a third in ICT, and others in mechanical engineering, consulting/services, electrical engineering, nanotechnology, biotech/pharma and medical devices. The provided chunks do not mention Detlef Günther in connection with knowledge/technology transfer — the head of ETH transfer named in the evidence is Silvio Bonaccio.",
+   "citations": [
+    "f7344911a425c45fde15e61b5baece68e996085b_fixed_0",
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_0",
+    "978863a3cfda98aea8209fb9372751eaa550212e_fixed_2",
+    "978863a3cfda98aea8209fb9372751eaa550212e_fixed_0"
+   ],
+   "confidence": 0.8387,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.5968,
+    "chunk_agreement": 0.7071,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8387
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "The evidence describes ETH Zurich's technology transfer office, called 'ETH transfer', which serves as the contact point for ETH members wanting to set up spin-off companies. It is headed by Silvio Bonaccio, who professionalised ETH transfer and built up the spin-off area from scratch 11 years ago. ETH transfer provides advice and support before and during the founding process, helps young entrepreneurs network with stakeholders, acquire premises, access ETH infrastructure, and find coaches. It also runs the Pioneer Fellowship programme (launched in 2010), which awards stipends of up to CHF 150,000 over 18 months to students and doctoral candidates who want to turn research results into market-ready products. In 2012, 22 new spin-offs were founded, with over a third in ICT, and others in mechanical engineering, consulting/services, electrical engineering, nanotechnology, biotech/pharma and medical devices. The provided chunks do not mention Detlef Günther in connection with knowledge/technology transfer — the head of ETH transfer named in the evidence is Silvio Bonaccio.",
+  "citations": [
+   "f7344911a425c45fde15e61b5baece68e996085b_fixed_0",
+   "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_0",
+   "978863a3cfda98aea8209fb9372751eaa550212e_fixed_2",
+   "978863a3cfda98aea8209fb9372751eaa550212e_fixed_0"
+  ],
+  "confidence": 0.8387,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.5968,
+   "chunk_agreement": 0.7071,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.8387
+  }
+ }
+}

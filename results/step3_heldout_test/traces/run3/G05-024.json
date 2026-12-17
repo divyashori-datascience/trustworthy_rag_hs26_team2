@@ -1,0 +1,186 @@
+{
+ "qid": "G05-024",
+ "query": "By exactly how many points did geophysicist Stefano Maffei miss out on a Marie Skłodowska-Curie postdoctoral fellowship?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "stefano maffei",
+   "marie skłodowska-curie fellowship",
+   "geophysicist"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1271,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "stefano maffei",
+    "marie skłodowska-curie fellowship",
+    "geophysicist"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1325,
+   "mode": "bm25",
+   "query": "By exactly how many points did geophysicist Stefano Maffei miss out on a Marie Skłodowska-Curie postdoctoral fellowship?",
+   "n_chunks": 8,
+   "top_ids": [
+    "bf8b0648d4654f5fb47e9ae22847b0d7d1d5f8e0_fixed_0",
+    "59428b3122525b8f870baa99d72d19cda3fc0bde_fixed_0",
+    "a5aea81c433845cafb83cd721a5fb4fa264baf0e_fixed_2",
+    "0ad9bd89437944f2ecc9b30f89b735ac7c2638fc_fixed_1",
+    "318a3d6b4767aa4211ef00809f47d0ac45969e50_fixed_2"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1355,
+   "signals": {
+    "sufficiency": 0.3621,
+    "chunk_agreement": 0.5183,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1355,
+   "action": "switch_mode_and_retrieve",
+   "reason": "sufficiency 0.36 < 0.40; mode 'bm25' tried; recovering with a new mode + rewrite",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 1899,
+   "rewritten_query": "Stefano Maffei geophysicist Marie Skłodowska-Curie MSCA postdoctoral fellowship score points margin",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 2750,
+   "mode": "voting",
+   "query": "Stefano Maffei geophysicist Marie Skłodowska-Curie MSCA postdoctoral fellowship score points margin",
+   "n_chunks": 8,
+   "top_ids": [
+    "1a5d2a21ec9382d53c6056651dc7674c60309fc8_fixed_0",
+    "1a5d2a21ec9382d53c6056651dc7674c60309fc8_fixed_1",
+    "0972816db0a25725424c7708ecaa5a23df24971b_fixed_4",
+    "e67ae7e0e5e1eb50ada39da2914b78c0dee5b5d7_fixed_1",
+    "db4243fca79af881c2862b04d1f3044fd408f182_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 2773,
+   "signals": {
+    "sufficiency": 0.6522,
+    "chunk_agreement": 0.6194,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 2773,
+   "action": "generate",
+   "reason": "sufficiency 0.65 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 8055,
+   "draft_answer": "The chunks mention that Stefano Maffei (an Italian-Swiss dual national, implied geophysicist/researcher at ETH) narrowly missed out on a Marie Skłodowska-Curie postdoctoral fellowship, but the specific score and the exact points margin by which he missed the cutoff are not stated in the provided evidence. The chunks do indicate he will continue to be financed by ETH funds in the meantime, and that such a fellowship would have been \"an ideal stepping stone to a professorship.\"",
+   "citations": [
+    "1a5d2a21ec9382d53c6056651dc7674c60309fc8_fixed_1",
+    "1a5d2a21ec9382d53c6056651dc7674c60309fc8_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 8055,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 12207,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft correctly states that the evidence does not provide the specific score or points margin, and the claims it does make (Italian-Swiss dual national, continued ETH funding, 'ideal stepping stone to a professorship') are directly supported by the chunks.",
+   "signals": {
+    "sufficiency": 0.6522,
+    "chunk_agreement": 0.6194,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8609
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 12207,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 12207,
+   "action": "answer",
+   "answer": "The chunks mention that Stefano Maffei (an Italian-Swiss dual national, implied geophysicist/researcher at ETH) narrowly missed out on a Marie Skłodowska-Curie postdoctoral fellowship, but the specific score and the exact points margin by which he missed the cutoff are not stated in the provided evidence. The chunks do indicate he will continue to be financed by ETH funds in the meantime, and that such a fellowship would have been \"an ideal stepping stone to a professorship.\"",
+   "citations": [
+    "1a5d2a21ec9382d53c6056651dc7674c60309fc8_fixed_1",
+    "1a5d2a21ec9382d53c6056651dc7674c60309fc8_fixed_0"
+   ],
+   "confidence": 0.8609,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.6522,
+    "chunk_agreement": 0.6194,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8609
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "The chunks mention that Stefano Maffei (an Italian-Swiss dual national, implied geophysicist/researcher at ETH) narrowly missed out on a Marie Skłodowska-Curie postdoctoral fellowship, but the specific score and the exact points margin by which he missed the cutoff are not stated in the provided evidence. The chunks do indicate he will continue to be financed by ETH funds in the meantime, and that such a fellowship would have been \"an ideal stepping stone to a professorship.\"",
+  "citations": [
+   "1a5d2a21ec9382d53c6056651dc7674c60309fc8_fixed_1",
+   "1a5d2a21ec9382d53c6056651dc7674c60309fc8_fixed_0"
+  ],
+  "confidence": 0.8609,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.6522,
+   "chunk_agreement": 0.6194,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.8609
+  }
+ }
+}

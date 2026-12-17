@@ -1,0 +1,184 @@
+{
+ "qid": "G06-001",
+ "query": "When was the ETH retired members’ association PV ETH founded?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth retired members' association",
+   "pv eth"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1233,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth retired members' association",
+    "pv eth"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1263,
+   "mode": "bm25",
+   "query": "When was the ETH retired members’ association PV ETH founded?",
+   "n_chunks": 8,
+   "top_ids": [
+    "66f182671a0bbbdd2d44be66feff52c787dab74d_fixed_0",
+    "bae611da7c3964d7af4cdc5db58c2e84e4bbaea7_fixed_1",
+    "074a3270f0151523b9359556e76e305dd177c8c3_fixed_0",
+    "0ba574c29250c0786d0db46ffbf089467dc4f0a2_fixed_3",
+    "625ea27b0b509661cbb4f01d2f8400ddc9662821_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1292,
+   "signals": {
+    "sufficiency": 0.3894,
+    "chunk_agreement": 0.5524,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1292,
+   "action": "switch_mode_and_retrieve",
+   "reason": "sufficiency 0.39 < 0.40; mode 'bm25' tried; recovering with a new mode + rewrite",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 1724,
+   "rewritten_query": "ETH retirees association PV ETH founding date establishment history",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 2158,
+   "mode": "voting",
+   "query": "ETH retirees association PV ETH founding date establishment history",
+   "n_chunks": 8,
+   "top_ids": [
+    "a6f1d62fbd8f1685856f6dc39cbe60b6eee3847b_fixed_0",
+    "5490fe132e606aeccc0fbd3b4822353c3bfdd704_fixed_0",
+    "65abfde52dbdb2cbf89d4c5bcb6e38ba0deb2995_fixed_2",
+    "a6f9b95f14f0e15c55b8c4993e3e656a115502f2_fixed_0",
+    "67d8cf062cf69fe4b606d057b314a128c74d5330_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 2180,
+   "signals": {
+    "sufficiency": 0.6382,
+    "chunk_agreement": 0.6465,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 2180,
+   "action": "generate",
+   "reason": "sufficiency 0.64 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 5459,
+   "draft_answer": "The ETH retirees association (Pensionierten-Vereinigung PV ETH) was founded on 25 March 1976 by retired employees of ETH Zurich. Its purpose is to promote and maintain friendly relations between former members of ETH Zurich and its four research institutes by organising social and cultural events. Since 2013, the PV ETH has regularly informed its members about its activities via a newsletter.",
+   "citations": [
+    "a6f1d62fbd8f1685856f6dc39cbe60b6eee3847b_fixed_0",
+    "5490fe132e606aeccc0fbd3b4822353c3bfdd704_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 5459,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 7392,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "All claims in the draft (founding date 25 March 1976, founders, purpose, four research institutes, social/cultural events, newsletter since 2013) are directly supported by the evidence chunks.",
+   "signals": {
+    "sufficiency": 0.6382,
+    "chunk_agreement": 0.6465,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8553
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 7392,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 7392,
+   "action": "answer",
+   "answer": "The ETH retirees association (Pensionierten-Vereinigung PV ETH) was founded on 25 March 1976 by retired employees of ETH Zurich. Its purpose is to promote and maintain friendly relations between former members of ETH Zurich and its four research institutes by organising social and cultural events. Since 2013, the PV ETH has regularly informed its members about its activities via a newsletter.",
+   "citations": [
+    "a6f1d62fbd8f1685856f6dc39cbe60b6eee3847b_fixed_0",
+    "5490fe132e606aeccc0fbd3b4822353c3bfdd704_fixed_0"
+   ],
+   "confidence": 0.8553,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.6382,
+    "chunk_agreement": 0.6465,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8553
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "The ETH retirees association (Pensionierten-Vereinigung PV ETH) was founded on 25 March 1976 by retired employees of ETH Zurich. Its purpose is to promote and maintain friendly relations between former members of ETH Zurich and its four research institutes by organising social and cultural events. Since 2013, the PV ETH has regularly informed its members about its activities via a newsletter.",
+  "citations": [
+   "a6f1d62fbd8f1685856f6dc39cbe60b6eee3847b_fixed_0",
+   "5490fe132e606aeccc0fbd3b4822353c3bfdd704_fixed_0"
+  ],
+  "confidence": 0.8553,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.6382,
+   "chunk_agreement": 0.6465,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.8553
+  }
+ }
+}

@@ -1,0 +1,210 @@
+{
+ "qid": "G05-014",
+ "query": "Which measure of GPS signal quality was affected by heavy rainfall and thunderstorms in the ETH study on detecting storms?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "gps signal quality",
+   "rainfall",
+   "thunderstorms",
+   "eth",
+   "storm detection"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1294,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "gps signal quality",
+    "rainfall",
+    "thunderstorms",
+    "eth",
+    "storm detection"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1354,
+   "mode": "bm25",
+   "query": "Which measure of GPS signal quality was affected by heavy rainfall and thunderstorms in the ETH study on detecting storms?",
+   "n_chunks": 8,
+   "top_ids": [
+    "667f8c5af769886aa26f53dfb876898a4baa2eab_fixed_1",
+    "d32a0844e15ef02f3bd1e9fecdeda8c380fb0f9f_fixed_0",
+    "f42432c2ae1eb8ff8cf7deea2e9e2b04c554bebd_fixed_1",
+    "328670d57ed2dddbf33f4ac04415cedb83f7079a_fixed_0",
+    "f42432c2ae1eb8ff8cf7deea2e9e2b04c554bebd_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1383,
+   "signals": {
+    "sufficiency": 0.4746,
+    "chunk_agreement": 0.5877,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1383,
+   "action": "generate",
+   "reason": "sufficiency 0.47 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 3978,
+   "draft_answer": "The provided chunks do not discuss an ETH study on detecting storms via GPS signal quality, so the specific measure affected by heavy rainfall and thunderstorms cannot be determined from the evidence.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 3978,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 4553,
+   "rewritten_query": "GPS signal quality degradation heavy rainfall thunderstorm detection ETH atmospheric conditions PDOP GDOP carrier-to-noise ratio",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 5316,
+   "mode": "voting",
+   "query": "GPS signal quality degradation heavy rainfall thunderstorm detection ETH atmospheric conditions PDOP GDOP carrier-to-noise ratio",
+   "n_chunks": 8,
+   "top_ids": [
+    "92b013d90e9216daea6bb10a5a926e8b7355f04f_fixed_1",
+    "92b013d90e9216daea6bb10a5a926e8b7355f04f_fixed_0",
+    "edbdcd0b39c8657168da720278f0c89ff1e309fa_fixed_1",
+    "193ee0e436653487df78e95bd043406b2846273e_fixed_5",
+    "193ee0e436653487df78e95bd043406b2846273e_fixed_2"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 5337,
+   "signals": {
+    "sufficiency": 0.6748,
+    "chunk_agreement": 0.713,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 5337,
+   "action": "generate",
+   "reason": "sufficiency 0.67 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 13120,
+   "draft_answer": "ETH Zurich researchers (led by Benedikt Soja, Professor of Space Geodesy) have shown that extreme weather events such as heavy rainfall and thunderstorms degrade the quality of GPS signals, and that this effect can potentially be used to detect and even forecast storms. Analyzing data from two severe storms in summer 2021 (including the storm over Zurich on 13 July 2021), they found that the signal-to-noise ratio (SNR) of GPS satellite signals dropped significantly during the storm events and returned to normal once the storm had passed. They confirmed the timing by comparing with university radar data. The findings were published in Aichinger-Rosenberger et al., Geophysical Research Letters 2023 (doi:10.1029/2023GL104916). The provided chunks do not mention PDOP, GDOP, or carrier-to-noise ratio specifically — the degradation metric discussed is the signal-to-noise ratio (SNR).",
+   "citations": [
+    "92b013d90e9216daea6bb10a5a926e8b7355f04f_fixed_0",
+    "92b013d90e9216daea6bb10a5a926e8b7355f04f_fixed_1",
+    "193ee0e436653487df78e95bd043406b2846273e_fixed_2",
+    "193ee0e436653487df78e95bd043406b2846273e_fixed_5"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 13120,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 16173,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "All claims in the draft (ETH researchers led by Benedikt Soja, storms in summer 2021 including 13 July 2021, SNR drop and recovery, radar comparison, publication citation) are supported by the evidence chunks. The draft correctly notes that PDOP, GDOP, and carrier-to-noise ratio are not mentioned.",
+   "signals": {
+    "sufficiency": 0.6748,
+    "chunk_agreement": 0.713,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8699
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 16173,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 16173,
+   "action": "answer",
+   "answer": "ETH Zurich researchers (led by Benedikt Soja, Professor of Space Geodesy) have shown that extreme weather events such as heavy rainfall and thunderstorms degrade the quality of GPS signals, and that this effect can potentially be used to detect and even forecast storms. Analyzing data from two severe storms in summer 2021 (including the storm over Zurich on 13 July 2021), they found that the signal-to-noise ratio (SNR) of GPS satellite signals dropped significantly during the storm events and returned to normal once the storm had passed. They confirmed the timing by comparing with university radar data. The findings were published in Aichinger-Rosenberger et al., Geophysical Research Letters 2023 (doi:10.1029/2023GL104916). The provided chunks do not mention PDOP, GDOP, or carrier-to-noise ratio specifically — the degradation metric discussed is the signal-to-noise ratio (SNR).",
+   "citations": [
+    "92b013d90e9216daea6bb10a5a926e8b7355f04f_fixed_0",
+    "92b013d90e9216daea6bb10a5a926e8b7355f04f_fixed_1",
+    "193ee0e436653487df78e95bd043406b2846273e_fixed_2",
+    "193ee0e436653487df78e95bd043406b2846273e_fixed_5"
+   ],
+   "confidence": 0.8699,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.6748,
+    "chunk_agreement": 0.713,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8699
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "ETH Zurich researchers (led by Benedikt Soja, Professor of Space Geodesy) have shown that extreme weather events such as heavy rainfall and thunderstorms degrade the quality of GPS signals, and that this effect can potentially be used to detect and even forecast storms. Analyzing data from two severe storms in summer 2021 (including the storm over Zurich on 13 July 2021), they found that the signal-to-noise ratio (SNR) of GPS satellite signals dropped significantly during the storm events and returned to normal once the storm had passed. They confirmed the timing by comparing with university radar data. The findings were published in Aichinger-Rosenberger et al., Geophysical Research Letters 2023 (doi:10.1029/2023GL104916). The provided chunks do not mention PDOP, GDOP, or carrier-to-noise ratio specifically — the degradation metric discussed is the signal-to-noise ratio (SNR).",
+  "citations": [
+   "92b013d90e9216daea6bb10a5a926e8b7355f04f_fixed_0",
+   "92b013d90e9216daea6bb10a5a926e8b7355f04f_fixed_1",
+   "193ee0e436653487df78e95bd043406b2846273e_fixed_2",
+   "193ee0e436653487df78e95bd043406b2846273e_fixed_5"
+  ],
+  "confidence": 0.8699,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.6748,
+   "chunk_agreement": 0.713,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.8699
+  }
+ }
+}

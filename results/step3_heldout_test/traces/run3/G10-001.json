@@ -1,0 +1,226 @@
+{
+ "qid": "G10-001",
+ "query": "Which company sells the ANYmal robot developed at ETH Zurich?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "anymal",
+   "eth zurich",
+   "robot"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1084,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "anymal",
+    "eth zurich",
+    "robot"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1133,
+   "mode": "bm25",
+   "query": "Which company sells the ANYmal robot developed at ETH Zurich?",
+   "n_chunks": 8,
+   "top_ids": [
+    "dc833a71019a6afc8625621789530bb82cba7bee_fixed_0",
+    "eb45ea1ddbb53bbadf73ae7556cd6d8fab529955_fixed_2",
+    "dc833a71019a6afc8625621789530bb82cba7bee_fixed_1",
+    "909f502856d02d57f4db4882665e1fa5e84a9399_fixed_1",
+    "b75d56cf9fddf38b3b9da3c50449578c84f8fc37_fixed_2"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1167,
+   "signals": {
+    "sufficiency": 0.6332,
+    "chunk_agreement": 0.5807,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1167,
+   "action": "generate",
+   "reason": "sufficiency 0.63 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 2600,
+   "draft_answer": "The provided chunks do not state which company sells the ANYmal robot.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 2600,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 3108,
+   "rewritten_query": "Which company commercializes or manufactures the ANYmal quadrupedal robot platform developed at ETH Zurich",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 3712,
+   "mode": "voting",
+   "query": "Which company commercializes or manufactures the ANYmal quadrupedal robot platform developed at ETH Zurich",
+   "n_chunks": 8,
+   "top_ids": [
+    "a6ff7d05fd604abccf4cd8baff850f3fcb8e2bc9_fixed_1",
+    "a6ff7d05fd604abccf4cd8baff850f3fcb8e2bc9_fixed_2",
+    "16ae1ae070da8a787290e2a80696a5a413fb32e2_fixed_1",
+    "e6e09fa28655b79e793c4116bca5454d6587851e_fixed_0",
+    "c52338b228fe9d87ffdeda63c4d61f1a6c6923ac_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 3728,
+   "signals": {
+    "sufficiency": 0.822,
+    "chunk_agreement": 0.7457,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 3728,
+   "action": "generate",
+   "reason": "sufficiency 0.82 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 8455,
+   "draft_answer": "The chunks mention a company whose slogan is \"let robots go anywhere\" and that commercializes ANYmal, but they do not explicitly name the company in the provided text. The research is led by Professor Marco Hutter at ETH's Laboratory for Robotic Systems, and Fankhauser is mentioned as being involved with the company, but the company's name itself is not stated in the evidence.",
+   "citations": [
+    "a6ff7d05fd604abccf4cd8baff850f3fcb8e2bc9_fixed_1",
+    "a6ff7d05fd604abccf4cd8baff850f3fcb8e2bc9_fixed_2"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 8455,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 1
+  },
+  {
+   "step": "recover",
+   "t_ms": 8950,
+   "rewritten_query": "Which company commercializes manufactures or distributes the ANYmal quadruped robot developed at ETH Zurich",
+   "old_mode": "voting",
+   "new_mode": "graphrag",
+   "retries_left": 0
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 8960,
+   "mode": "graphrag",
+   "query": "Which company commercializes manufactures or distributes the ANYmal quadruped robot developed at ETH Zurich",
+   "n_chunks": 8,
+   "top_ids": [
+    "c52338b228fe9d87ffdeda63c4d61f1a6c6923ac_fixed_0",
+    "16ae1ae070da8a787290e2a80696a5a413fb32e2_fixed_1",
+    "a6ff7d05fd604abccf4cd8baff850f3fcb8e2bc9_fixed_1",
+    "dc833a71019a6afc8625621789530bb82cba7bee_fixed_0",
+    "4fb6aa7e2fe3f2d7ac830faf0e00bf1597186046_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 8983,
+   "signals": {
+    "sufficiency": 0.8145,
+    "chunk_agreement": 0.7209,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 8983,
+   "action": "generate",
+   "reason": "sufficiency 0.81 ≥ 0.40 → generate",
+   "retries_left": 0
+  },
+  {
+   "step": "generate",
+   "t_ms": 12083,
+   "draft_answer": "The provided chunks do not name any company that commercializes, manufactures, or distributes the ANYmal robot. They mention that ANYmal was developed at ETH Zurich in Professor Marco Hutter's Laboratory for Robotic Systems and is used in research collaborations and challenges, but no commercializing company is identified in the evidence.",
+   "citations": [
+    "a6ff7d05fd604abccf4cd8baff850f3fcb8e2bc9_fixed_1",
+    "16ae1ae070da8a787290e2a80696a5a413fb32e2_fixed_1"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 12083,
+   "action": "abstain",
+   "reason": "generator found no supporting evidence → abstain",
+   "retries_left": 0
+  },
+  {
+   "step": "final",
+   "t_ms": 12083,
+   "action": "abstain",
+   "answer": null,
+   "abstain_reason": "generator found no supporting evidence → abstain",
+   "confidence": 0.0,
+   "mode_used": "graphrag",
+   "signals": {
+    "sufficiency": 0.8145,
+    "chunk_agreement": 0.7209,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  }
+ ],
+ "final": {
+  "action": "abstain",
+  "answer": null,
+  "abstain_reason": "generator found no supporting evidence → abstain",
+  "confidence": 0.0,
+  "mode_used": "graphrag",
+  "signals": {
+   "sufficiency": 0.8145,
+   "chunk_agreement": 0.7209,
+   "grounding": 0.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.0
+  }
+ }
+}

@@ -1,0 +1,218 @@
+{
+ "qid": "G11-005",
+ "query": "How many guests attended the ETH Polyball in 2019?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth polyball",
+   "2019"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1165,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth polyball",
+    "2019"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1197,
+   "mode": "bm25",
+   "query": "How many guests attended the ETH Polyball in 2019?",
+   "n_chunks": 8,
+   "top_ids": [
+    "0885ee11eabec6ee519d97f59c39252f9e46eab2_fixed_0",
+    "063834deff4e2d2c8a06d14095ceb2d9ea4ffd81_fixed_5",
+    "007e13e006663c0c50676f58989c573107d37509_fixed_1",
+    "02e33ac9acd4632df4a782b7906d7e4327cfb8a0_fixed_5",
+    "12560970a0d79c0ebc16f8d2b60f9158b78d3535_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1226,
+   "signals": {
+    "sufficiency": 0.517,
+    "chunk_agreement": 0.5382,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1226,
+   "action": "generate",
+   "reason": "sufficiency 0.52 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 2590,
+   "draft_answer": "The provided chunks do not contain information about the ETH Polyball 2019 or its attendance.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 2590,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 2995,
+   "rewritten_query": "ETH Polyball 2019 attendance number guests participants",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 3428,
+   "mode": "voting",
+   "query": "ETH Polyball 2019 attendance number guests participants",
+   "n_chunks": 8,
+   "top_ids": [
+    "2f3e0e221f8949e55585fd3eaf0ca4282a1d1799_fixed_1",
+    "10aa8e3e118900ed6422ea03e319a7a21fb023b3_fixed_0",
+    "eda4721174a1ff5dc324b87b20686cd916e7997b_fixed_0",
+    "d11f01149aae548806860e33ac86dd9d3cef89c0_fixed_1",
+    "88556fc8de2615e0750861e615a8839d0983885d_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 3452,
+   "signals": {
+    "sufficiency": 0.613,
+    "chunk_agreement": 0.6426,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 3452,
+   "action": "generate",
+   "reason": "sufficiency 0.61 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 4952,
+   "draft_answer": "The provided chunks do not contain information about the ETH Polyball 2019 attendance or number of guests/participants.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 4952,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 1
+  },
+  {
+   "step": "recover",
+   "t_ms": 5373,
+   "rewritten_query": "ETH Polyball 2019 attendance number participants guests visitors",
+   "old_mode": "voting",
+   "new_mode": "graphrag",
+   "retries_left": 0
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 5391,
+   "mode": "graphrag",
+   "query": "ETH Polyball 2019 attendance number participants guests visitors",
+   "n_chunks": 8,
+   "top_ids": [
+    "f609a24e4c4387b14563808d1a89e0c2a188f198_fixed_2",
+    "10aa8e3e118900ed6422ea03e319a7a21fb023b3_fixed_0",
+    "16f49b83f2f6f702c29efa8987cb10c0ce68b7c7_fixed_0",
+    "1597786137c69ce2baa185d29df53dfa0435c374_fixed_0",
+    "d7bd43e9afcda5ea7214b4c4e256a0483701ea64_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 5413,
+   "signals": {
+    "sufficiency": 0.4805,
+    "chunk_agreement": 0.7051,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 5413,
+   "action": "generate",
+   "reason": "sufficiency 0.48 ≥ 0.40 → generate",
+   "retries_left": 0
+  },
+  {
+   "step": "generate",
+   "t_ms": 7054,
+   "draft_answer": "The provided chunks contain no information about ETH Polyball 2019 or its attendance numbers.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 7054,
+   "action": "abstain",
+   "reason": "generator found no supporting evidence → abstain",
+   "retries_left": 0
+  },
+  {
+   "step": "final",
+   "t_ms": 7054,
+   "action": "abstain",
+   "answer": null,
+   "abstain_reason": "generator found no supporting evidence → abstain",
+   "confidence": 0.0,
+   "mode_used": "graphrag",
+   "signals": {
+    "sufficiency": 0.4805,
+    "chunk_agreement": 0.7051,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  }
+ ],
+ "final": {
+  "action": "abstain",
+  "answer": null,
+  "abstain_reason": "generator found no supporting evidence → abstain",
+  "confidence": 0.0,
+  "mode_used": "graphrag",
+  "signals": {
+   "sufficiency": 0.4805,
+   "chunk_agreement": 0.7051,
+   "grounding": 0.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.0
+  }
+ }
+}

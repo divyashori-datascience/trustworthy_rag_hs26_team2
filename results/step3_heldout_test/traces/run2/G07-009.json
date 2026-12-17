@@ -1,0 +1,225 @@
+{
+ "qid": "G07-009",
+ "query": "In which year was the company founded that commercialises ETH's four-legged walking robot?",
+ "profile": {
+  "lang": "en",
+  "query_type": "multihop",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth",
+   "walking robot",
+   "company founded"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1461,
+   "lang": "en",
+   "query_type": "multihop",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth",
+    "walking robot",
+    "company founded"
+   ],
+   "initial_mode": "graphrag"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1472,
+   "mode": "graphrag",
+   "query": "In which year was the company founded that commercialises ETH's four-legged walking robot?",
+   "n_chunks": 8,
+   "top_ids": [
+    "c52338b228fe9d87ffdeda63c4d61f1a6c6923ac_fixed_0",
+    "a6ff7d05fd604abccf4cd8baff850f3fcb8e2bc9_fixed_1",
+    "16ae1ae070da8a787290e2a80696a5a413fb32e2_fixed_1",
+    "dc833a71019a6afc8625621789530bb82cba7bee_fixed_2",
+    "8817fcc77493a2c59d985adcc55fa1a57b875da9_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1494,
+   "signals": {
+    "sufficiency": 0.6032,
+    "chunk_agreement": 0.7218,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1494,
+   "action": "generate",
+   "reason": "sufficiency 0.60 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 5275,
+   "draft_answer": "The provided chunks do not state the founding year of the company that commercialises ETH's four-legged walking robot (ANYmal).",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 5275,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 5789,
+   "rewritten_query": "In which year was founded the company that commercializes ETH Zurich's quadruped walking robot OR four-legged locomotion robot",
+   "old_mode": "graphrag",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 6780,
+   "mode": "voting",
+   "query": "In which year was founded the company that commercializes ETH Zurich's quadruped walking robot OR four-legged locomotion robot",
+   "n_chunks": 8,
+   "top_ids": [
+    "16ae1ae070da8a787290e2a80696a5a413fb32e2_fixed_1",
+    "b75d56cf9fddf38b3b9da3c50449578c84f8fc37_fixed_0",
+    "a6ff7d05fd604abccf4cd8baff850f3fcb8e2bc9_fixed_1",
+    "7723b4cecca5264c7c9d1e922d9ae0117e51bba0_fixed_1",
+    "ae5b830c9cab4ca4e9e224525d7202e8c45858d7_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 6808,
+   "signals": {
+    "sufficiency": 0.6959,
+    "chunk_agreement": 0.7193,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 6808,
+   "action": "generate",
+   "reason": "sufficiency 0.70 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 9070,
+   "draft_answer": "The provided chunks mention that ETH Zurich's quadruped robot ANYmal is used commercially for industrial inspections, but they do not state the name of the company that commercializes it or the year that company was founded.",
+   "citations": [
+    "b75d56cf9fddf38b3b9da3c50449578c84f8fc37_fixed_0"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 9070,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 1
+  },
+  {
+   "step": "recover",
+   "t_ms": 9613,
+   "rewritten_query": "In which year was founded the company commercializing ETH Zurich's quadrupedal walking robot OR legged locomotion robot",
+   "old_mode": "voting",
+   "new_mode": "confidence",
+   "retries_left": 0
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 10325,
+   "mode": "confidence",
+   "query": "In which year was founded the company commercializing ETH Zurich's quadrupedal walking robot OR legged locomotion robot",
+   "n_chunks": 8,
+   "top_ids": [
+    "16ae1ae070da8a787290e2a80696a5a413fb32e2_fixed_1",
+    "a6ff7d05fd604abccf4cd8baff850f3fcb8e2bc9_fixed_1",
+    "dc833a71019a6afc8625621789530bb82cba7bee_fixed_1",
+    "7723b4cecca5264c7c9d1e922d9ae0117e51bba0_fixed_1",
+    "c52338b228fe9d87ffdeda63c4d61f1a6c6923ac_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 10341,
+   "signals": {
+    "sufficiency": 0.5998,
+    "chunk_agreement": 0.7132,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 10341,
+   "action": "generate",
+   "reason": "sufficiency 0.60 ≥ 0.40 → generate",
+   "retries_left": 0
+  },
+  {
+   "step": "generate",
+   "t_ms": 14691,
+   "draft_answer": "The provided chunks do not state the founding year of the company commercializing ETH Zurich's quadrupedal walking robot ANYmal (ANYbotics). The evidence mentions ANYmal and Professor Marco Hutter's research but does not give a company founding date.",
+   "citations": [
+    "a6ff7d05fd604abccf4cd8baff850f3fcb8e2bc9_fixed_1",
+    "16ae1ae070da8a787290e2a80696a5a413fb32e2_fixed_1"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 14691,
+   "action": "abstain",
+   "reason": "generator found no supporting evidence → abstain",
+   "retries_left": 0
+  },
+  {
+   "step": "final",
+   "t_ms": 14691,
+   "action": "abstain",
+   "answer": null,
+   "abstain_reason": "generator found no supporting evidence → abstain",
+   "confidence": 0.0,
+   "mode_used": "confidence",
+   "signals": {
+    "sufficiency": 0.5998,
+    "chunk_agreement": 0.7132,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  }
+ ],
+ "final": {
+  "action": "abstain",
+  "answer": null,
+  "abstain_reason": "generator found no supporting evidence → abstain",
+  "confidence": 0.0,
+  "mode_used": "confidence",
+  "signals": {
+   "sufficiency": 0.5998,
+   "chunk_agreement": 0.7132,
+   "grounding": 0.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.0
+  }
+ }
+}

@@ -1,0 +1,204 @@
+{
+ "qid": "G02-003",
+ "query": "Which gene variant linked to tendon stiffness is common in people of West African ancestry, and what disease does it protect against?",
+ "profile": {
+  "lang": "en",
+  "query_type": "multihop",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "gene variant",
+   "tendon stiffness",
+   "west african ancestry",
+   "disease protection"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1693,
+   "lang": "en",
+   "query_type": "multihop",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "gene variant",
+    "tendon stiffness",
+    "west african ancestry",
+    "disease protection"
+   ],
+   "initial_mode": "graphrag"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1703,
+   "mode": "graphrag",
+   "query": "Which gene variant linked to tendon stiffness is common in people of West African ancestry, and what disease does it protect against?",
+   "n_chunks": 8,
+   "top_ids": [
+    "084aa327c323676bc356a6bb7be91132ec415d62_fixed_1",
+    "b06e3d821d597f3b6f2ad6005dc930f518ee7ac3_fixed_4",
+    "b391e9189684d3b2a19d0da5edf7de0f3e5d7cfa_fixed_1",
+    "265fd2b8596f9b63c1234980d95002583b5f7329_fixed_1",
+    "579accbddb3845ae6c126a2d625b24cb9c1e81e2_fixed_3"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1732,
+   "signals": {
+    "sufficiency": 0.5341,
+    "chunk_agreement": 0.5988,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1732,
+   "action": "generate",
+   "reason": "sufficiency 0.53 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 6594,
+   "draft_answer": "The provided chunks mention a gene variant related to how tendons become stiffer and stronger, but they do not specify the name of the variant, its prevalence in people of West African ancestry, or any disease it protects against.",
+   "citations": [
+    "084aa327c323676bc356a6bb7be91132ec415d62_fixed_1"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 6594,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 7344,
+   "rewritten_query": "gene variant tendon stiffness West African ancestry disease protection OR resistance fibrinogen FGB polymorphism sickle cell",
+   "old_mode": "graphrag",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 7476,
+   "mode": "voting",
+   "query": "gene variant tendon stiffness West African ancestry disease protection OR resistance fibrinogen FGB polymorphism sickle cell",
+   "n_chunks": 8,
+   "top_ids": [
+    "084aa327c323676bc356a6bb7be91132ec415d62_fixed_1",
+    "084aa327c323676bc356a6bb7be91132ec415d62_fixed_0",
+    "8e6acf65a785bc5c1dcaa5ae172ae98baf7439e5_fixed_1",
+    "54853b9cd9e39e8befaedef0864b1b4090937074_fixed_2",
+    "b391e9189684d3b2a19d0da5edf7de0f3e5d7cfa_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 7499,
+   "signals": {
+    "sufficiency": 0.7014,
+    "chunk_agreement": 0.6433,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 7499,
+   "action": "generate",
+   "reason": "sufficiency 0.70 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 12325,
+   "draft_answer": "The gene variant is E756DEL, affecting an ion channel protein involved in tendon stiffness. This variant is clustered in individuals of West African ancestry — about one-third of people of African descent carry it, while it is rare elsewhere. Carriers are protected from severe cases of malaria, which is thought to explain why the variant became prevalent in that population. The evidence chunks do not mention fibrinogen, FGB polymorphism, or sickle cell disease.",
+   "citations": [
+    "084aa327c323676bc356a6bb7be91132ec415d62_fixed_0",
+    "084aa327c323676bc356a6bb7be91132ec415d62_fixed_1"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 12325,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 15367,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "All claims in the draft (E756DEL variant, ion channel protein, West African ancestry clustering, one-third prevalence, malaria protection) are directly supported by chunk 084aa327...fixed_0. The draft correctly notes that fibrinogen/FGB/sickle cell are not mentioned in the evidence.",
+   "signals": {
+    "sufficiency": 0.7014,
+    "chunk_agreement": 0.6433,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8806
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 15367,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 15367,
+   "action": "answer",
+   "answer": "The gene variant is E756DEL, affecting an ion channel protein involved in tendon stiffness. This variant is clustered in individuals of West African ancestry — about one-third of people of African descent carry it, while it is rare elsewhere. Carriers are protected from severe cases of malaria, which is thought to explain why the variant became prevalent in that population. The evidence chunks do not mention fibrinogen, FGB polymorphism, or sickle cell disease.",
+   "citations": [
+    "084aa327c323676bc356a6bb7be91132ec415d62_fixed_0",
+    "084aa327c323676bc356a6bb7be91132ec415d62_fixed_1"
+   ],
+   "confidence": 0.8806,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.7014,
+    "chunk_agreement": 0.6433,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8806
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "The gene variant is E756DEL, affecting an ion channel protein involved in tendon stiffness. This variant is clustered in individuals of West African ancestry — about one-third of people of African descent carry it, while it is rare elsewhere. Carriers are protected from severe cases of malaria, which is thought to explain why the variant became prevalent in that population. The evidence chunks do not mention fibrinogen, FGB polymorphism, or sickle cell disease.",
+  "citations": [
+   "084aa327c323676bc356a6bb7be91132ec415d62_fixed_0",
+   "084aa327c323676bc356a6bb7be91132ec415d62_fixed_1"
+  ],
+  "confidence": 0.8806,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.7014,
+   "chunk_agreement": 0.6433,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.8806
+  }
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "qid": "G04-002",
+ "query": "How much did the knitted formwork of the KnitCandela shell in Mexico City weigh, and how much concrete did it carry?",
+ "profile": {
+  "lang": "en",
+  "query_type": "multihop",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "knitcandela",
+   "mexico city",
+   "knitted formwork",
+   "concrete"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1406,
+   "lang": "en",
+   "query_type": "multihop",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "knitcandela",
+    "mexico city",
+    "knitted formwork",
+    "concrete"
+   ],
+   "initial_mode": "graphrag"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1422,
+   "mode": "graphrag",
+   "query": "How much did the knitted formwork of the KnitCandela shell in Mexico City weigh, and how much concrete did it carry?",
+   "n_chunks": 8,
+   "top_ids": [
+    "7b9120fc0b2972732e06d343e1528527ac2ffb56_fixed_2",
+    "780baac64c6adee2c9fbd6e1418eb86fef0b3ad0_fixed_4",
+    "7b9120fc0b2972732e06d343e1528527ac2ffb56_fixed_0",
+    "7b9120fc0b2972732e06d343e1528527ac2ffb56_fixed_1",
+    "da432afa3013f765e33f21b2fa5b064dbc43d32b_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1449,
+   "signals": {
+    "sufficiency": 0.544,
+    "chunk_agreement": 0.7235,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1449,
+   "action": "generate",
+   "reason": "sufficiency 0.54 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 3029,
+   "draft_answer": "The provided chunks do not contain any information about the KnitCandela shell in Mexico City, its knitted formwork weight, or the amount of concrete it carried.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 3029,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 3497,
+   "rewritten_query": "knitted formwork KnitCandela shell Mexico City weight concrete load capacity structural performance",
+   "old_mode": "graphrag",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 4114,
+   "mode": "voting",
+   "query": "knitted formwork KnitCandela shell Mexico City weight concrete load capacity structural performance",
+   "n_chunks": 8,
+   "top_ids": [
+    "c2215c8e4432327810f2221009daa41a4e997d90_fixed_0",
+    "fd3d2995707d8c4951e4097ae9c222d14f42638c_fixed_1",
+    "c2215c8e4432327810f2221009daa41a4e997d90_fixed_1",
+    "6f21c854caac4601aef9f399a7f3b09798788f75_fixed_0",
+    "8b0935919541ebfd1f76e4171e0de1e271ec173c_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 4136,
+   "signals": {
+    "sufficiency": 0.6383,
+    "chunk_agreement": 0.7147,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 4136,
+   "action": "generate",
+   "reason": "sufficiency 0.64 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 12039,
+   "draft_answer": "The KnitCandela project, developed at ETH Zurich, used a knitted textile formwork weighing just 55 kilograms to support 5 tonnes of concrete. An industrial knitting machine produced the double-layered 3D textile shuttering in 36 hours, following a digitally generated pattern, consisting of four long strips. The lower layer formed the visible, patterned ceiling, while the upper layer held cables for the formwork system and pockets for balloons that created hollow spaces to save material and weight. The shell was knitted in one go, unlike the earlier HiLo roof which used a network of steel cables and sewn textile. The evidence does not provide specific details on the shell's load capacity or detailed structural performance metrics beyond the fact that the lightweight knitted formwork successfully supported 5 tonnes of concrete to form a thin shell structure. The location (Mexico City) is not explicitly confirmed in the chunks.",
+   "citations": [
+    "c2215c8e4432327810f2221009daa41a4e997d90_fixed_0",
+    "c2215c8e4432327810f2221009daa41a4e997d90_fixed_1",
+    "6f21c854caac4601aef9f399a7f3b09798788f75_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 12039,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 15360,
+   "grounded": true,
+   "grounding_score": 0.95,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft's claims about the 55 kg formwork, 5 tonnes of concrete, 36-hour knitting, double-layered structure, four strips, layer functions, and comparison to HiLo are all supported by the evidence. The draft appropriately notes that Mexico City location and specific load capacity details are not in the chunks.",
+   "signals": {
+    "sufficiency": 0.6383,
+    "chunk_agreement": 0.7147,
+    "grounding": 0.95,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8353
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 15360,
+   "action": "answer",
+   "reason": "grounded (score 0.95) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 15360,
+   "action": "answer",
+   "answer": "The KnitCandela project, developed at ETH Zurich, used a knitted textile formwork weighing just 55 kilograms to support 5 tonnes of concrete. An industrial knitting machine produced the double-layered 3D textile shuttering in 36 hours, following a digitally generated pattern, consisting of four long strips. The lower layer formed the visible, patterned ceiling, while the upper layer held cables for the formwork system and pockets for balloons that created hollow spaces to save material and weight. The shell was knitted in one go, unlike the earlier HiLo roof which used a network of steel cables and sewn textile. The evidence does not provide specific details on the shell's load capacity or detailed structural performance metrics beyond the fact that the lightweight knitted formwork successfully supported 5 tonnes of concrete to form a thin shell structure. The location (Mexico City) is not explicitly confirmed in the chunks.",
+   "citations": [
+    "c2215c8e4432327810f2221009daa41a4e997d90_fixed_0",
+    "c2215c8e4432327810f2221009daa41a4e997d90_fixed_1",
+    "6f21c854caac4601aef9f399a7f3b09798788f75_fixed_0"
+   ],
+   "confidence": 0.8353,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.6383,
+    "chunk_agreement": 0.7147,
+    "grounding": 0.95,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8353
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "The KnitCandela project, developed at ETH Zurich, used a knitted textile formwork weighing just 55 kilograms to support 5 tonnes of concrete. An industrial knitting machine produced the double-layered 3D textile shuttering in 36 hours, following a digitally generated pattern, consisting of four long strips. The lower layer formed the visible, patterned ceiling, while the upper layer held cables for the formwork system and pockets for balloons that created hollow spaces to save material and weight. The shell was knitted in one go, unlike the earlier HiLo roof which used a network of steel cables and sewn textile. The evidence does not provide specific details on the shell's load capacity or detailed structural performance metrics beyond the fact that the lightweight knitted formwork successfully supported 5 tonnes of concrete to form a thin shell structure. The location (Mexico City) is not explicitly confirmed in the chunks.",
+  "citations": [
+   "c2215c8e4432327810f2221009daa41a4e997d90_fixed_0",
+   "c2215c8e4432327810f2221009daa41a4e997d90_fixed_1",
+   "6f21c854caac4601aef9f399a7f3b09798788f75_fixed_0"
+  ],
+  "confidence": 0.8353,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.6383,
+   "chunk_agreement": 0.7147,
+   "grounding": 0.95,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.8353
+  }
+ }
+}

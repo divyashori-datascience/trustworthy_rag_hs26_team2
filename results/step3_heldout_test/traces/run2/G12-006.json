@@ -1,0 +1,98 @@
+{
+ "qid": "G12-006",
+ "query": "I'm preparing a comparison table based on ETH's September 2017 discussion of concentrating solar power and photovoltaics. I can label only one technology as the better performer. Which should I choose?",
+ "profile": {
+  "lang": "en",
+  "query_type": "opinion",
+  "ambiguity_flag": true,
+  "ambiguity_reason": "The query asks for a subjective judgement ('better performer') without specifying criteria—better for cost, efficiency, environmental impact, scalability, etc.—making a single correct answer impossible.",
+  "entities": [
+   "eth",
+   "concentrating solar power",
+   "photovoltaics",
+   "september 2017"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1733,
+   "lang": "en",
+   "query_type": "opinion",
+   "ambiguity_flag": true,
+   "ambiguity_reason": "The query asks for a subjective judgement ('better performer') without specifying criteria—better for cost, efficiency, environmental impact, scalability, etc.—making a single correct answer impossible.",
+   "entities": [
+    "eth",
+    "concentrating solar power",
+    "photovoltaics",
+    "september 2017"
+   ],
+   "initial_mode": "confidence"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 2014,
+   "mode": "confidence",
+   "query": "I'm preparing a comparison table based on ETH's September 2017 discussion of concentrating solar power and photovoltaics. I can label only one technology as the better performer. Which should I choose?",
+   "n_chunks": 8,
+   "top_ids": [
+    "9a2db85f3a5618e85cd31d109ff5d32989a19911_fixed_0",
+    "8fe5da4eb611458ef288f9d65a32b0f283a750e9_fixed_1",
+    "9a2db85f3a5618e85cd31d109ff5d32989a19911_fixed_1",
+    "3a4e0ef1673d89a71b5ccd584d3c6e3e298ea25e_fixed_2",
+    "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 2035,
+   "signals": {
+    "sufficiency": 0.6286,
+    "chunk_agreement": 0.696,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 1,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 2035,
+   "action": "clarify",
+   "reason": "ambiguity flag set (The query asks for a subjective judgement ('better performer') without specifying criteria—better for cost, efficiency, environmental impact, scalability, etc.—making a single correct answer impossible.); evidence not strong (sufficiency 0.63 < 0.65) → clarify instead of answering",
+   "retries_left": 2
+  },
+  {
+   "step": "final",
+   "t_ms": 2560,
+   "action": "clarify",
+   "answer": null,
+   "clarifying_question": "Which specific performance metric is most important for your comparison table: efficiency, cost-effectiveness, scalability, environmental impact, or something else?",
+   "confidence": 0.0,
+   "mode_used": "confidence",
+   "signals": {
+    "sufficiency": 0.6286,
+    "chunk_agreement": 0.696,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 1,
+    "confidence": 0.0
+   }
+  }
+ ],
+ "final": {
+  "action": "clarify",
+  "answer": null,
+  "clarifying_question": "Which specific performance metric is most important for your comparison table: efficiency, cost-effectiveness, scalability, environmental impact, or something else?",
+  "confidence": 0.0,
+  "mode_used": "confidence",
+  "signals": {
+   "sufficiency": 0.6286,
+   "chunk_agreement": 0.696,
+   "grounding": 0.0,
+   "contradiction": 0.0,
+   "ambiguity": 1,
+   "confidence": 0.0
+  }
+ }
+}

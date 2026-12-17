@@ -1,0 +1,203 @@
+{
+ "qid": "G06-013",
+ "query": "What is the specific location where the LIFE mission satellites will be positioned, and what other space observatory is already stationed at that location?",
+ "profile": {
+  "lang": "en",
+  "query_type": "multihop",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "life mission",
+   "satellites",
+   "space observatory"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1477,
+   "lang": "en",
+   "query_type": "multihop",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "life mission",
+    "satellites",
+    "space observatory"
+   ],
+   "initial_mode": "graphrag"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1487,
+   "mode": "graphrag",
+   "query": "What is the specific location where the LIFE mission satellites will be positioned, and what other space observatory is already stationed at that location?",
+   "n_chunks": 8,
+   "top_ids": [
+    "22821b00ac5b2977b8734bd0e9336d558f01a49f_fixed_0",
+    "88a4d4a2c8a37e8bc0b87b3a191cda6b885dedf0_fixed_1",
+    "c23106a12ae2ba9beffea2f5c99cd056116a8326_fixed_0",
+    "193ee0e436653487df78e95bd043406b2846273e_fixed_1",
+    "3479f7ac9987eff65922abbfd19276fffa460b23_fixed_3"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1516,
+   "signals": {
+    "sufficiency": 0.4698,
+    "chunk_agreement": 0.6529,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1516,
+   "action": "generate",
+   "reason": "sufficiency 0.47 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 3716,
+   "draft_answer": "The evidence chunks do not contain information about the LIFE mission or where its satellites will be positioned. The chunks discuss LISA (a different mission), Artemis lunar landing sites, Earth observation, GPS, and Copernicus, but nothing about LIFE.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 3716,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 4144,
+   "rewritten_query": "LIFE mission satellites Lagrange point L2 space telescope observatory location",
+   "old_mode": "graphrag",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 4635,
+   "mode": "voting",
+   "query": "LIFE mission satellites Lagrange point L2 space telescope observatory location",
+   "n_chunks": 8,
+   "top_ids": [
+    "c992cdc421d3ad62bafef4c9da2caa44921c43d1_fixed_0",
+    "22821b00ac5b2977b8734bd0e9336d558f01a49f_fixed_0",
+    "c992cdc421d3ad62bafef4c9da2caa44921c43d1_fixed_2",
+    "3db0f74db77193c0cabee30328e6f26d85b459b9_fixed_0",
+    "fe452a4b69914b09ae7f04bc13984fa087f3f16d_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 4658,
+   "signals": {
+    "sufficiency": 0.6017,
+    "chunk_agreement": 0.7119,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 4658,
+   "action": "generate",
+   "reason": "sufficiency 0.60 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 9807,
+   "draft_answer": "The provided chunks describe the LIFE mission (Large Interferometer For Exoplanets), an international initiative led by ETH Zurich aiming to detect traces of life on exoplanets, but they do not specify that LIFE's satellites will be located at Lagrange point L2. The L2 reference in the chunks pertains to the James Webb Space Telescope (JWST), which is stationed at L2 about 1.5 million kilometres from Earth — not to LIFE. So the evidence does not confirm the specific location (L2 or otherwise) of the LIFE mission satellites.",
+   "citations": [
+    "c992cdc421d3ad62bafef4c9da2caa44921c43d1_fixed_0",
+    "c992cdc421d3ad62bafef4c9da2caa44921c43d1_fixed_2",
+    "3db0f74db77193c0cabee30328e6f26d85b459b9_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 9807,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 14237,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft accurately reflects the evidence: LIFE is led by ETH Zurich to detect life on exoplanets, and the L2 reference in chunks pertains to JWST at 1.5 million km, not LIFE. The draft correctly notes the evidence does not specify LIFE satellites' location.",
+   "signals": {
+    "sufficiency": 0.6017,
+    "chunk_agreement": 0.7119,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8407
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 14237,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 14237,
+   "action": "answer",
+   "answer": "The provided chunks describe the LIFE mission (Large Interferometer For Exoplanets), an international initiative led by ETH Zurich aiming to detect traces of life on exoplanets, but they do not specify that LIFE's satellites will be located at Lagrange point L2. The L2 reference in the chunks pertains to the James Webb Space Telescope (JWST), which is stationed at L2 about 1.5 million kilometres from Earth — not to LIFE. So the evidence does not confirm the specific location (L2 or otherwise) of the LIFE mission satellites.",
+   "citations": [
+    "c992cdc421d3ad62bafef4c9da2caa44921c43d1_fixed_0",
+    "c992cdc421d3ad62bafef4c9da2caa44921c43d1_fixed_2",
+    "3db0f74db77193c0cabee30328e6f26d85b459b9_fixed_0"
+   ],
+   "confidence": 0.8407,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.6017,
+    "chunk_agreement": 0.7119,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8407
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "The provided chunks describe the LIFE mission (Large Interferometer For Exoplanets), an international initiative led by ETH Zurich aiming to detect traces of life on exoplanets, but they do not specify that LIFE's satellites will be located at Lagrange point L2. The L2 reference in the chunks pertains to the James Webb Space Telescope (JWST), which is stationed at L2 about 1.5 million kilometres from Earth — not to LIFE. So the evidence does not confirm the specific location (L2 or otherwise) of the LIFE mission satellites.",
+  "citations": [
+   "c992cdc421d3ad62bafef4c9da2caa44921c43d1_fixed_0",
+   "c992cdc421d3ad62bafef4c9da2caa44921c43d1_fixed_2",
+   "3db0f74db77193c0cabee30328e6f26d85b459b9_fixed_0"
+  ],
+  "confidence": 0.8407,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.6017,
+   "chunk_agreement": 0.7119,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.8407
+  }
+ }
+}

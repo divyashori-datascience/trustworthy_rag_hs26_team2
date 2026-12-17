@@ -1,0 +1,200 @@
+{
+ "qid": "G06-013",
+ "query": "What is the specific location where the LIFE mission satellites will be positioned, and what other space observatory is already stationed at that location?",
+ "profile": {
+  "lang": "en",
+  "query_type": "multihop",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "life mission",
+   "satellites",
+   "space observatory"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1508,
+   "lang": "en",
+   "query_type": "multihop",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "life mission",
+    "satellites",
+    "space observatory"
+   ],
+   "initial_mode": "graphrag"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1519,
+   "mode": "graphrag",
+   "query": "What is the specific location where the LIFE mission satellites will be positioned, and what other space observatory is already stationed at that location?",
+   "n_chunks": 8,
+   "top_ids": [
+    "22821b00ac5b2977b8734bd0e9336d558f01a49f_fixed_0",
+    "88a4d4a2c8a37e8bc0b87b3a191cda6b885dedf0_fixed_1",
+    "c23106a12ae2ba9beffea2f5c99cd056116a8326_fixed_0",
+    "193ee0e436653487df78e95bd043406b2846273e_fixed_1",
+    "3479f7ac9987eff65922abbfd19276fffa460b23_fixed_3"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1548,
+   "signals": {
+    "sufficiency": 0.4698,
+    "chunk_agreement": 0.6529,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1548,
+   "action": "generate",
+   "reason": "sufficiency 0.47 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 4093,
+   "draft_answer": "The evidence chunks provided do not contain information about the LIFE mission or where its satellites will be positioned. The chunks discuss LISA (a different mission, positioned in a triangular formation following Earth's orbit around the sun), Artemis lunar landing sites, Earth observation missions, and GPS, but nothing about LIFE.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 4093,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 4667,
+   "rewritten_query": "What is the specific orbital location Lagrange point L2 where LIFE mission satellites will be positioned, and what other space observatory telescope is already stationed at that Lagrange point location?",
+   "old_mode": "graphrag",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 6051,
+   "mode": "voting",
+   "query": "What is the specific orbital location Lagrange point L2 where LIFE mission satellites will be positioned, and what other space observatory telescope is already stationed at that Lagrange point location?",
+   "n_chunks": 8,
+   "top_ids": [
+    "c992cdc421d3ad62bafef4c9da2caa44921c43d1_fixed_0",
+    "c992cdc421d3ad62bafef4c9da2caa44921c43d1_fixed_1",
+    "3db0f74db77193c0cabee30328e6f26d85b459b9_fixed_0",
+    "6fe4f2e348cd7f954dcc33bf985ef6f8c3250ce6_fixed_0",
+    "22821b00ac5b2977b8734bd0e9336d558f01a49f_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 6073,
+   "signals": {
+    "sufficiency": 0.4826,
+    "chunk_agreement": 0.7048,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 6073,
+   "action": "generate",
+   "reason": "sufficiency 0.48 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 9261,
+   "draft_answer": "The evidence states that L2 is located some 1.5 million kilometres out into space, at one of the five points where an artificial object orbits the Sun at the same speed as Earth without changing its position relative to Earth. The James Webb Space Telescope (JWST) is stationed at L2. However, the chunks do not explicitly state that the LIFE mission satellites will be positioned at L2.",
+   "citations": [
+    "3db0f74db77193c0cabee30328e6f26d85b459b9_fixed_0",
+    "c992cdc421d3ad62bafef4c9da2caa44921c43d1_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 9261,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 11851,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft's claims about L2's location (1.5 million km, one of five points) and JWST being stationed there are directly supported by chunk 3db0f74d. The draft also correctly notes the chunks don't explicitly confirm LIFE satellites will be at L2.",
+   "signals": {
+    "sufficiency": 0.4826,
+    "chunk_agreement": 0.7048,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.793
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 11851,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 11851,
+   "action": "answer",
+   "answer": "The evidence states that L2 is located some 1.5 million kilometres out into space, at one of the five points where an artificial object orbits the Sun at the same speed as Earth without changing its position relative to Earth. The James Webb Space Telescope (JWST) is stationed at L2. However, the chunks do not explicitly state that the LIFE mission satellites will be positioned at L2.",
+   "citations": [
+    "3db0f74db77193c0cabee30328e6f26d85b459b9_fixed_0",
+    "c992cdc421d3ad62bafef4c9da2caa44921c43d1_fixed_0"
+   ],
+   "confidence": 0.793,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.4826,
+    "chunk_agreement": 0.7048,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.793
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "The evidence states that L2 is located some 1.5 million kilometres out into space, at one of the five points where an artificial object orbits the Sun at the same speed as Earth without changing its position relative to Earth. The James Webb Space Telescope (JWST) is stationed at L2. However, the chunks do not explicitly state that the LIFE mission satellites will be positioned at L2.",
+  "citations": [
+   "3db0f74db77193c0cabee30328e6f26d85b459b9_fixed_0",
+   "c992cdc421d3ad62bafef4c9da2caa44921c43d1_fixed_0"
+  ],
+  "confidence": 0.793,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.4826,
+   "chunk_agreement": 0.7048,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.793
+  }
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "qid": "G07-010",
+ "query": "Which Nobel laureate moved to ETH Zurich in 2021, and what does he study there?",
+ "profile": {
+  "lang": "en",
+  "query_type": "multihop",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "nobel laureate",
+   "eth zurich",
+   "2021"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1246,
+   "lang": "en",
+   "query_type": "multihop",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "nobel laureate",
+    "eth zurich",
+    "2021"
+   ],
+   "initial_mode": "graphrag"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1274,
+   "mode": "graphrag",
+   "query": "Which Nobel laureate moved to ETH Zurich in 2021, and what does he study there?",
+   "n_chunks": 8,
+   "top_ids": [
+    "f7f24fc4b9c131b32ea73051b0a7b1e8cdd9be36_fixed_2",
+    "e07ec359f3fad9f6f7eade8ff23bb4f7365dd446_fixed_0",
+    "f7f24fc4b9c131b32ea73051b0a7b1e8cdd9be36_fixed_0",
+    "f76c12a829cc91dfbbd814cdf2afbc9415c6fabc_fixed_2",
+    "db4243fca79af881c2862b04d1f3044fd408f182_fixed_2"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1295,
+   "signals": {
+    "sufficiency": 0.7613,
+    "chunk_agreement": 0.7565,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1295,
+   "action": "generate",
+   "reason": "sufficiency 0.76 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 2994,
+   "draft_answer": "The provided chunks do not mention any Nobel laureate who moved to ETH Zurich in 2021 or describe what he studies there.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 2994,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 3591,
+   "rewritten_query": "Which Nobel Prize winner joined ETH Zurich in 2021 and what is their research focus",
+   "old_mode": "graphrag",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 4300,
+   "mode": "voting",
+   "query": "Which Nobel Prize winner joined ETH Zurich in 2021 and what is their research focus",
+   "n_chunks": 8,
+   "top_ids": [
+    "0a276447fe04147c612eb7f7349406207d04a6d0_fixed_0",
+    "f7f24fc4b9c131b32ea73051b0a7b1e8cdd9be36_fixed_2",
+    "145c2b58f73f22de50cfc1a138371683c2ba8fad_fixed_2",
+    "b48e365d7ea9716afe000d3e0297f0614bd8d5b0_fixed_2",
+    "459980eff9a2088f6ccf7c918ffa8d91e04783c4_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 4336,
+   "signals": {
+    "sufficiency": 0.7765,
+    "chunk_agreement": 0.6302,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 4336,
+   "action": "generate",
+   "reason": "sufficiency 0.78 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 8340,
+   "draft_answer": "Didier Queloz, who received the Nobel Prize for Physics in 2019, was appointed as a professor at ETH Zurich. His research focuses on the discovery and characterisation of exoplanets, and more recently on the search for potentially inhabitable planets, questions relating to the origins of life on Earth, and the possible presence of life on other planets. He is helping to establish the ETH Center for the Origin and Prevalence of Life. Note: the chunk does not explicitly state 2021 as the year he joined, though it discusses his appointment.",
+   "citations": [
+    "145c2b58f73f22de50cfc1a138371683c2ba8fad_fixed_2"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 8340,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 11028,
+   "grounded": true,
+   "grounding_score": 0.9,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft's claims about Queloz's Nobel Prize, research focus on exoplanets, search for inhabitable planets, origins of life, and the ETH Center for the Origin and Prevalence of Life are all supported by chunk 145c2b58. The draft appropriately notes that the chunks don't explicitly confirm 2021 as the year he joined.",
+   "signals": {
+    "sufficiency": 0.7765,
+    "chunk_agreement": 0.6302,
+    "grounding": 0.9,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8706
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 11028,
+   "action": "answer",
+   "reason": "grounded (score 0.90) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 11028,
+   "action": "answer",
+   "answer": "Didier Queloz, who received the Nobel Prize for Physics in 2019, was appointed as a professor at ETH Zurich. His research focuses on the discovery and characterisation of exoplanets, and more recently on the search for potentially inhabitable planets, questions relating to the origins of life on Earth, and the possible presence of life on other planets. He is helping to establish the ETH Center for the Origin and Prevalence of Life. Note: the chunk does not explicitly state 2021 as the year he joined, though it discusses his appointment.",
+   "citations": [
+    "145c2b58f73f22de50cfc1a138371683c2ba8fad_fixed_2"
+   ],
+   "confidence": 0.8706,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.7765,
+    "chunk_agreement": 0.6302,
+    "grounding": 0.9,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8706
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "Didier Queloz, who received the Nobel Prize for Physics in 2019, was appointed as a professor at ETH Zurich. His research focuses on the discovery and characterisation of exoplanets, and more recently on the search for potentially inhabitable planets, questions relating to the origins of life on Earth, and the possible presence of life on other planets. He is helping to establish the ETH Center for the Origin and Prevalence of Life. Note: the chunk does not explicitly state 2021 as the year he joined, though it discusses his appointment.",
+  "citations": [
+   "145c2b58f73f22de50cfc1a138371683c2ba8fad_fixed_2"
+  ],
+  "confidence": 0.8706,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.7765,
+   "chunk_agreement": 0.6302,
+   "grounding": 0.9,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.8706
+  }
+ }
+}

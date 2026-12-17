@@ -1,0 +1,199 @@
+{
+ "qid": "G10-004",
+ "query": "Which Nobel Prize-winning physicist joined ETH Zurich as a professor in 2021?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "Nobel Prize",
+   "physicist",
+   "ETH Zurich",
+   "2021"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1297,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "Nobel Prize",
+    "physicist",
+    "ETH Zurich",
+    "2021"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1337,
+   "mode": "bm25",
+   "query": "Which Nobel Prize-winning physicist joined ETH Zurich as a professor in 2021?",
+   "n_chunks": 8,
+   "top_ids": [
+    "92c21d1117d84f8a92392e382d54c03ad49cddf1_fixed_0",
+    "2a4078003823dfdc04ce008248994daa15490c4b_fixed_0",
+    "a99fd7fc6a142200bb540c0ffcb14e85ae4e952f_fixed_0",
+    "459980eff9a2088f6ccf7c918ffa8d91e04783c4_fixed_0",
+    "24e0520ef0fd609aa6599ba3e5ad9d4b115c9a95_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1367,
+   "signals": {
+    "sufficiency": 0.6776,
+    "chunk_agreement": 0.5874,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1367,
+   "action": "generate",
+   "reason": "sufficiency 0.68 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 2611,
+   "draft_answer": "The provided chunks do not identify a Nobel Prize-winning physicist who joined ETH Zurich as a professor in 2021.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 2611,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 3060,
+   "rewritten_query": "Nobel Prize physics laureate professor ETH Zurich 2021 appointment faculty",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 3452,
+   "mode": "voting",
+   "query": "Nobel Prize physics laureate professor ETH Zurich 2021 appointment faculty",
+   "n_chunks": 8,
+   "top_ids": [
+    "145c2b58f73f22de50cfc1a138371683c2ba8fad_fixed_3",
+    "145c2b58f73f22de50cfc1a138371683c2ba8fad_fixed_2",
+    "0a276447fe04147c612eb7f7349406207d04a6d0_fixed_0",
+    "0a276447fe04147c612eb7f7349406207d04a6d0_fixed_2",
+    "212c7e570c295cdc83e98c6af76684e48d979746_fixed_5"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 3475,
+   "signals": {
+    "sufficiency": 0.7616,
+    "chunk_agreement": 0.7437,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 3475,
+   "action": "generate",
+   "reason": "sufficiency 0.76 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 7267,
+   "draft_answer": "Didier Queloz, who received the Nobel Prize in Physics in 2019, was appointed as a professor at ETH Zurich. The appointment was announced among the nine professors appointed (reported in 2021), and he is contributing to the establishment of the ETH Center for the Origin and Prevalence of Life. The chunks do not explicitly state his exact faculty/department title at ETH, only describing his research field (exoplanets, origins of life).",
+   "citations": [
+    "145c2b58f73f22de50cfc1a138371683c2ba8fad_fixed_2"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 7267,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 11151,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft's claims about Didier Queloz receiving the 2019 Nobel Prize in Physics, being appointed as professor at ETH Zurich (in the 'nine professors appointed' announcement), and contributing to the ETH Center for the Origin and Prevalence of Life are all directly supported by chunk 145c2b58...fixed_2. The draft also appropriately notes the limitation about the specific faculty/department not being stated.",
+   "signals": {
+    "sufficiency": 0.7616,
+    "chunk_agreement": 0.7437,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9046
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 11151,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 11151,
+   "action": "answer",
+   "answer": "Didier Queloz, who received the Nobel Prize in Physics in 2019, was appointed as a professor at ETH Zurich. The appointment was announced among the nine professors appointed (reported in 2021), and he is contributing to the establishment of the ETH Center for the Origin and Prevalence of Life. The chunks do not explicitly state his exact faculty/department title at ETH, only describing his research field (exoplanets, origins of life).",
+   "citations": [
+    "145c2b58f73f22de50cfc1a138371683c2ba8fad_fixed_2"
+   ],
+   "confidence": 0.9046,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.7616,
+    "chunk_agreement": 0.7437,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9046
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "Didier Queloz, who received the Nobel Prize in Physics in 2019, was appointed as a professor at ETH Zurich. The appointment was announced among the nine professors appointed (reported in 2021), and he is contributing to the establishment of the ETH Center for the Origin and Prevalence of Life. The chunks do not explicitly state his exact faculty/department title at ETH, only describing his research field (exoplanets, origins of life).",
+  "citations": [
+   "145c2b58f73f22de50cfc1a138371683c2ba8fad_fixed_2"
+  ],
+  "confidence": 0.9046,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.7616,
+   "chunk_agreement": 0.7437,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.9046
+  }
+ }
+}

@@ -1,0 +1,231 @@
+{
+ "qid": "G03-003",
+ "query": "How many companies were spun out of ETH Zurich while Detlef Günther was responsible for knowledge transfer?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth zurich",
+   "detlef günther",
+   "knowledge transfer",
+   "spin-out companies"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1263,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth zurich",
+    "detlef günther",
+    "knowledge transfer",
+    "spin-out companies"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1820,
+   "mode": "bm25",
+   "query": "How many companies were spun out of ETH Zurich while Detlef Günther was responsible for knowledge transfer?",
+   "n_chunks": 8,
+   "top_ids": [
+    "add82cd39c8a8ca675ce03297b1d5b88035062a0_fixed_3",
+    "17398e5af1c8640137d223f2ac077f1e6bc3fda6_fixed_1",
+    "add82cd39c8a8ca675ce03297b1d5b88035062a0_fixed_9",
+    "6acb7cad9bf7aaac9921c168f59658c008781517_fixed_2",
+    "074a3270f0151523b9359556e76e305dd177c8c3_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1841,
+   "signals": {
+    "sufficiency": 0.4783,
+    "chunk_agreement": 0.5774,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1841,
+   "action": "generate",
+   "reason": "sufficiency 0.48 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 3448,
+   "draft_answer": "The provided evidence does not contain any information about Detlef Günther's role in knowledge transfer at ETH Zurich or the number of companies spun out during his tenure.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 3448,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 3942,
+   "rewritten_query": "Detlef Günther ETH Zurich spin-off companies spin-out knowledge transfer technology transfer",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 4761,
+   "mode": "voting",
+   "query": "Detlef Günther ETH Zurich spin-off companies spin-out knowledge transfer technology transfer",
+   "n_chunks": 8,
+   "top_ids": [
+    "f7344911a425c45fde15e61b5baece68e996085b_fixed_0",
+    "980e651c034073054b4ce14a297d842808a6c3aa_fixed_0",
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_0",
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_1",
+    "7d4587a47a0afe8f596a80177143f7dce66db5bd_fixed_2"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 4779,
+   "signals": {
+    "sufficiency": 0.6009,
+    "chunk_agreement": 0.7658,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 4779,
+   "action": "generate",
+   "reason": "sufficiency 0.60 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 11813,
+   "draft_answer": "The provided chunks do not specifically mention Detlef Günther in connection with ETH Zurich spin-offs or knowledge/technology transfer. The chunks discuss ETH transfer and spin-off support, but attribute leadership to Silvio Bonaccio, head of ETH Zurich's technology transfer office, who set up the spin-off area and oversees ETH transfer as the contact point for ETH members wanting to found companies. ETH transfer provides advice, networking, premises, infrastructure access, and coaching, and runs the Pioneer Fellowship programme (launched 2010). Other initiatives mentioned include the Student Project House, Innovation & Entrepreneurship Lab, and Talent Kick at the ETH AI Center. No evidence here ties Detlef Günther personally to these activities.",
+   "citations": [
+    "f7344911a425c45fde15e61b5baece68e996085b_fixed_0",
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_0",
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_1",
+    "7d4587a47a0afe8f596a80177143f7dce66db5bd_fixed_2"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 11813,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 1
+  },
+  {
+   "step": "recover",
+   "t_ms": 12606,
+   "rewritten_query": "How many spin-off companies spin-outs startups were founded created by ETH Zurich during the period when Detlef Günther led was responsible for technology transfer knowledge transfer at ETH?",
+   "old_mode": "voting",
+   "new_mode": "graphrag",
+   "retries_left": 0
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 12652,
+   "mode": "graphrag",
+   "query": "How many spin-off companies spin-outs startups were founded created by ETH Zurich during the period when Detlef Günther led was responsible for technology transfer knowledge transfer at ETH?",
+   "n_chunks": 8,
+   "top_ids": [
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_1",
+    "4fb6aa7e2fe3f2d7ac830faf0e00bf1597186046_fixed_2",
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_0",
+    "a54e3c793854faafd91670b8105b1db5f0a1bfee_fixed_0",
+    "7d4587a47a0afe8f596a80177143f7dce66db5bd_fixed_2"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 12679,
+   "signals": {
+    "sufficiency": 0.6358,
+    "chunk_agreement": 0.7925,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 12679,
+   "action": "generate",
+   "reason": "sufficiency 0.64 ≥ 0.40 → generate",
+   "retries_left": 0
+  },
+  {
+   "step": "generate",
+   "t_ms": 18264,
+   "draft_answer": "The provided chunks do not state the specific time period during which Detlef Günther was responsible for technology/knowledge transfer at ETH Zurich, nor do they attribute spin-off totals to his tenure. The chunks mention related figures (e.g., 22 new spin-offs in 2012, consistently more than 20 spin-offs per year as of 2013, and 27 new companies founded in 2018), but there is no evidence tying these numbers to Günther's leadership period.",
+   "citations": [
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_0",
+    "4fb6aa7e2fe3f2d7ac830faf0e00bf1597186046_fixed_2",
+    "a54e3c793854faafd91670b8105b1db5f0a1bfee_fixed_0"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 18264,
+   "action": "abstain",
+   "reason": "generator found no supporting evidence → abstain",
+   "retries_left": 0
+  },
+  {
+   "step": "final",
+   "t_ms": 18264,
+   "action": "abstain",
+   "answer": null,
+   "abstain_reason": "generator found no supporting evidence → abstain",
+   "confidence": 0.0,
+   "mode_used": "graphrag",
+   "signals": {
+    "sufficiency": 0.6358,
+    "chunk_agreement": 0.7925,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  }
+ ],
+ "final": {
+  "action": "abstain",
+  "answer": null,
+  "abstain_reason": "generator found no supporting evidence → abstain",
+  "confidence": 0.0,
+  "mode_used": "graphrag",
+  "signals": {
+   "sufficiency": 0.6358,
+   "chunk_agreement": 0.7925,
+   "grounding": 0.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.0
+  }
+ }
+}
