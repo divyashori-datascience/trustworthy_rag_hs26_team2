@@ -1,0 +1,225 @@
+{
+ "qid": "G10-010",
+ "query": "What was the theme of Scientifica in 2013?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "scientifica",
+   "2013"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1220,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "scientifica",
+    "2013"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1435,
+   "mode": "bm25",
+   "query": "What was the theme of Scientifica in 2013?",
+   "n_chunks": 8,
+   "top_ids": [
+    "024f152e8199259d7f7829a55fc8f7cb47a1f332_fixed_0",
+    "69da8a483393b91413267f3edbe208d8666a5adf_fixed_0",
+    "7a3da600e21595bbe2fd174722329db43f5a33cf_fixed_0",
+    "5e46a0288364ae85d7814cd834d84c3a12afa769_fixed_1",
+    "074a3270f0151523b9359556e76e305dd177c8c3_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1465,
+   "signals": {
+    "sufficiency": 0.4066,
+    "chunk_agreement": 0.5685,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1465,
+   "action": "generate",
+   "reason": "sufficiency 0.41 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 2814,
+   "draft_answer": "The provided evidence chunks do not contain any information about the theme of Scientifica in 2013.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 2814,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 3182,
+   "rewritten_query": "Scientifica 2013 theme annual exhibition ETH Zurich",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 3689,
+   "mode": "voting",
+   "query": "Scientifica 2013 theme annual exhibition ETH Zurich",
+   "n_chunks": 8,
+   "top_ids": [
+    "c1b5ec9f31842385552668d1b84125e4517a3dcc_fixed_0",
+    "e5bec502a047cef7026188464803a6b69e284597_fixed_0",
+    "9f1ecc149aecc24e4f94260a24081870cd89d043_fixed_0",
+    "d638caa81487294ccc3d050bb677004f81791b4e_fixed_0",
+    "024f152e8199259d7f7829a55fc8f7cb47a1f332_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 3716,
+   "signals": {
+    "sufficiency": 0.6831,
+    "chunk_agreement": 0.7301,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 3716,
+   "action": "generate",
+   "reason": "sufficiency 0.68 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 6974,
+   "draft_answer": "The provided chunks do not mention Scientifica 2013 or its theme. They reference Scientifica 2015 ('Was die Welt erhellt') and a later Scientifica with the theme 'Science Fiction – Science Facts', but nothing about the 2013 edition.",
+   "citations": [
+    "c1b5ec9f31842385552668d1b84125e4517a3dcc_fixed_0",
+    "d638caa81487294ccc3d050bb677004f81791b4e_fixed_0",
+    "e5bec502a047cef7026188464803a6b69e284597_fixed_0"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 6974,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 1
+  },
+  {
+   "step": "recover",
+   "t_ms": 7523,
+   "rewritten_query": "What was the theme topic subject Scientifica 2013 ETH Zurich science festival exhibition",
+   "old_mode": "voting",
+   "new_mode": "graphrag",
+   "retries_left": 0
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 7565,
+   "mode": "graphrag",
+   "query": "What was the theme topic subject Scientifica 2013 ETH Zurich science festival exhibition",
+   "n_chunks": 8,
+   "top_ids": [
+    "9f1ecc149aecc24e4f94260a24081870cd89d043_fixed_0",
+    "e5bec502a047cef7026188464803a6b69e284597_fixed_0",
+    "c29b5b128a9b64258606c84aaae5acbeaeb1286f_fixed_0",
+    "ded228c4b979f2a8ec3eb8293ed4190aa34ba8e8_fixed_0",
+    "c1b5ec9f31842385552668d1b84125e4517a3dcc_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 7593,
+   "signals": {
+    "sufficiency": 0.7078,
+    "chunk_agreement": 0.7792,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 7593,
+   "action": "generate",
+   "reason": "sufficiency 0.71 ≥ 0.40 → generate",
+   "retries_left": 0
+  },
+  {
+   "step": "generate",
+   "t_ms": 10689,
+   "draft_answer": "The provided chunks do not specify the theme of Scientifica 2013. They mention 'Science Fiction – Science Facts' as a theme (likely for a later edition) and give details about Scientifica 2015 ('Was die Welt erhellt'), but nothing about the 2013 edition's topic.",
+   "citations": [
+    "e5bec502a047cef7026188464803a6b69e284597_fixed_0",
+    "c1b5ec9f31842385552668d1b84125e4517a3dcc_fixed_0"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 10689,
+   "action": "abstain",
+   "reason": "generator found no supporting evidence → abstain",
+   "retries_left": 0
+  },
+  {
+   "step": "final",
+   "t_ms": 10689,
+   "action": "abstain",
+   "answer": null,
+   "abstain_reason": "generator found no supporting evidence → abstain",
+   "confidence": 0.0,
+   "mode_used": "graphrag",
+   "signals": {
+    "sufficiency": 0.7078,
+    "chunk_agreement": 0.7792,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  }
+ ],
+ "final": {
+  "action": "abstain",
+  "answer": null,
+  "abstain_reason": "generator found no supporting evidence → abstain",
+  "confidence": 0.0,
+  "mode_used": "graphrag",
+  "signals": {
+   "sufficiency": 0.7078,
+   "chunk_agreement": 0.7792,
+   "grounding": 0.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.0
+  }
+ }
+}

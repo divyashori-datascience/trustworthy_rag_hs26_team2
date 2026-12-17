@@ -1,0 +1,142 @@
+{
+ "qid": "G05-005",
+ "query": "Wie viel Prozent der Schweizer Autobesitzer besitzen den Parkplatz, auf dem ihr Auto steht?",
+ "profile": {
+  "lang": "de",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "schweizer autobesitzer",
+   "parkplatz",
+   "autobesitz"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1304,
+   "lang": "de",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "schweizer autobesitzer",
+    "parkplatz",
+    "autobesitz"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1362,
+   "mode": "bm25",
+   "query": "Wie viel Prozent der Schweizer Autobesitzer besitzen den Parkplatz, auf dem ihr Auto steht?",
+   "n_chunks": 8,
+   "top_ids": [
+    "08718dc0fdae5b8f16d911c6a403107bd4b31a00_fixed_0",
+    "a2a7e4349fa4540111187283009a9a0634f960db_fixed_4",
+    "acbbd0b71873fc7d19322f78bddd0b2258c1756c_fixed_0",
+    "6944aab5df0baf16534d76400f6f1f7ec189a4d6_fixed_3",
+    "9b61181fd8427a9e075d9f89282782bb788e9eb7_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1392,
+   "signals": {
+    "sufficiency": 0.4093,
+    "chunk_agreement": 0.5741,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1392,
+   "action": "generate",
+   "reason": "sufficiency 0.41 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 4247,
+   "draft_answer": "In der Schweiz besitzen nur rund 25 Prozent der Autobesitzer den Parkplatz, auf dem ihr Auto steht.",
+   "citations": [
+    "08718dc0fdae5b8f16d911c6a403107bd4b31a00_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 4247,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 2
+  },
+  {
+   "step": "verify",
+   "t_ms": 6092,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft's claim that about 25 percent of Swiss car owners own their parking space is directly supported by the first evidence chunk.",
+   "signals": {
+    "sufficiency": 0.4093,
+    "chunk_agreement": 0.5741,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.7637
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 6092,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 2
+  },
+  {
+   "step": "final",
+   "t_ms": 6092,
+   "action": "answer",
+   "answer": "In der Schweiz besitzen nur rund 25 Prozent der Autobesitzer den Parkplatz, auf dem ihr Auto steht.",
+   "citations": [
+    "08718dc0fdae5b8f16d911c6a403107bd4b31a00_fixed_0"
+   ],
+   "confidence": 0.7637,
+   "conflict_flag": false,
+   "mode_used": "bm25",
+   "signals": {
+    "sufficiency": 0.4093,
+    "chunk_agreement": 0.5741,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.7637
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "In der Schweiz besitzen nur rund 25 Prozent der Autobesitzer den Parkplatz, auf dem ihr Auto steht.",
+  "citations": [
+   "08718dc0fdae5b8f16d911c6a403107bd4b31a00_fixed_0"
+  ],
+  "confidence": 0.7637,
+  "conflict_flag": false,
+  "mode_used": "bm25",
+  "signals": {
+   "sufficiency": 0.4093,
+   "chunk_agreement": 0.5741,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.7637
+  }
+ }
+}

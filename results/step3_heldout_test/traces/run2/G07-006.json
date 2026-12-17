@@ -1,0 +1,184 @@
+{
+ "qid": "G07-006",
+ "query": "How many spin-offs does ETH Zurich produce per year?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth zurich",
+   "spin-offs"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1314,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth zurich",
+    "spin-offs"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1346,
+   "mode": "bm25",
+   "query": "How many spin-offs does ETH Zurich produce per year?",
+   "n_chunks": 8,
+   "top_ids": [
+    "6e83ef5f648cfa19e291fc43ca453efac8496801_fixed_0",
+    "be31ed3681fd4ca120c0b76e6fe182b95fcea7ff_fixed_0",
+    "d18d4eaafa05879d8800cab0cbec3ba4b5e215f2_fixed_0",
+    "71799fa5c7efa23bec80b0c0367b38dedae7f52e_fixed_2",
+    "3249045281f3eefbc4070891875c4d864c8349b2_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1375,
+   "signals": {
+    "sufficiency": 0.385,
+    "chunk_agreement": 0.5389,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1375,
+   "action": "switch_mode_and_retrieve",
+   "reason": "sufficiency 0.39 < 0.40; mode 'bm25' tried; recovering with a new mode + rewrite",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 2021,
+   "rewritten_query": "ETH Zurich spin-off companies annual production rate university spinoffs per year created founded",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 2720,
+   "mode": "voting",
+   "query": "ETH Zurich spin-off companies annual production rate university spinoffs per year created founded",
+   "n_chunks": 8,
+   "top_ids": [
+    "6af37a5d24c787016f746ab4797012fcaf97d605_fixed_1",
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_1",
+    "5a806b668caec4cf851a5ab15a0459c429e3fe1b_fixed_0",
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_0",
+    "288879e5ad994227d9f59560e9b41464a102535d_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 2747,
+   "signals": {
+    "sufficiency": 0.8432,
+    "chunk_agreement": 0.758,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 2747,
+   "action": "generate",
+   "reason": "sufficiency 0.84 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 6987,
+   "draft_answer": "The evidence provides partial information. In 2012, ETH Zurich had 22 new spin-offs founded, with over a third in information and communication technology (eight in ICT), four each in mechanical engineering and service/consulting, two each in electrical engineering and nanotechnology, and one each in biotechnology, pharmaceuticals, and medical devices. Six ETH Zurich spin-offs also made it into the top ten of the 'Top 100 Swiss Start-ups' ranking, and over ten million Swiss francs were invested in ETH Zurich spin-offs that year. The chunks do not provide a general annual production rate across multiple years.",
+   "citations": [
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_0",
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_1"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 6987,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 9723,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "All claims in the draft (22 spin-offs in 2012, sector breakdown, six in top ten of Swiss Start-ups ranking, over 10 million CHF invested) are directly supported by the evidence chunks. The draft correctly notes limitations of the available data.",
+   "signals": {
+    "sufficiency": 0.8432,
+    "chunk_agreement": 0.758,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9373
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 9723,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 9723,
+   "action": "answer",
+   "answer": "The evidence provides partial information. In 2012, ETH Zurich had 22 new spin-offs founded, with over a third in information and communication technology (eight in ICT), four each in mechanical engineering and service/consulting, two each in electrical engineering and nanotechnology, and one each in biotechnology, pharmaceuticals, and medical devices. Six ETH Zurich spin-offs also made it into the top ten of the 'Top 100 Swiss Start-ups' ranking, and over ten million Swiss francs were invested in ETH Zurich spin-offs that year. The chunks do not provide a general annual production rate across multiple years.",
+   "citations": [
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_0",
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_1"
+   ],
+   "confidence": 0.9373,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.8432,
+    "chunk_agreement": 0.758,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9373
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "The evidence provides partial information. In 2012, ETH Zurich had 22 new spin-offs founded, with over a third in information and communication technology (eight in ICT), four each in mechanical engineering and service/consulting, two each in electrical engineering and nanotechnology, and one each in biotechnology, pharmaceuticals, and medical devices. Six ETH Zurich spin-offs also made it into the top ten of the 'Top 100 Swiss Start-ups' ranking, and over ten million Swiss francs were invested in ETH Zurich spin-offs that year. The chunks do not provide a general annual production rate across multiple years.",
+  "citations": [
+   "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_0",
+   "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_1"
+  ],
+  "confidence": 0.9373,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.8432,
+   "chunk_agreement": 0.758,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.9373
+  }
+ }
+}

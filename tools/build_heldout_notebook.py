@@ -107,8 +107,15 @@ print("usage so far:", rag.llm.usage.as_dict())
 """),
     md("## 5 · Phase A: self-check (part of our mechanism; sees question and answer only)"),
     code("""def check(question, answer):
-    return rag.llm.complete_json(system=outcomes.SELFCHECK_SYSTEM, user=f"Question: {question}\\nSystem answer: {answer}",
-        schema=outcomes.SELFCHECK_SCHEMA, model=config.AGENT_MODEL_UTILITY, max_tokens=200)
+    # same call as on the dev runs (max_tokens=200); retry once with more room only if the reply was cut off
+    for mt in (200, 400):
+        try:
+            return rag.llm.complete_json(system=outcomes.SELFCHECK_SYSTEM, user=f"Question: {question}\\nSystem answer: {answer}",
+                schema=outcomes.SELFCHECK_SCHEMA, model=config.AGENT_MODEL_UTILITY, max_tokens=mt)
+        except json.JSONDecodeError as e:
+            print("  cut-off reply, retrying with max_tokens=400")
+            last = e
+    raise last
 
 for r in range(1, N_RUNS + 1):
     bdir = OUT / f"run{r}" / "test"

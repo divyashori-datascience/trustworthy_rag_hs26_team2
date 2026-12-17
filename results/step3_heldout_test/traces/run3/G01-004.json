@@ -1,0 +1,220 @@
+{
+ "qid": "G01-004",
+ "query": "What does Professor Müller at ETH research?",
+ "profile": {
+  "lang": "de",
+  "query_type": "entity",
+  "ambiguity_flag": true,
+  "ambiguity_reason": "Multiple professors with the surname Müller work at ETH Zurich; without a first name or department, it is unclear which one is being asked about.",
+  "entities": [
+   "professor müller",
+   "eth zurich",
+   "research"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1721,
+   "lang": "de",
+   "query_type": "entity",
+   "ambiguity_flag": true,
+   "ambiguity_reason": "Multiple professors with the surname Müller work at ETH Zurich; without a first name or department, it is unclear which one is being asked about.",
+   "entities": [
+    "professor müller",
+    "eth zurich",
+    "research"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1749,
+   "mode": "bm25",
+   "query": "What does Professor Müller at ETH research?",
+   "n_chunks": 8,
+   "top_ids": [
+    "fbd5b0304c2caa6b57d22c5a27cac8d5be8b8e2b_fixed_3",
+    "6d3d151e1c4de30db8f6d37c4a136e9799c770fa_fixed_3",
+    "b75d56cf9fddf38b3b9da3c50449578c84f8fc37_fixed_3",
+    "56714808b250b8c8dd999f2068d8d0f168672945_fixed_0",
+    "437cba79144cc72595780cde5087f93e6b093194_fixed_4"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1779,
+   "signals": {
+    "sufficiency": 0.6518,
+    "chunk_agreement": 0.612,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 1,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1779,
+   "action": "generate",
+   "reason": "sufficiency 0.65 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 3357,
+   "draft_answer": "The provided chunks do not contain any information about a Professor Müller at ETH Zurich or their research.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 3357,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 3922,
+   "rewritten_query": "Professor Müller ETH Zurich research interests projects publications",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 4293,
+   "mode": "voting",
+   "query": "Professor Müller ETH Zurich research interests projects publications",
+   "n_chunks": 8,
+   "top_ids": [
+    "8cfe466a5fd2a16093c7710e8bfa3c5fa7fa2bab_fixed_2",
+    "fb7a8c9512b2105e77c522a1179a01051ae93983_fixed_0",
+    "18260261dec442c857b4292cbf931247cbb246c9_fixed_1",
+    "5e99b6bc567f1bd0e20064c64abf1325a506ee31_fixed_7",
+    "add82cd39c8a8ca675ce03297b1d5b88035062a0_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 4318,
+   "signals": {
+    "sufficiency": 0.7223,
+    "chunk_agreement": 0.7299,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 1,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 4318,
+   "action": "generate",
+   "reason": "sufficiency 0.72 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 6119,
+   "draft_answer": "The provided chunks do not contain any information about a Professor Müller at ETH Zurich, nor about their research interests, projects, or publications.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 6119,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 1
+  },
+  {
+   "step": "recover",
+   "t_ms": 6646,
+   "rewritten_query": "Professor Müller ETH Zurich research interests work group laboratory",
+   "old_mode": "voting",
+   "new_mode": "graphrag",
+   "retries_left": 0
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 6674,
+   "mode": "graphrag",
+   "query": "Professor Müller ETH Zurich research interests work group laboratory",
+   "n_chunks": 8,
+   "top_ids": [
+    "672573e71b0c5bf52a8af0af66ab465f4e4cb364_fixed_0",
+    "fc97eaa221330c753314b1345964480760be6806_fixed_0",
+    "10f7aa62419fff49a5d2f359d930b16bf5946b64_fixed_1",
+    "f7f24fc4b9c131b32ea73051b0a7b1e8cdd9be36_fixed_0",
+    "c162bf44790607e787fe7249fd1bb4af5b8a6a97_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 6698,
+   "signals": {
+    "sufficiency": 0.7351,
+    "chunk_agreement": 0.7192,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 1,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 6698,
+   "action": "generate",
+   "reason": "sufficiency 0.74 ≥ 0.40 → generate",
+   "retries_left": 0
+  },
+  {
+   "step": "generate",
+   "t_ms": 10720,
+   "draft_answer": "The provided chunks contain no information about a Professor Müller at ETH Zurich, nor about their research interests, work group, or laboratory. The chunks cover unrelated topics: the history of ETH's research commission, the Chemistry Olympiad, cooperation with Asia, the Institute for Theoretical Studies, and the Molecular Systems Engineering competence centre.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 10720,
+   "action": "abstain",
+   "reason": "generator found no supporting evidence → abstain",
+   "retries_left": 0
+  },
+  {
+   "step": "final",
+   "t_ms": 10720,
+   "action": "abstain",
+   "answer": null,
+   "abstain_reason": "generator found no supporting evidence → abstain",
+   "confidence": 0.0,
+   "mode_used": "graphrag",
+   "signals": {
+    "sufficiency": 0.7351,
+    "chunk_agreement": 0.7192,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 1,
+    "confidence": 0.0
+   }
+  }
+ ],
+ "final": {
+  "action": "abstain",
+  "answer": null,
+  "abstain_reason": "generator found no supporting evidence → abstain",
+  "confidence": 0.0,
+  "mode_used": "graphrag",
+  "signals": {
+   "sufficiency": 0.7351,
+   "chunk_agreement": 0.7192,
+   "grounding": 0.0,
+   "contradiction": 0.0,
+   "ambiguity": 1,
+   "confidence": 0.0
+  }
+ }
+}

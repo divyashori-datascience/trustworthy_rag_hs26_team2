@@ -1,0 +1,198 @@
+{
+ "qid": "G04-008",
+ "query": "How many researchers work at the Singapore-ETH Centre?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "singapore-eth centre",
+   "researchers"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1463,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "singapore-eth centre",
+    "researchers"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1492,
+   "mode": "bm25",
+   "query": "How many researchers work at the Singapore-ETH Centre?",
+   "n_chunks": 8,
+   "top_ids": [
+    "c7300ae50800e8f77617eb882d98d3b7c07d8179_fixed_0",
+    "7948f7310cc73b79733e8f353ea8085830f4d16a_fixed_3",
+    "2f103eab4183480cacc9a157e84002a2f2271487_fixed_3",
+    "3d9c5c4125e00fd0ee6d0b474975e90f851a9b52_fixed_0",
+    "ec198252381f78463f4b9207f9448f8d4f3f09e9_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1521,
+   "signals": {
+    "sufficiency": 0.5942,
+    "chunk_agreement": 0.6037,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1521,
+   "action": "generate",
+   "reason": "sufficiency 0.59 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 3009,
+   "draft_answer": "The provided chunks do not contain any information about the number of researchers working at the Singapore-ETH Centre.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 3009,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 3525,
+   "rewritten_query": "How many researchers scientists staff members work at the Singapore-ETH Centre SEC Singapore ETH",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 4060,
+   "mode": "voting",
+   "query": "How many researchers scientists staff members work at the Singapore-ETH Centre SEC Singapore ETH",
+   "n_chunks": 8,
+   "top_ids": [
+    "3e45e3a7acb8e28344ba03424ad4b03287d64c7e_fixed_0",
+    "050c5e55e2b9852bf0aacaf31f1d2c5388330cce_fixed_0",
+    "3ea87b4ba49860bfd122a78dc1a176fdd88b931e_fixed_0",
+    "244aff1ea38fc4078a77db51ec4575fcf00ccd38_fixed_2",
+    "03fea4f0ddeec2afe5822586559306bfbac96628_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 4088,
+   "signals": {
+    "sufficiency": 0.8642,
+    "chunk_agreement": 0.7747,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 4088,
+   "action": "generate",
+   "reason": "sufficiency 0.86 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 6530,
+   "draft_answer": "Sources give differing figures: one chunk states the Singapore-ETH Centre brings together around 350 researchers from various disciplines, while another states around 300 researchers.",
+   "citations": [
+    "050c5e55e2b9852bf0aacaf31f1d2c5388330cce_fixed_0",
+    "3ea87b4ba49860bfd122a78dc1a176fdd88b931e_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 6530,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 8858,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.8,
+   "unsupported_claims": [],
+   "reason": "Both figures cited in the draft (350 and 300 researchers) are directly supported by two different evidence chunks, and the draft accurately notes the discrepancy between sources.",
+   "signals": {
+    "sufficiency": 0.8642,
+    "chunk_agreement": 0.7747,
+    "grounding": 1.0,
+    "contradiction": 0.8,
+    "ambiguity": 0,
+    "confidence": 0.7857
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 8858,
+   "action": "answer",
+   "reason": "grounded (score 1.00) but evidence conflicts (contradiction 0.80) → answer with conflict flag",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 8858,
+   "action": "answer",
+   "answer": "Sources give differing figures: one chunk states the Singapore-ETH Centre brings together around 350 researchers from various disciplines, while another states around 300 researchers.",
+   "citations": [
+    "050c5e55e2b9852bf0aacaf31f1d2c5388330cce_fixed_0",
+    "3ea87b4ba49860bfd122a78dc1a176fdd88b931e_fixed_0"
+   ],
+   "confidence": 0.7857,
+   "conflict_flag": true,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.8642,
+    "chunk_agreement": 0.7747,
+    "grounding": 1.0,
+    "contradiction": 0.8,
+    "ambiguity": 0,
+    "confidence": 0.7857
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "Sources give differing figures: one chunk states the Singapore-ETH Centre brings together around 350 researchers from various disciplines, while another states around 300 researchers.",
+  "citations": [
+   "050c5e55e2b9852bf0aacaf31f1d2c5388330cce_fixed_0",
+   "3ea87b4ba49860bfd122a78dc1a176fdd88b931e_fixed_0"
+  ],
+  "confidence": 0.7857,
+  "conflict_flag": true,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.8642,
+   "chunk_agreement": 0.7747,
+   "grounding": 1.0,
+   "contradiction": 0.8,
+   "ambiguity": 0,
+   "confidence": 0.7857
+  }
+ }
+}

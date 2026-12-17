@@ -1,0 +1,210 @@
+{
+ "qid": "G12-010",
+ "query": "What was the exact fuel production rate in litres per hour achieved by ETH's 2023 solar reactor experiment using hierarchically structured ceramic materials?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth",
+   "solar reactor",
+   "ceramic materials",
+   "fuel production",
+   "2023"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 753,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth",
+    "solar reactor",
+    "ceramic materials",
+    "fuel production",
+    "2023"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 820,
+   "mode": "bm25",
+   "query": "What was the exact fuel production rate in litres per hour achieved by ETH's 2023 solar reactor experiment using hierarchically structured ceramic materials?",
+   "n_chunks": 8,
+   "top_ids": [
+    "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_0",
+    "a3dd44e4ba15006f90fee5ea3da78865ceb5ec9f_fixed_4",
+    "5c3eaf70aba1ea7d1aefb2aef12c3abbf9db0a95_fixed_0",
+    "e881c5f9cf24023c9ff10e074baa6ce6c68d3fc2_fixed_0",
+    "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 850,
+   "signals": {
+    "sufficiency": 0.6515,
+    "chunk_agreement": 0.6324,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 850,
+   "action": "generate",
+   "reason": "sufficiency 0.65 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 3597,
+   "draft_answer": "The provided chunks do not state an exact fuel production rate in litres per hour. They indicate that the new hierarchically structured ceramic designs can produce twice as much solar fuel as previous isotropic designs with the same input of concentrated solar radiation, but no specific litres-per-hour figure is given.",
+   "citations": [
+    "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_0",
+    "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_1"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 3597,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 4118,
+   "rewritten_query": "solar reactor ceramic materials fuel production rate litres per hour 2023 ETH hierarchical structure syngas hydrogen",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 4678,
+   "mode": "voting",
+   "query": "solar reactor ceramic materials fuel production rate litres per hour 2023 ETH hierarchical structure syngas hydrogen",
+   "n_chunks": 8,
+   "top_ids": [
+    "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_0",
+    "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_1",
+    "5c3eaf70aba1ea7d1aefb2aef12c3abbf9db0a95_fixed_0",
+    "789ac6c2f9ceed5646b8cef37106e0813b151419_fixed_2",
+    "a54e3c793854faafd91670b8105b1db5f0a1bfee_fixed_3"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 4697,
+   "signals": {
+    "sufficiency": 0.6289,
+    "chunk_agreement": 0.7213,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 4697,
+   "action": "generate",
+   "reason": "sufficiency 0.63 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 12323,
+   "draft_answer": "The chunks describe ETH Zurich researchers developing a 3D-printing methodology to manufacture ceramic structures with hierarchically ordered geometries for a solar reactor. The graded designs—open at the sunlight-exposed surface and narrower toward the rear—enable more efficient radiative transport and can produce twice as much solar fuel as previous isotropic designs with the same concentrated solar radiation input. The ceramic structures are made via extrusion-based 3D printing using a new ink with low viscosity and a high concentration of ceria particles. The reactor operates at 1500°C and uses a redox cycle with water and CO2 to produce syngas (H2 + CO), which serves as a precursor for liquid hydrocarbon fuels such as kerosene. The chunks do not provide a specific fuel production rate in litres per hour, nor do they explicitly date the hierarchical structure development to 2023.",
+   "citations": [
+    "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_0",
+    "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_1",
+    "5c3eaf70aba1ea7d1aefb2aef12c3abbf9db0a95_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 12323,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 15420,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "All claims in the draft (3D printing methodology, graded ceramic designs, twice the fuel output, 1500°C operation, redox cycle with water and CO2, syngas as precursor to kerosene) are directly supported by the evidence chunks. The draft also correctly notes the absence of a specific litres/hour rate and a 2023 date.",
+   "signals": {
+    "sufficiency": 0.6289,
+    "chunk_agreement": 0.7213,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8516
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 15420,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 15420,
+   "action": "answer",
+   "answer": "The chunks describe ETH Zurich researchers developing a 3D-printing methodology to manufacture ceramic structures with hierarchically ordered geometries for a solar reactor. The graded designs—open at the sunlight-exposed surface and narrower toward the rear—enable more efficient radiative transport and can produce twice as much solar fuel as previous isotropic designs with the same concentrated solar radiation input. The ceramic structures are made via extrusion-based 3D printing using a new ink with low viscosity and a high concentration of ceria particles. The reactor operates at 1500°C and uses a redox cycle with water and CO2 to produce syngas (H2 + CO), which serves as a precursor for liquid hydrocarbon fuels such as kerosene. The chunks do not provide a specific fuel production rate in litres per hour, nor do they explicitly date the hierarchical structure development to 2023.",
+   "citations": [
+    "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_0",
+    "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_1",
+    "5c3eaf70aba1ea7d1aefb2aef12c3abbf9db0a95_fixed_0"
+   ],
+   "confidence": 0.8516,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.6289,
+    "chunk_agreement": 0.7213,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8516
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "The chunks describe ETH Zurich researchers developing a 3D-printing methodology to manufacture ceramic structures with hierarchically ordered geometries for a solar reactor. The graded designs—open at the sunlight-exposed surface and narrower toward the rear—enable more efficient radiative transport and can produce twice as much solar fuel as previous isotropic designs with the same concentrated solar radiation input. The ceramic structures are made via extrusion-based 3D printing using a new ink with low viscosity and a high concentration of ceria particles. The reactor operates at 1500°C and uses a redox cycle with water and CO2 to produce syngas (H2 + CO), which serves as a precursor for liquid hydrocarbon fuels such as kerosene. The chunks do not provide a specific fuel production rate in litres per hour, nor do they explicitly date the hierarchical structure development to 2023.",
+  "citations": [
+   "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_0",
+   "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_1",
+   "5c3eaf70aba1ea7d1aefb2aef12c3abbf9db0a95_fixed_0"
+  ],
+  "confidence": 0.8516,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.6289,
+   "chunk_agreement": 0.7213,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.8516
+  }
+ }
+}

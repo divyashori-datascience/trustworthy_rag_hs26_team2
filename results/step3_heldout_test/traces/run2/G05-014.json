@@ -1,0 +1,210 @@
+{
+ "qid": "G05-014",
+ "query": "Which measure of GPS signal quality was affected by heavy rainfall and thunderstorms in the ETH study on detecting storms?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "gps signal quality",
+   "rainfall",
+   "thunderstorms",
+   "eth",
+   "storm detection"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1276,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "gps signal quality",
+    "rainfall",
+    "thunderstorms",
+    "eth",
+    "storm detection"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1338,
+   "mode": "bm25",
+   "query": "Which measure of GPS signal quality was affected by heavy rainfall and thunderstorms in the ETH study on detecting storms?",
+   "n_chunks": 8,
+   "top_ids": [
+    "667f8c5af769886aa26f53dfb876898a4baa2eab_fixed_1",
+    "d32a0844e15ef02f3bd1e9fecdeda8c380fb0f9f_fixed_0",
+    "f42432c2ae1eb8ff8cf7deea2e9e2b04c554bebd_fixed_1",
+    "328670d57ed2dddbf33f4ac04415cedb83f7079a_fixed_0",
+    "f42432c2ae1eb8ff8cf7deea2e9e2b04c554bebd_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1368,
+   "signals": {
+    "sufficiency": 0.4746,
+    "chunk_agreement": 0.5877,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1368,
+   "action": "generate",
+   "reason": "sufficiency 0.47 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 3053,
+   "draft_answer": "The provided chunks do not contain information about an ETH study on detecting storms using GPS signal quality.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 3053,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 3543,
+   "rewritten_query": "GPS signal quality degradation heavy rainfall thunderstorm detection ETH study atmospheric effects ionosphere troposphere",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 4281,
+   "mode": "voting",
+   "query": "GPS signal quality degradation heavy rainfall thunderstorm detection ETH study atmospheric effects ionosphere troposphere",
+   "n_chunks": 8,
+   "top_ids": [
+    "92b013d90e9216daea6bb10a5a926e8b7355f04f_fixed_1",
+    "92b013d90e9216daea6bb10a5a926e8b7355f04f_fixed_0",
+    "8a46d4438c5cf6f50d06b031ffc1dfc6da72ce8f_fixed_3",
+    "193ee0e436653487df78e95bd043406b2846273e_fixed_3",
+    "193ee0e436653487df78e95bd043406b2846273e_fixed_2"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 4301,
+   "signals": {
+    "sufficiency": 0.6661,
+    "chunk_agreement": 0.6695,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 4301,
+   "action": "generate",
+   "reason": "sufficiency 0.67 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 12752,
+   "draft_answer": "A study by researchers at ETH Zurich, led by Benedikt Soja (Professor of Space Geodesy), found that GPS signal quality is degraded by severe weather events such as heavy rainfall and thunderstorms. Analyzing data from storms on 13 July 2021 and another storm in summer 2021, the scientists observed that the signal-to-noise ratio (SNR) of GPS satellite signals—normally very stable—dropped significantly during the storms and returned to normal once the thunderstorm had passed. They cross-checked the timing against radar data to confirm the correlation. Previously GPS was assumed to be weather-independent, but the data show GPS is sensitive enough to detect atmospheric disturbances. The researchers (including Aichinger-Rosenberger and Soja) suggest these findings could improve precipitation forecasting in weather models and potentially enable early detection of thunderstorms and extreme weather events. The provided chunks do not specifically discuss ionospheric vs. tropospheric effects separately—they only mention impacts on signal-to-noise ratio from atmospheric disturbances during storms.",
+   "citations": [
+    "92b013d90e9216daea6bb10a5a926e8b7355f04f_fixed_0",
+    "92b013d90e9216daea6bb10a5a926e8b7355f04f_fixed_1",
+    "193ee0e436653487df78e95bd043406b2846273e_fixed_2",
+    "193ee0e436653487df78e95bd043406b2846273e_fixed_3"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 12752,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 16695,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "All claims in the draft—ETH study led by Soja, analysis of 13 July 2021 and summer 2021 storms, SNR drop and recovery, radar cross-check, previous assumption of weather independence, and potential for improved precipitation forecasting—are supported by the evidence chunks. The draft also correctly notes the chunks don't separate ionospheric vs tropospheric effects.",
+   "signals": {
+    "sufficiency": 0.6661,
+    "chunk_agreement": 0.6695,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8664
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 16695,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 16695,
+   "action": "answer",
+   "answer": "A study by researchers at ETH Zurich, led by Benedikt Soja (Professor of Space Geodesy), found that GPS signal quality is degraded by severe weather events such as heavy rainfall and thunderstorms. Analyzing data from storms on 13 July 2021 and another storm in summer 2021, the scientists observed that the signal-to-noise ratio (SNR) of GPS satellite signals—normally very stable—dropped significantly during the storms and returned to normal once the thunderstorm had passed. They cross-checked the timing against radar data to confirm the correlation. Previously GPS was assumed to be weather-independent, but the data show GPS is sensitive enough to detect atmospheric disturbances. The researchers (including Aichinger-Rosenberger and Soja) suggest these findings could improve precipitation forecasting in weather models and potentially enable early detection of thunderstorms and extreme weather events. The provided chunks do not specifically discuss ionospheric vs. tropospheric effects separately—they only mention impacts on signal-to-noise ratio from atmospheric disturbances during storms.",
+   "citations": [
+    "92b013d90e9216daea6bb10a5a926e8b7355f04f_fixed_0",
+    "92b013d90e9216daea6bb10a5a926e8b7355f04f_fixed_1",
+    "193ee0e436653487df78e95bd043406b2846273e_fixed_2",
+    "193ee0e436653487df78e95bd043406b2846273e_fixed_3"
+   ],
+   "confidence": 0.8664,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.6661,
+    "chunk_agreement": 0.6695,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8664
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "A study by researchers at ETH Zurich, led by Benedikt Soja (Professor of Space Geodesy), found that GPS signal quality is degraded by severe weather events such as heavy rainfall and thunderstorms. Analyzing data from storms on 13 July 2021 and another storm in summer 2021, the scientists observed that the signal-to-noise ratio (SNR) of GPS satellite signals—normally very stable—dropped significantly during the storms and returned to normal once the thunderstorm had passed. They cross-checked the timing against radar data to confirm the correlation. Previously GPS was assumed to be weather-independent, but the data show GPS is sensitive enough to detect atmospheric disturbances. The researchers (including Aichinger-Rosenberger and Soja) suggest these findings could improve precipitation forecasting in weather models and potentially enable early detection of thunderstorms and extreme weather events. The provided chunks do not specifically discuss ionospheric vs. tropospheric effects separately—they only mention impacts on signal-to-noise ratio from atmospheric disturbances during storms.",
+  "citations": [
+   "92b013d90e9216daea6bb10a5a926e8b7355f04f_fixed_0",
+   "92b013d90e9216daea6bb10a5a926e8b7355f04f_fixed_1",
+   "193ee0e436653487df78e95bd043406b2846273e_fixed_2",
+   "193ee0e436653487df78e95bd043406b2846273e_fixed_3"
+  ],
+  "confidence": 0.8664,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.6661,
+   "chunk_agreement": 0.6695,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.8664
+  }
+ }
+}

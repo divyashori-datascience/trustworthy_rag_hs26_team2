@@ -1,0 +1,197 @@
+{
+ "qid": "G06-006",
+ "query": "When did Walter Karlen become professor of mobile health systems at ETH Zurich?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "walter karlen",
+   "mobile health systems",
+   "eth zurich"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1393,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "walter karlen",
+    "mobile health systems",
+    "eth zurich"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1434,
+   "mode": "bm25",
+   "query": "When did Walter Karlen become professor of mobile health systems at ETH Zurich?",
+   "n_chunks": 8,
+   "top_ids": [
+    "be56bd2d0d93808aa887a0f7d02e695716b8327a_fixed_2",
+    "fce8143bc19095e8c107d6ee98fdafd43625bde7_fixed_0",
+    "be56bd2d0d93808aa887a0f7d02e695716b8327a_fixed_1",
+    "a25174d5b7426f65d68027ec20c354a13762930d_fixed_5",
+    "bfdc452979b70db71f980eba7abef31c72afde3f_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1464,
+   "signals": {
+    "sufficiency": 0.554,
+    "chunk_agreement": 0.6269,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1464,
+   "action": "generate",
+   "reason": "sufficiency 0.55 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 3170,
+   "draft_answer": "The provided chunks do not state when Walter Karlen became professor of mobile health systems at ETH Zurich. He is not mentioned in any of the evidence chunks.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 3170,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 3720,
+   "rewritten_query": "Walter Karlen professor appointment mobile health systems ETH Zurich when date started",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 4170,
+   "mode": "voting",
+   "query": "Walter Karlen professor appointment mobile health systems ETH Zurich when date started",
+   "n_chunks": 8,
+   "top_ids": [
+    "be56bd2d0d93808aa887a0f7d02e695716b8327a_fixed_2",
+    "26105ff642db9b8513094e599096398960838d4c_fixed_0",
+    "f33fc5bae9a02e94cf9a72e8caf1a3c79af6ab26_fixed_1",
+    "145c2b58f73f22de50cfc1a138371683c2ba8fad_fixed_3",
+    "db4243fca79af881c2862b04d1f3044fd408f182_fixed_2"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 4187,
+   "signals": {
+    "sufficiency": 0.824,
+    "chunk_agreement": 0.7238,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 4187,
+   "action": "generate",
+   "reason": "sufficiency 0.82 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 5842,
+   "draft_answer": "Walter Karlen has been Professor for Mobile Health Systems at the Department of Health Sciences and Technology (D-HEST) at ETH Zurich since October 2014.",
+   "citations": [
+    "26105ff642db9b8513094e599096398960838d4c_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 5842,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 8063,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft's claim that Walter Karlen has been Professor for Mobile Health Systems at D-HEST at ETH Zurich since October 2014 is directly supported by chunk 26105ff.",
+   "signals": {
+    "sufficiency": 0.824,
+    "chunk_agreement": 0.7238,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9296
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 8063,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 8063,
+   "action": "answer",
+   "answer": "Walter Karlen has been Professor for Mobile Health Systems at the Department of Health Sciences and Technology (D-HEST) at ETH Zurich since October 2014.",
+   "citations": [
+    "26105ff642db9b8513094e599096398960838d4c_fixed_0"
+   ],
+   "confidence": 0.9296,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.824,
+    "chunk_agreement": 0.7238,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9296
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "Walter Karlen has been Professor for Mobile Health Systems at the Department of Health Sciences and Technology (D-HEST) at ETH Zurich since October 2014.",
+  "citations": [
+   "26105ff642db9b8513094e599096398960838d4c_fixed_0"
+  ],
+  "confidence": 0.9296,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.824,
+   "chunk_agreement": 0.7238,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.9296
+  }
+ }
+}

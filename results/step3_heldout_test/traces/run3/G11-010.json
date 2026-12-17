@@ -1,0 +1,225 @@
+{
+ "qid": "G11-010",
+ "query": "Welches neue Center soll Didier Queloz an der ETH als designated director aufbauen, und how many departments sind beteiligt?",
+ "profile": {
+  "lang": "de",
+  "query_type": "multihop",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "didier queloz",
+   "eth",
+   "center",
+   "director"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1149,
+   "lang": "de",
+   "query_type": "multihop",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "didier queloz",
+    "eth",
+    "center",
+    "director"
+   ],
+   "initial_mode": "graphrag"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1164,
+   "mode": "graphrag",
+   "query": "Welches neue Center soll Didier Queloz an der ETH als designated director aufbauen, und how many departments sind beteiligt?",
+   "n_chunks": 8,
+   "top_ids": [
+    "6f52558af9e6ddbb55bf4a3b51a5f78b479323e8_fixed_1",
+    "cd96de51db47f74f8dc0230a4efb24d1f8b214cb_fixed_2",
+    "9583376a7d5459197ba06739a3739d52af91adfb_fixed_1",
+    "93564faa2e085f66fefcbfd712852586db865cde_fixed_0",
+    "47f707c9a3a07d8e977e7737f2ff4ac3d0d4c824_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1193,
+   "signals": {
+    "sufficiency": 0.6761,
+    "chunk_agreement": 0.7592,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1193,
+   "action": "generate",
+   "reason": "sufficiency 0.68 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 3590,
+   "draft_answer": "Die bereitgestellten Evidenz-Chunks enthalten keine Informationen zu Didier Queloz oder einem neuen Center, das er als designated director an der ETH aufbauen soll.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 3590,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 4245,
+   "rewritten_query": "Welches neue Center soll Didier Queloz als designated director an der ETH Zurich aufbauen und wie viele Departemente Departments sind beteiligt involved",
+   "old_mode": "graphrag",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 4904,
+   "mode": "voting",
+   "query": "Welches neue Center soll Didier Queloz als designated director an der ETH Zurich aufbauen und wie viele Departemente Departments sind beteiligt involved",
+   "n_chunks": 8,
+   "top_ids": [
+    "a86d79b280e314239b5b96d2b87e3da6afad613b_fixed_1",
+    "fea4f9b99c971b89384c7c4779d22f3f2f7710dd_fixed_0",
+    "b0614543d8972d9e140e067f200f72fd1026ee31_fixed_1",
+    "c6d46c8c0e08195e633722a0ccdf6a3fd3beb31c_fixed_1",
+    "7d4587a47a0afe8f596a80177143f7dce66db5bd_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 4924,
+   "signals": {
+    "sufficiency": 0.6182,
+    "chunk_agreement": 0.6422,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 4924,
+   "action": "generate",
+   "reason": "sufficiency 0.62 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 7343,
+   "draft_answer": "Die bereitgestellten Evidenzstücke enthalten keine Informationen zu Didier Queloz als designated director eines neuen Centers an der ETH Zürich oder zur Anzahl beteiligter Departemente. Die Frage kann aus den vorliegenden Chunks nicht beantwortet werden.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 7343,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 1
+  },
+  {
+   "step": "recover",
+   "t_ms": 7868,
+   "rewritten_query": "Center for Planetary habitability and Life detection Queloz ETH Zurich designated director departments involved",
+   "old_mode": "voting",
+   "new_mode": "confidence",
+   "retries_left": 0
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 8777,
+   "mode": "confidence",
+   "query": "Center for Planetary habitability and Life detection Queloz ETH Zurich designated director departments involved",
+   "n_chunks": 8,
+   "top_ids": [
+    "c992cdc421d3ad62bafef4c9da2caa44921c43d1_fixed_0",
+    "b87f045fcc8f3bd544e4ec9996396d338bb3dc44_fixed_2",
+    "fe974c8e3962883630d1ef68fdf19f3c83bae1b4_fixed_0",
+    "b87f045fcc8f3bd544e4ec9996396d338bb3dc44_fixed_1",
+    "8e5ce65802a24cf44bf1202bec3d839cd543a624_fixed_3"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 8803,
+   "signals": {
+    "sufficiency": 0.6626,
+    "chunk_agreement": 0.7193,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 8803,
+   "action": "generate",
+   "reason": "sufficiency 0.66 ≥ 0.40 → generate",
+   "retries_left": 0
+  },
+  {
+   "step": "generate",
+   "t_ms": 15605,
+   "draft_answer": "The provided chunks do not mention a \"Center for Planetary Habitability and Life Detection\" or Didier Queloz as its designated director. The chunks reference related but distinct initiatives at ETH Zurich: the LIFE (Large Interferometer For Exoplanets) initiative led by ETH Zurich (involving Adrian Glauser and Prof. Sascha Quanz of the Institute for Particle Physics and Astrophysics, Exoplanets and Habitability group), and the Centre for Origin and Prevalence of Life (COPL), which involves the Institute of Geochemistry and Petrology in the Department of Earth Sciences. No information is given on Queloz's directorship or the specific departments involved in the center named in the question.",
+   "citations": [
+    "c992cdc421d3ad62bafef4c9da2caa44921c43d1_fixed_0",
+    "8e5ce65802a24cf44bf1202bec3d839cd543a624_fixed_3"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 15605,
+   "action": "abstain",
+   "reason": "generator found no supporting evidence → abstain",
+   "retries_left": 0
+  },
+  {
+   "step": "final",
+   "t_ms": 15605,
+   "action": "abstain",
+   "answer": null,
+   "abstain_reason": "generator found no supporting evidence → abstain",
+   "confidence": 0.0,
+   "mode_used": "confidence",
+   "signals": {
+    "sufficiency": 0.6626,
+    "chunk_agreement": 0.7193,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  }
+ ],
+ "final": {
+  "action": "abstain",
+  "answer": null,
+  "abstain_reason": "generator found no supporting evidence → abstain",
+  "confidence": 0.0,
+  "mode_used": "confidence",
+  "signals": {
+   "sufficiency": 0.6626,
+   "chunk_agreement": 0.7193,
+   "grounding": 0.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.0
+  }
+ }
+}

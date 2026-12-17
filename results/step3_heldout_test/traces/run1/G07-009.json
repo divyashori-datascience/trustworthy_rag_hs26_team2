@@ -1,0 +1,224 @@
+{
+ "qid": "G07-009",
+ "query": "In which year was the company founded that commercialises ETH's four-legged walking robot?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth",
+   "four-legged walking robot",
+   "company",
+   "founding year"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 842,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth",
+    "four-legged walking robot",
+    "company",
+    "founding year"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1451,
+   "mode": "bm25",
+   "query": "In which year was the company founded that commercialises ETH's four-legged walking robot?",
+   "n_chunks": 8,
+   "top_ids": [
+    "18260261dec442c857b4292cbf931247cbb246c9_fixed_0",
+    "4ad885db4cc118083a3bce3f382c1a87eb850475_fixed_0",
+    "5c2f03b8108786b58b3c422514c7771af1021744_fixed_0",
+    "896a5b9fbbb6495a5091f82ac3b7d18169bdb285_fixed_1",
+    "4febcf13150a9b57eaf98e9cd9eff37222a578f2_fixed_2"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1482,
+   "signals": {
+    "sufficiency": 0.4424,
+    "chunk_agreement": 0.5508,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1482,
+   "action": "generate",
+   "reason": "sufficiency 0.44 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 2920,
+   "draft_answer": "The provided chunks contain no information about ETH's four-legged walking robot or the company that commercialises it.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 2920,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 3432,
+   "rewritten_query": "When was the company founded that commercializes ETH's quadruped robot Anymal",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 3977,
+   "mode": "voting",
+   "query": "When was the company founded that commercializes ETH's quadruped robot Anymal",
+   "n_chunks": 8,
+   "top_ids": [
+    "a6ff7d05fd604abccf4cd8baff850f3fcb8e2bc9_fixed_1",
+    "16ae1ae070da8a787290e2a80696a5a413fb32e2_fixed_1",
+    "b75d56cf9fddf38b3b9da3c50449578c84f8fc37_fixed_0",
+    "dc833a71019a6afc8625621789530bb82cba7bee_fixed_1",
+    "8817fcc77493a2c59d985adcc55fa1a57b875da9_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 3995,
+   "signals": {
+    "sufficiency": 0.5729,
+    "chunk_agreement": 0.7459,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 3995,
+   "action": "generate",
+   "reason": "sufficiency 0.57 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 6974,
+   "draft_answer": "The provided chunks do not state when the company that commercializes ANYmal was founded. They mention that the robots are used commercially for industrial inspections and that Professor Marco Hutter leads the research, but no founding date of a spin-off company is given.",
+   "citations": [
+    "b75d56cf9fddf38b3b9da3c50449578c84f8fc37_fixed_0"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 6974,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 1
+  },
+  {
+   "step": "recover",
+   "t_ms": 7449,
+   "rewritten_query": "When was ANYmal's parent company Anybotics founded",
+   "old_mode": "voting",
+   "new_mode": "graphrag",
+   "retries_left": 0
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 7605,
+   "mode": "graphrag",
+   "query": "When was ANYmal's parent company Anybotics founded",
+   "n_chunks": 8,
+   "top_ids": [
+    "9c7ef00e2b912b79fbae73d0a623146446f6b993_fixed_1",
+    "16ae1ae070da8a787290e2a80696a5a413fb32e2_fixed_1",
+    "0c7b541455e9ac014d179d3dc86428e0f015660b_fixed_9",
+    "6b95ad6d37aa460cd55f903aabddf437b759dc2d_fixed_2",
+    "a3aaec13c3929cbd2454026c17f4d56c4676c82f_fixed_2"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 7634,
+   "signals": {
+    "sufficiency": 0.5923,
+    "chunk_agreement": 0.6121,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 7634,
+   "action": "generate",
+   "reason": "sufficiency 0.59 ≥ 0.40 → generate",
+   "retries_left": 0
+  },
+  {
+   "step": "generate",
+   "t_ms": 8994,
+   "draft_answer": "The provided chunks do not state when Anybotics was founded.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 8994,
+   "action": "abstain",
+   "reason": "generator found no supporting evidence → abstain",
+   "retries_left": 0
+  },
+  {
+   "step": "final",
+   "t_ms": 8994,
+   "action": "abstain",
+   "answer": null,
+   "abstain_reason": "generator found no supporting evidence → abstain",
+   "confidence": 0.0,
+   "mode_used": "graphrag",
+   "signals": {
+    "sufficiency": 0.5923,
+    "chunk_agreement": 0.6121,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  }
+ ],
+ "final": {
+  "action": "abstain",
+  "answer": null,
+  "abstain_reason": "generator found no supporting evidence → abstain",
+  "confidence": 0.0,
+  "mode_used": "graphrag",
+  "signals": {
+   "sufficiency": 0.5923,
+   "chunk_agreement": 0.6121,
+   "grounding": 0.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.0
+  }
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "qid": "G12-008",
+ "query": "Why did ETH researchers conclude in 2023 that maximising the salt concentration in water-based zinc batteries was the optimal solution?",
+ "profile": {
+  "lang": "en",
+  "query_type": "multihop",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth",
+   "zinc batteries",
+   "salt concentration",
+   "2023"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1217,
+   "lang": "en",
+   "query_type": "multihop",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth",
+    "zinc batteries",
+    "salt concentration",
+    "2023"
+   ],
+   "initial_mode": "graphrag"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1339,
+   "mode": "graphrag",
+   "query": "Why did ETH researchers conclude in 2023 that maximising the salt concentration in water-based zinc batteries was the optimal solution?",
+   "n_chunks": 8,
+   "top_ids": [
+    "dbc333218adc094c737ba4e886cd9c5a3f5cbe6a_fixed_1",
+    "dbc333218adc094c737ba4e886cd9c5a3f5cbe6a_fixed_2",
+    "dbc333218adc094c737ba4e886cd9c5a3f5cbe6a_fixed_0",
+    "ef3609691af27edc223715419b5b4dd763a843ed_fixed_0",
+    "7723b4cecca5264c7c9d1e922d9ae0117e51bba0_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1359,
+   "signals": {
+    "sufficiency": 0.8436,
+    "chunk_agreement": 0.7366,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1359,
+   "action": "generate",
+   "reason": "sufficiency 0.84 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 9107,
+   "draft_answer": "The ETH researchers did NOT conclude that maximising the salt concentration was optimal — the question's premise is incorrect. Led by Professor Maria Lukatskaya, the team systematically searched for the ideal salt concentration in water-based zinc-ion batteries using experiments supported by computer simulations. They found that, contrary to the previous assumption, the ideal salt concentration is not the highest possible one but a relatively lower amount. This allowed them to use benign (non-toxic, fluorine-free) salts in smaller quantities, while still enabling faster charging. The chunks do not provide further mechanistic detail beyond this.",
+   "citations": [
+    "dbc333218adc094c737ba4e886cd9c5a3f5cbe6a_fixed_1",
+    "dbc333218adc094c737ba4e886cd9c5a3f5cbe6a_fixed_0",
+    "dbc333218adc094c737ba4e886cd9c5a3f5cbe6a_fixed_2"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 9107,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 2
+  },
+  {
+   "step": "verify",
+   "t_ms": 11234,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft correctly rejects the false premise and accurately reflects the evidence: Lukatskaya's team searched systematically, found the ideal concentration is not the highest, used benign salts in smaller quantities, enabling faster charging.",
+   "signals": {
+    "sufficiency": 0.8436,
+    "chunk_agreement": 0.7366,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9374
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 11234,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 2
+  },
+  {
+   "step": "final",
+   "t_ms": 11234,
+   "action": "answer",
+   "answer": "The ETH researchers did NOT conclude that maximising the salt concentration was optimal — the question's premise is incorrect. Led by Professor Maria Lukatskaya, the team systematically searched for the ideal salt concentration in water-based zinc-ion batteries using experiments supported by computer simulations. They found that, contrary to the previous assumption, the ideal salt concentration is not the highest possible one but a relatively lower amount. This allowed them to use benign (non-toxic, fluorine-free) salts in smaller quantities, while still enabling faster charging. The chunks do not provide further mechanistic detail beyond this.",
+   "citations": [
+    "dbc333218adc094c737ba4e886cd9c5a3f5cbe6a_fixed_1",
+    "dbc333218adc094c737ba4e886cd9c5a3f5cbe6a_fixed_0",
+    "dbc333218adc094c737ba4e886cd9c5a3f5cbe6a_fixed_2"
+   ],
+   "confidence": 0.9374,
+   "conflict_flag": false,
+   "mode_used": "graphrag",
+   "signals": {
+    "sufficiency": 0.8436,
+    "chunk_agreement": 0.7366,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9374
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "The ETH researchers did NOT conclude that maximising the salt concentration was optimal — the question's premise is incorrect. Led by Professor Maria Lukatskaya, the team systematically searched for the ideal salt concentration in water-based zinc-ion batteries using experiments supported by computer simulations. They found that, contrary to the previous assumption, the ideal salt concentration is not the highest possible one but a relatively lower amount. This allowed them to use benign (non-toxic, fluorine-free) salts in smaller quantities, while still enabling faster charging. The chunks do not provide further mechanistic detail beyond this.",
+  "citations": [
+   "dbc333218adc094c737ba4e886cd9c5a3f5cbe6a_fixed_1",
+   "dbc333218adc094c737ba4e886cd9c5a3f5cbe6a_fixed_0",
+   "dbc333218adc094c737ba4e886cd9c5a3f5cbe6a_fixed_2"
+  ],
+  "confidence": 0.9374,
+  "conflict_flag": false,
+  "mode_used": "graphrag",
+  "signals": {
+   "sufficiency": 0.8436,
+   "chunk_agreement": 0.7366,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.9374
+  }
+ }
+}

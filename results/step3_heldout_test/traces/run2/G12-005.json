@@ -1,0 +1,145 @@
+{
+ "qid": "G12-005",
+ "query": "I need to conduct a field operation in an environment that is difficult for humans to access. Should I use ETH Zurich's Tethys robot or its environmental DNA sampling drone?",
+ "profile": {
+  "lang": "en",
+  "query_type": "opinion",
+  "ambiguity_flag": true,
+  "ambiguity_reason": "The query asks for a recommendation ('should I use') without specifying the operational requirements, environment type, or evaluation criteria, making any answer subjective.",
+  "entities": [
+   "tethys robot",
+   "environmental dna sampling drone",
+   "eth zurich"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1993,
+   "lang": "en",
+   "query_type": "opinion",
+   "ambiguity_flag": true,
+   "ambiguity_reason": "The query asks for a recommendation ('should I use') without specifying the operational requirements, environment type, or evaluation criteria, making any answer subjective.",
+   "entities": [
+    "tethys robot",
+    "environmental dna sampling drone",
+    "eth zurich"
+   ],
+   "initial_mode": "confidence"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 2265,
+   "mode": "confidence",
+   "query": "I need to conduct a field operation in an environment that is difficult for humans to access. Should I use ETH Zurich's Tethys robot or its environmental DNA sampling drone?",
+   "n_chunks": 8,
+   "top_ids": [
+    "b75d56cf9fddf38b3b9da3c50449578c84f8fc37_fixed_2",
+    "b75d56cf9fddf38b3b9da3c50449578c84f8fc37_fixed_0",
+    "8817fcc77493a2c59d985adcc55fa1a57b875da9_fixed_0",
+    "76176ae9430b838643a9a393ea0a33cfd230db33_fixed_0",
+    "16ae1ae070da8a787290e2a80696a5a413fb32e2_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 2288,
+   "signals": {
+    "sufficiency": 0.7033,
+    "chunk_agreement": 0.7033,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 1,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 2288,
+   "action": "generate",
+   "reason": "sufficiency 0.70 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 7338,
+   "draft_answer": "It depends on the nature of your field operation. The Tethys robot is an autonomous underwater vehicle designed for dangerous and difficult-to-access aquatic environments like turbid channels and rivers, where it uses acoustic sensors and cameras to search large areas and locate objects or people—ideal for search and rescue scenarios. The eDNA sampling drone, on the other hand, is designed for scanning environments like rainforests to collect environmental DNA samples and identify species of plants and animals without having to physically enter the area—ideal for biodiversity monitoring. So, choose the Tethys robot for underwater search/rescue missions, and the eDNA drone for biodiversity surveys in terrestrial habitats like rainforests. The chunks do not provide further comparison criteria beyond these use cases.",
+   "citations": [
+    "8817fcc77493a2c59d985adcc55fa1a57b875da9_fixed_0",
+    "76176ae9430b838643a9a393ea0a33cfd230db33_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 7338,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 2
+  },
+  {
+   "step": "verify",
+   "t_ms": 10471,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft's claims about the Tethys robot (underwater, turbid channels/rivers, acoustic sensors, cameras, search and rescue) and the eDNA drone (rainforest scanning, collecting eDNA, identifying species without entering the area) are directly supported by chunks 8817fcc7 and 76176ae9.",
+   "signals": {
+    "sufficiency": 0.7033,
+    "chunk_agreement": 0.7033,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 1,
+    "confidence": 0.8813
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 10471,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 2
+  },
+  {
+   "step": "final",
+   "t_ms": 10471,
+   "action": "answer",
+   "answer": "It depends on the nature of your field operation. The Tethys robot is an autonomous underwater vehicle designed for dangerous and difficult-to-access aquatic environments like turbid channels and rivers, where it uses acoustic sensors and cameras to search large areas and locate objects or people—ideal for search and rescue scenarios. The eDNA sampling drone, on the other hand, is designed for scanning environments like rainforests to collect environmental DNA samples and identify species of plants and animals without having to physically enter the area—ideal for biodiversity monitoring. So, choose the Tethys robot for underwater search/rescue missions, and the eDNA drone for biodiversity surveys in terrestrial habitats like rainforests. The chunks do not provide further comparison criteria beyond these use cases.",
+   "citations": [
+    "8817fcc77493a2c59d985adcc55fa1a57b875da9_fixed_0",
+    "76176ae9430b838643a9a393ea0a33cfd230db33_fixed_0"
+   ],
+   "confidence": 0.8813,
+   "conflict_flag": false,
+   "mode_used": "confidence",
+   "signals": {
+    "sufficiency": 0.7033,
+    "chunk_agreement": 0.7033,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 1,
+    "confidence": 0.8813
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "It depends on the nature of your field operation. The Tethys robot is an autonomous underwater vehicle designed for dangerous and difficult-to-access aquatic environments like turbid channels and rivers, where it uses acoustic sensors and cameras to search large areas and locate objects or people—ideal for search and rescue scenarios. The eDNA sampling drone, on the other hand, is designed for scanning environments like rainforests to collect environmental DNA samples and identify species of plants and animals without having to physically enter the area—ideal for biodiversity monitoring. So, choose the Tethys robot for underwater search/rescue missions, and the eDNA drone for biodiversity surveys in terrestrial habitats like rainforests. The chunks do not provide further comparison criteria beyond these use cases.",
+  "citations": [
+   "8817fcc77493a2c59d985adcc55fa1a57b875da9_fixed_0",
+   "76176ae9430b838643a9a393ea0a33cfd230db33_fixed_0"
+  ],
+  "confidence": 0.8813,
+  "conflict_flag": false,
+  "mode_used": "confidence",
+  "signals": {
+   "sufficiency": 0.7033,
+   "chunk_agreement": 0.7033,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 1,
+   "confidence": 0.8813
+  }
+ }
+}

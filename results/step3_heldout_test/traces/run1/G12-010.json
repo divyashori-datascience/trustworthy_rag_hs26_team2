@@ -1,0 +1,207 @@
+{
+ "qid": "G12-010",
+ "query": "What was the exact fuel production rate in litres per hour achieved by ETH's 2023 solar reactor experiment using hierarchically structured ceramic materials?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth",
+   "solar reactor",
+   "2023",
+   "fuel production",
+   "ceramic materials"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1350,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth",
+    "solar reactor",
+    "2023",
+    "fuel production",
+    "ceramic materials"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 2100,
+   "mode": "bm25",
+   "query": "What was the exact fuel production rate in litres per hour achieved by ETH's 2023 solar reactor experiment using hierarchically structured ceramic materials?",
+   "n_chunks": 8,
+   "top_ids": [
+    "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_0",
+    "a3dd44e4ba15006f90fee5ea3da78865ceb5ec9f_fixed_4",
+    "5c3eaf70aba1ea7d1aefb2aef12c3abbf9db0a95_fixed_0",
+    "e881c5f9cf24023c9ff10e074baa6ce6c68d3fc2_fixed_0",
+    "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 2119,
+   "signals": {
+    "sufficiency": 0.6515,
+    "chunk_agreement": 0.6324,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 2119,
+   "action": "generate",
+   "reason": "sufficiency 0.65 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 4997,
+   "draft_answer": "The provided chunks do not state an exact fuel production rate in litres per hour. They mention that the new graded ceramic designs can produce twice as much solar fuel as previous isotropic designs with the same concentrated solar input, but no specific L/h figure is given.",
+   "citations": [
+    "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_0",
+    "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_1"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 4997,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 5565,
+   "rewritten_query": "solar reactor ceramic hierarchical structure fuel production rate litres hour 2023 ETH experiment syngas hydrogen",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 6229,
+   "mode": "voting",
+   "query": "solar reactor ceramic hierarchical structure fuel production rate litres hour 2023 ETH experiment syngas hydrogen",
+   "n_chunks": 8,
+   "top_ids": [
+    "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_0",
+    "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_1",
+    "00b6466b9a017559b45d2aebfb808aac9519f045_fixed_1",
+    "789ac6c2f9ceed5646b8cef37106e0813b151419_fixed_2",
+    "a54e3c793854faafd91670b8105b1db5f0a1bfee_fixed_3"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 6247,
+   "signals": {
+    "sufficiency": 0.622,
+    "chunk_agreement": 0.6924,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 6247,
+   "action": "generate",
+   "reason": "sufficiency 0.62 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 12670,
+   "draft_answer": "The chunks describe an ETH Zurich solar reactor using 3D-printed ceramic structures with hierarchically ordered (graded) geometries — wider at the sunlight-exposed surface and narrower toward the rear — which absorb concentrated solar radiation throughout the volume and reach the reaction temperature of 1500°C. These graded designs produce twice as much solar fuel as previous isotropic designs for the same input of concentrated solar radiation. The reactor uses water and CO2 from air with sunlight to produce carbon-neutral liquid fuels (e.g., solar kerosene). However, the provided chunks do not give a specific fuel production rate in litres per hour, nor do they specifically mention syngas or hydrogen output figures for the 2023 experiment.",
+   "citations": [
+    "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_0",
+    "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_1"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 12670,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 16415,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft's claims about the 3D-printed ceramic hierarchical structures, graded geometry wider at front and narrower at rear, 1500°C reaction temperature, doubling of solar fuel output vs isotropic designs, and use of water/CO2/sunlight for carbon-neutral fuels are all supported by the chunks. The draft also correctly notes that the chunks do not provide litres/hour figures or syngas/hydrogen output specifics.",
+   "signals": {
+    "sufficiency": 0.622,
+    "chunk_agreement": 0.6924,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8488
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 16415,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 16415,
+   "action": "answer",
+   "answer": "The chunks describe an ETH Zurich solar reactor using 3D-printed ceramic structures with hierarchically ordered (graded) geometries — wider at the sunlight-exposed surface and narrower toward the rear — which absorb concentrated solar radiation throughout the volume and reach the reaction temperature of 1500°C. These graded designs produce twice as much solar fuel as previous isotropic designs for the same input of concentrated solar radiation. The reactor uses water and CO2 from air with sunlight to produce carbon-neutral liquid fuels (e.g., solar kerosene). However, the provided chunks do not give a specific fuel production rate in litres per hour, nor do they specifically mention syngas or hydrogen output figures for the 2023 experiment.",
+   "citations": [
+    "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_0",
+    "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_1"
+   ],
+   "confidence": 0.8488,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.622,
+    "chunk_agreement": 0.6924,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8488
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "The chunks describe an ETH Zurich solar reactor using 3D-printed ceramic structures with hierarchically ordered (graded) geometries — wider at the sunlight-exposed surface and narrower toward the rear — which absorb concentrated solar radiation throughout the volume and reach the reaction temperature of 1500°C. These graded designs produce twice as much solar fuel as previous isotropic designs for the same input of concentrated solar radiation. The reactor uses water and CO2 from air with sunlight to produce carbon-neutral liquid fuels (e.g., solar kerosene). However, the provided chunks do not give a specific fuel production rate in litres per hour, nor do they specifically mention syngas or hydrogen output figures for the 2023 experiment.",
+  "citations": [
+   "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_0",
+   "cfde367a053dd9c58014f68a60d78ad7649f6d22_fixed_1"
+  ],
+  "confidence": 0.8488,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.622,
+   "chunk_agreement": 0.6924,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.8488
+  }
+ }
+}

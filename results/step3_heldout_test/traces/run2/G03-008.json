@@ -1,0 +1,226 @@
+{
+ "qid": "G03-008",
+ "query": "Who succeeded Joël Mesot as Director of the Paul Scherrer Institute?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "joël mesot",
+   "paul scherrer institute",
+   "director"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1166,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "joël mesot",
+    "paul scherrer institute",
+    "director"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1216,
+   "mode": "bm25",
+   "query": "Who succeeded Joël Mesot as Director of the Paul Scherrer Institute?",
+   "n_chunks": 8,
+   "top_ids": [
+    "437cba79144cc72595780cde5087f93e6b093194_fixed_6",
+    "fe72a35f1b3f5b5b71455b4160a9da2092da7491_fixed_0",
+    "212c7e570c295cdc83e98c6af76684e48d979746_fixed_0",
+    "5ea98d151f579d366f4792478dce959af1bf84a4_fixed_3",
+    "212c7e570c295cdc83e98c6af76684e48d979746_fixed_5"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1251,
+   "signals": {
+    "sufficiency": 0.5109,
+    "chunk_agreement": 0.6017,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1251,
+   "action": "generate",
+   "reason": "sufficiency 0.51 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 2683,
+   "draft_answer": "The provided chunks do not contain information about who succeeded Joël Mesot as Director of the Paul Scherrer Institute.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 2683,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 3162,
+   "rewritten_query": "Who succeeded Joël Mesot as Director of PSI Paul Scherrer Institute head leadership",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 3646,
+   "mode": "voting",
+   "query": "Who succeeded Joël Mesot as Director of PSI Paul Scherrer Institute head leadership",
+   "n_chunks": 8,
+   "top_ids": [
+    "8ce837c16e7dad4f4db2f57facd68f83f1b8fa6d_fixed_0",
+    "be7a68bb6b23992ff2ae8b4ee7c941d8cc19ba9b_fixed_0",
+    "be7a68bb6b23992ff2ae8b4ee7c941d8cc19ba9b_fixed_1",
+    "a34e7cbaea62b2ac3ca14195ae91da5dea2e2831_fixed_0",
+    "20b1f5bb4b6c27cb220945329c08d79fe91db116_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 3664,
+   "signals": {
+    "sufficiency": 0.8355,
+    "chunk_agreement": 0.7404,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 3664,
+   "action": "generate",
+   "reason": "sufficiency 0.84 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 7631,
+   "draft_answer": "The provided chunks do not name Joël Mesot's successor as Director of the Paul Scherrer Institute. They only state that Mesot led PSI from 2008 for ten years before becoming ETH Zurich President on 1 January 2019.",
+   "citations": [
+    "be7a68bb6b23992ff2ae8b4ee7c941d8cc19ba9b_fixed_0",
+    "8ce837c16e7dad4f4db2f57facd68f83f1b8fa6d_fixed_0"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 7631,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 1
+  },
+  {
+   "step": "recover",
+   "t_ms": 8080,
+   "rewritten_query": "Who succeeded Joël Mesot as Director of PSI Paul Scherrer Institut",
+   "old_mode": "voting",
+   "new_mode": "graphrag",
+   "retries_left": 0
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 8108,
+   "mode": "graphrag",
+   "query": "Who succeeded Joël Mesot as Director of PSI Paul Scherrer Institut",
+   "n_chunks": 8,
+   "top_ids": [
+    "be7a68bb6b23992ff2ae8b4ee7c941d8cc19ba9b_fixed_0",
+    "8ce837c16e7dad4f4db2f57facd68f83f1b8fa6d_fixed_0",
+    "be7a68bb6b23992ff2ae8b4ee7c941d8cc19ba9b_fixed_1",
+    "a34e7cbaea62b2ac3ca14195ae91da5dea2e2831_fixed_0",
+    "b129697af2fe4b532cd5ca8d8b94a89e33578d25_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 8128,
+   "signals": {
+    "sufficiency": 0.8508,
+    "chunk_agreement": 0.7799,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 8128,
+   "action": "generate",
+   "reason": "sufficiency 0.85 ≥ 0.40 → generate",
+   "retries_left": 0
+  },
+  {
+   "step": "generate",
+   "t_ms": 10866,
+   "draft_answer": "The provided chunks do not state who succeeded Joël Mesot as Director of the Paul Scherrer Institut. They only indicate that Mesot led PSI from 2008 until becoming ETH Zurich president on 1 January 2019, without naming his successor at PSI.",
+   "citations": [
+    "be7a68bb6b23992ff2ae8b4ee7c941d8cc19ba9b_fixed_0",
+    "8ce837c16e7dad4f4db2f57facd68f83f1b8fa6d_fixed_0"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 10866,
+   "action": "abstain",
+   "reason": "generator found no supporting evidence → abstain",
+   "retries_left": 0
+  },
+  {
+   "step": "final",
+   "t_ms": 10866,
+   "action": "abstain",
+   "answer": null,
+   "abstain_reason": "generator found no supporting evidence → abstain",
+   "confidence": 0.0,
+   "mode_used": "graphrag",
+   "signals": {
+    "sufficiency": 0.8508,
+    "chunk_agreement": 0.7799,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  }
+ ],
+ "final": {
+  "action": "abstain",
+  "answer": null,
+  "abstain_reason": "generator found no supporting evidence → abstain",
+  "confidence": 0.0,
+  "mode_used": "graphrag",
+  "signals": {
+   "sufficiency": 0.8508,
+   "chunk_agreement": 0.7799,
+   "grounding": 0.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.0
+  }
+ }
+}

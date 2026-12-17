@@ -1,0 +1,220 @@
+{
+ "qid": "G01-004",
+ "query": "What does Professor Müller at ETH research?",
+ "profile": {
+  "lang": "de",
+  "query_type": "entity",
+  "ambiguity_flag": true,
+  "ambiguity_reason": "Multiple professors with the surname Müller work at ETH; without a first name or department specification, it is unclear which one is being asked about.",
+  "entities": [
+   "professor müller",
+   "eth",
+   "research"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1843,
+   "lang": "de",
+   "query_type": "entity",
+   "ambiguity_flag": true,
+   "ambiguity_reason": "Multiple professors with the surname Müller work at ETH; without a first name or department specification, it is unclear which one is being asked about.",
+   "entities": [
+    "professor müller",
+    "eth",
+    "research"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 2113,
+   "mode": "bm25",
+   "query": "What does Professor Müller at ETH research?",
+   "n_chunks": 8,
+   "top_ids": [
+    "fbd5b0304c2caa6b57d22c5a27cac8d5be8b8e2b_fixed_3",
+    "6d3d151e1c4de30db8f6d37c4a136e9799c770fa_fixed_3",
+    "b75d56cf9fddf38b3b9da3c50449578c84f8fc37_fixed_3",
+    "56714808b250b8c8dd999f2068d8d0f168672945_fixed_0",
+    "437cba79144cc72595780cde5087f93e6b093194_fixed_4"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 2138,
+   "signals": {
+    "sufficiency": 0.6518,
+    "chunk_agreement": 0.612,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 1,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 2138,
+   "action": "generate",
+   "reason": "sufficiency 0.65 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 3997,
+   "draft_answer": "The provided chunks do not contain any information about a Professor Müller at ETH Zurich or their research.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 3997,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 4394,
+   "rewritten_query": "Professor Müller ETH research interests topics publications",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 44189,
+   "mode": "voting",
+   "query": "Professor Müller ETH research interests topics publications",
+   "n_chunks": 8,
+   "top_ids": [
+    "8cfe466a5fd2a16093c7710e8bfa3c5fa7fa2bab_fixed_2",
+    "b129697af2fe4b532cd5ca8d8b94a89e33578d25_fixed_0",
+    "fb7a8c9512b2105e77c522a1179a01051ae93983_fixed_0",
+    "f59907f5c3d0763f4ee0e77146cb98aaef5f7441_fixed_0",
+    "18260261dec442c857b4292cbf931247cbb246c9_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 44207,
+   "signals": {
+    "sufficiency": 0.7002,
+    "chunk_agreement": 0.7078,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 1,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 44207,
+   "action": "generate",
+   "reason": "sufficiency 0.70 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 47044,
+   "draft_answer": "The provided chunks do not contain any information about a Professor Müller at ETH Zurich, nor about their research interests, topics, or publications. The chunks discuss general ETH topics such as data science grants, a vice president stepping down, energy efficiency, and ETH publishing platforms, but none mention Professor Müller.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 47044,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 1
+  },
+  {
+   "step": "recover",
+   "t_ms": 47489,
+   "rewritten_query": "Professor Müller ETH Zurich research interests projects publications",
+   "old_mode": "voting",
+   "new_mode": "graphrag",
+   "retries_left": 0
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 52324,
+   "mode": "graphrag",
+   "query": "Professor Müller ETH Zurich research interests projects publications",
+   "n_chunks": 8,
+   "top_ids": [
+    "f76c12a829cc91dfbbd814cdf2afbc9415c6fabc_fixed_2",
+    "f7f24fc4b9c131b32ea73051b0a7b1e8cdd9be36_fixed_2",
+    "58e025d646b4c5c38d6fc7221bbe2ce5e085949e_fixed_1",
+    "fe974c8e3962883630d1ef68fdf19f3c83bae1b4_fixed_0",
+    "18260261dec442c857b4292cbf931247cbb246c9_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 52341,
+   "signals": {
+    "sufficiency": 0.7333,
+    "chunk_agreement": 0.7261,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 1,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 52341,
+   "action": "generate",
+   "reason": "sufficiency 0.73 ≥ 0.40 → generate",
+   "retries_left": 0
+  },
+  {
+   "step": "generate",
+   "t_ms": 54942,
+   "draft_answer": "The provided chunks do not contain any information about a Professor Müller at ETH Zurich, nor his/her research interests, projects, or publications.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 54942,
+   "action": "abstain",
+   "reason": "generator found no supporting evidence → abstain",
+   "retries_left": 0
+  },
+  {
+   "step": "final",
+   "t_ms": 54942,
+   "action": "abstain",
+   "answer": null,
+   "abstain_reason": "generator found no supporting evidence → abstain",
+   "confidence": 0.0,
+   "mode_used": "graphrag",
+   "signals": {
+    "sufficiency": 0.7333,
+    "chunk_agreement": 0.7261,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 1,
+    "confidence": 0.0
+   }
+  }
+ ],
+ "final": {
+  "action": "abstain",
+  "answer": null,
+  "abstain_reason": "generator found no supporting evidence → abstain",
+  "confidence": 0.0,
+  "mode_used": "graphrag",
+  "signals": {
+   "sufficiency": 0.7333,
+   "chunk_agreement": 0.7261,
+   "grounding": 0.0,
+   "contradiction": 0.0,
+   "ambiguity": 1,
+   "confidence": 0.0
+  }
+ }
+}

@@ -1,0 +1,250 @@
+{
+ "qid": "G01-001",
+ "query": "Which discovery earned Didier Queloz the 2019 Nobel Prize in Physics, and who made it with him?",
+ "profile": {
+  "lang": "en",
+  "query_type": "multihop",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "didier queloz",
+   "nobel prize in physics 2019"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 701,
+   "lang": "en",
+   "query_type": "multihop",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "didier queloz",
+    "nobel prize in physics 2019"
+   ],
+   "initial_mode": "graphrag"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 714,
+   "mode": "graphrag",
+   "query": "Which discovery earned Didier Queloz the 2019 Nobel Prize in Physics, and who made it with him?",
+   "n_chunks": 8,
+   "top_ids": [
+    "24e0520ef0fd609aa6599ba3e5ad9d4b115c9a95_fixed_0",
+    "1f06442a2974c0246d352d4fc52eb5dbf573c122_fixed_0",
+    "f7f24fc4b9c131b32ea73051b0a7b1e8cdd9be36_fixed_2",
+    "867192fbdf16805e098ca4bed700458aaf21796b_fixed_1",
+    "5519e355426644c9a9bb93436893bb7e367feaf3_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 742,
+   "signals": {
+    "sufficiency": 0.5065,
+    "chunk_agreement": 0.7022,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 742,
+   "action": "generate",
+   "reason": "sufficiency 0.51 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 2329,
+   "draft_answer": "The provided chunks do not contain information about Didier Queloz or the 2019 Nobel Prize in Physics.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 2329,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 2859,
+   "rewritten_query": "Didier Queloz exoplanet discovery 51 Pegasi Nobel Prize Physics 2019 Michel Mayor",
+   "old_mode": "graphrag",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 3301,
+   "mode": "voting",
+   "query": "Didier Queloz exoplanet discovery 51 Pegasi Nobel Prize Physics 2019 Michel Mayor",
+   "n_chunks": 8,
+   "top_ids": [
+    "c992cdc421d3ad62bafef4c9da2caa44921c43d1_fixed_0",
+    "ef463f958a710c5feef5b0f5dd607d5ed7fad758_fixed_0",
+    "126a5467948a2a9ac7e09cbd8b9c3395f4086f0d_fixed_0",
+    "72d706bd48b3694b5033f5ae899e792c19e7634a_fixed_1",
+    "b48e365d7ea9716afe000d3e0297f0614bd8d5b0_fixed_2"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 3319,
+   "signals": {
+    "sufficiency": 0.4892,
+    "chunk_agreement": 0.6824,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 3319,
+   "action": "generate",
+   "reason": "sufficiency 0.49 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 5243,
+   "draft_answer": "The provided chunks contain no information about Didier Queloz, the 51 Pegasi exoplanet discovery, the 2019 Nobel Prize in Physics, or Michel Mayor.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 5243,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 1
+  },
+  {
+   "step": "recover",
+   "t_ms": 5751,
+   "rewritten_query": "exoplanet discovery Mayor Queloz 1995 51 Pegasi b Nobel Prize Physics 2019",
+   "old_mode": "voting",
+   "new_mode": "confidence",
+   "retries_left": 0
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 6403,
+   "mode": "confidence",
+   "query": "exoplanet discovery Mayor Queloz 1995 51 Pegasi b Nobel Prize Physics 2019",
+   "n_chunks": 8,
+   "top_ids": [
+    "ef463f958a710c5feef5b0f5dd607d5ed7fad758_fixed_0",
+    "b87f045fcc8f3bd544e4ec9996396d338bb3dc44_fixed_0",
+    "145c2b58f73f22de50cfc1a138371683c2ba8fad_fixed_1",
+    "c992cdc421d3ad62bafef4c9da2caa44921c43d1_fixed_0",
+    "126a5467948a2a9ac7e09cbd8b9c3395f4086f0d_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 6423,
+   "signals": {
+    "sufficiency": 0.6464,
+    "chunk_agreement": 0.6778,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 6423,
+   "action": "generate",
+   "reason": "sufficiency 0.65 ≥ 0.40 → generate",
+   "retries_left": 0
+  },
+  {
+   "step": "generate",
+   "t_ms": 11136,
+   "draft_answer": "In 1995, Swiss astronomers Didier Queloz and his doctoral advisor Michel Mayor, working at the University of Geneva, discovered the first exoplanet orbiting a solar-type star. This groundbreaking discovery earned them the 2019 Nobel Prize in Physics. The evidence does not specifically name the exoplanet as 51 Pegasi b.",
+   "citations": [
+    "b87f045fcc8f3bd544e4ec9996396d338bb3dc44_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 11137,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 0
+  },
+  {
+   "step": "verify",
+   "t_ms": 13788,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "All claims in the draft (1995 discovery, Queloz with advisor Mayor at University of Geneva, first exoplanet orbiting a solar-type star, 2019 Nobel Prize in Physics) are directly supported by chunk b87f045f. The draft correctly notes that the evidence does not name the exoplanet as 51 Pegasi b.",
+   "signals": {
+    "sufficiency": 0.6464,
+    "chunk_agreement": 0.6778,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8586
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 13788,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 0
+  },
+  {
+   "step": "final",
+   "t_ms": 13788,
+   "action": "answer",
+   "answer": "In 1995, Swiss astronomers Didier Queloz and his doctoral advisor Michel Mayor, working at the University of Geneva, discovered the first exoplanet orbiting a solar-type star. This groundbreaking discovery earned them the 2019 Nobel Prize in Physics. The evidence does not specifically name the exoplanet as 51 Pegasi b.",
+   "citations": [
+    "b87f045fcc8f3bd544e4ec9996396d338bb3dc44_fixed_0"
+   ],
+   "confidence": 0.8586,
+   "conflict_flag": false,
+   "mode_used": "confidence",
+   "signals": {
+    "sufficiency": 0.6464,
+    "chunk_agreement": 0.6778,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8586
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "In 1995, Swiss astronomers Didier Queloz and his doctoral advisor Michel Mayor, working at the University of Geneva, discovered the first exoplanet orbiting a solar-type star. This groundbreaking discovery earned them the 2019 Nobel Prize in Physics. The evidence does not specifically name the exoplanet as 51 Pegasi b.",
+  "citations": [
+   "b87f045fcc8f3bd544e4ec9996396d338bb3dc44_fixed_0"
+  ],
+  "confidence": 0.8586,
+  "conflict_flag": false,
+  "mode_used": "confidence",
+  "signals": {
+   "sufficiency": 0.6464,
+   "chunk_agreement": 0.6778,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.8586
+  }
+ }
+}
