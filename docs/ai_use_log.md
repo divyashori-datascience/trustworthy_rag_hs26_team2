@@ -21,5 +21,5 @@ Replace every `<tool>` with the real tool name and version. Each person adds the
 | Nov | Divya | `<tool>` | Drafting and editing documentation (README, audit notes, design doc, handover) | Every number cross-checked against the results files; teammate review |
 | Nov | Divya | `<tool>` | Drafting benchmark candidates | Every case validated by hand against the source chunks (Divya 001–005, Hanieh 006–014) |
 | Dec | Divya | `<tool>` | Draft of the second rating for the 12 disputed judge-check cases | Each verdict re-read and confirmed or changed by Divya against the rubric |
-| | Faranak | | | |
+| Nov–Dec | Faranak | OpenAI ChatGPT (GPT-6) | Understanding the judge-check task, evaluation criteria, Google Sheets/GitHub workflow, and report review | Checked the instructions and file entries manually; made my final evaluation judgments independently |
 | | Hanieh | | | |
