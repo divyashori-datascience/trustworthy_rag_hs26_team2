@@ -98,7 +98,8 @@ Indexes, API keys and large files are **not** in git. Indexes come from the shar
 - [x] **13 Dec:** robustness, baselines and cost-sensitive analyses; final report draft; held-out notebook ready
 - [x] **17 Dec · Held-out test, Phase A:** configuration frozen, 43 questions × 3 runs, outputs and traces submitted
 - [ ] **From 21 Dec · Held-out test, Phase B:** evaluate with the released reference answers
-- [ ] **Team review of the report**, then individual contributions and AI-tool-use statement completed
+- [x] **17 Dec:** individual contributions and AI-tool-use statement completed (`docs/ai_use_log.md`, report §9–10)
+- [ ] **Team review of the report**
 - [ ] **Wed 23 Dec · Final submission (ILIAS):** final report and a link to this repository
 
 ## Course requirements we follow

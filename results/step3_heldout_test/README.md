@@ -4,9 +4,10 @@ These are the outputs submitted to the course instructor on 17 Dec 2026. The tes
 
 ## What is here
 
+The files below are the contents of `G02_heldout_outputs_and_traces.zip`, the package sent to the instructor (SHA-256 starts `c8f027a4babbb937`), unpacked.
+
 | File | Content |
 |---|---|
-| `G02_heldout_outputs_and_traces.zip` | The exact package sent to the instructor (everything below, in one file) |
 | `baseline_run{1,2,3}.jsonl` | Baseline system: final action, answer, confidence and trace file per `case_id` |
 | `improved_run{1,2,3}.jsonl` | Improved system (calibrator + abstention gate): the same fields plus the gate decision |
 | `outputs_all_runs.csv` | Both systems side by side, 129 rows (43 questions × 3 runs) |
