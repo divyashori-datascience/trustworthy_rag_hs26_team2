@@ -1,0 +1,142 @@
+{
+ "qid": "G02-004",
+ "query": "When had ETH Zurich last adjusted its tuition fees before the ETH Board decided on an increase in 2017?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth zurich",
+   "tuition fees",
+   "2017"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1145,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth zurich",
+    "tuition fees",
+    "2017"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1201,
+   "mode": "bm25",
+   "query": "When had ETH Zurich last adjusted its tuition fees before the ETH Board decided on an increase in 2017?",
+   "n_chunks": 8,
+   "top_ids": [
+    "6df21a1874bb1595e8a7fd89e814e68611c05125_fixed_0",
+    "a47b8e9c89d11fff5b3ecfcee8cc97f203021e8a_fixed_1",
+    "85e52c673901dc5e8ffdfe4a584324be8c4005d6_fixed_0",
+    "60fdc30feb8c4c8a50918ea1d814c533e06bedf9_fixed_2",
+    "8adacd9ad5e2ee98d5e97dfe98c7b2587a0694ba_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1231,
+   "signals": {
+    "sufficiency": 0.7657,
+    "chunk_agreement": 0.5985,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1231,
+   "action": "generate",
+   "reason": "sufficiency 0.77 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 4084,
+   "draft_answer": "ETH Zurich had last adjusted its tuition fees in 2004, 13 years before the 2017 increase.",
+   "citations": [
+    "6df21a1874bb1595e8a7fd89e814e68611c05125_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 4084,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 2
+  },
+  {
+   "step": "verify",
+   "t_ms": 5999,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The evidence explicitly states the increase was the first adjustment in 13 years, since 2004, which matches the draft's claims.",
+   "signals": {
+    "sufficiency": 0.7657,
+    "chunk_agreement": 0.5985,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9063
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 5999,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 2
+  },
+  {
+   "step": "final",
+   "t_ms": 6000,
+   "action": "answer",
+   "answer": "ETH Zurich had last adjusted its tuition fees in 2004, 13 years before the 2017 increase.",
+   "citations": [
+    "6df21a1874bb1595e8a7fd89e814e68611c05125_fixed_0"
+   ],
+   "confidence": 0.9063,
+   "conflict_flag": false,
+   "mode_used": "bm25",
+   "signals": {
+    "sufficiency": 0.7657,
+    "chunk_agreement": 0.5985,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9063
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "ETH Zurich had last adjusted its tuition fees in 2004, 13 years before the 2017 increase.",
+  "citations": [
+   "6df21a1874bb1595e8a7fd89e814e68611c05125_fixed_0"
+  ],
+  "confidence": 0.9063,
+  "conflict_flag": false,
+  "mode_used": "bm25",
+  "signals": {
+   "sufficiency": 0.7657,
+   "chunk_agreement": 0.5985,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.9063
+  }
+ }
+}

@@ -1,0 +1,256 @@
+{
+ "qid": "G01-010",
+ "query": "How many students study at ETH Zurich?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth zurich",
+   "students"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1423,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth zurich",
+    "students"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1451,
+   "mode": "bm25",
+   "query": "How many students study at ETH Zurich?",
+   "n_chunks": 8,
+   "top_ids": [
+    "fbd5b0304c2caa6b57d22c5a27cac8d5be8b8e2b_fixed_3",
+    "002495ad6989b187106562ca3a19df84bc7cbac6_fixed_0",
+    "b75d56cf9fddf38b3b9da3c50449578c84f8fc37_fixed_3",
+    "eb45ea1ddbb53bbadf73ae7556cd6d8fab529955_fixed_0",
+    "437cba79144cc72595780cde5087f93e6b093194_fixed_4"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1481,
+   "signals": {
+    "sufficiency": 0.5819,
+    "chunk_agreement": 0.6009,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1481,
+   "action": "generate",
+   "reason": "sufficiency 0.58 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 2524,
+   "draft_answer": "The provided evidence chunks do not contain information about the number of students studying at ETH Zurich.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 2524,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 3084,
+   "rewritten_query": "student enrollment numbers ETH Zurich Swiss Federal Institute Technology total student population",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 3564,
+   "mode": "voting",
+   "query": "student enrollment numbers ETH Zurich Swiss Federal Institute Technology total student population",
+   "n_chunks": 8,
+   "top_ids": [
+    "c0d16a470fdd3c376ecaa6eff0cbb7a726562b79_fixed_1",
+    "8b87dce10c8035baa9cdba37e1cc9c354fcaa1b6_fixed_0",
+    "ccb038a0dd816fc2b02336978484609e94f83bf2_fixed_2",
+    "c0d16a470fdd3c376ecaa6eff0cbb7a726562b79_fixed_0",
+    "eda4721174a1ff5dc324b87b20686cd916e7997b_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 3583,
+   "signals": {
+    "sufficiency": 0.7988,
+    "chunk_agreement": 0.6796,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 3583,
+   "action": "generate",
+   "reason": "sufficiency 0.80 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 7917,
+   "draft_answer": "The provided chunks do not give a specific total student enrollment number for ETH Zurich. They mention related details—such as SSWZ offering more than 1,500 student housing rooms in Zurich, popular bachelor's programmes (mechanical engineering, computer science, architecture) and master's programmes, and that women make up about 33% of newly enrolled students—but no overall total student population figure is stated.",
+   "citations": [
+    "c0d16a470fdd3c376ecaa6eff0cbb7a726562b79_fixed_1",
+    "eda4721174a1ff5dc324b87b20686cd916e7997b_fixed_0"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 7917,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 1
+  },
+  {
+   "step": "recover",
+   "t_ms": 8484,
+   "rewritten_query": "student enrollment numbers ETH Zurich Swiss Federal Institute Technology total students population statistics",
+   "old_mode": "voting",
+   "new_mode": "graphrag",
+   "retries_left": 0
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 8512,
+   "mode": "graphrag",
+   "query": "student enrollment numbers ETH Zurich Swiss Federal Institute Technology total students population statistics",
+   "n_chunks": 8,
+   "top_ids": [
+    "5a806b668caec4cf851a5ab15a0459c429e3fe1b_fixed_0",
+    "eda4721174a1ff5dc324b87b20686cd916e7997b_fixed_0",
+    "fc16a734d3fd75d20787d46bd2d8dd0a1ebdd97c_fixed_0",
+    "6df21a1874bb1595e8a7fd89e814e68611c05125_fixed_0",
+    "c0d16a470fdd3c376ecaa6eff0cbb7a726562b79_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 8535,
+   "signals": {
+    "sufficiency": 0.8377,
+    "chunk_agreement": 0.7507,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 8535,
+   "action": "generate",
+   "reason": "sufficiency 0.84 ≥ 0.40 → generate",
+   "retries_left": 0
+  },
+  {
+   "step": "generate",
+   "t_ms": 15621,
+   "draft_answer": "According to the ETH Zurich 2016 annual report, the total number of students rose slightly year-on-year to a record high of 19,815, with the percentage of women at 31.1 percent (+0.6 percent). A later chunk referring to autumn 2023 matriculation (not yet final) notes that women account for about 33 percent of new students, but does not give a total enrollment figure. The chunks do not provide more recent total student population statistics beyond the 2016 figure.",
+   "citations": [
+    "5a806b668caec4cf851a5ab15a0459c429e3fe1b_fixed_0",
+    "eda4721174a1ff5dc324b87b20686cd916e7997b_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 15621,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 0
+  },
+  {
+   "step": "verify",
+   "t_ms": 18087,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft's claims about the 2016 total of 19,815 students, 31.1% women (+0.6%), and the autumn 2023 matriculation note with ~33% women are all directly supported by the evidence chunks.",
+   "signals": {
+    "sufficiency": 0.8377,
+    "chunk_agreement": 0.7507,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9351
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 18087,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 0
+  },
+  {
+   "step": "final",
+   "t_ms": 18087,
+   "action": "answer",
+   "answer": "According to the ETH Zurich 2016 annual report, the total number of students rose slightly year-on-year to a record high of 19,815, with the percentage of women at 31.1 percent (+0.6 percent). A later chunk referring to autumn 2023 matriculation (not yet final) notes that women account for about 33 percent of new students, but does not give a total enrollment figure. The chunks do not provide more recent total student population statistics beyond the 2016 figure.",
+   "citations": [
+    "5a806b668caec4cf851a5ab15a0459c429e3fe1b_fixed_0",
+    "eda4721174a1ff5dc324b87b20686cd916e7997b_fixed_0"
+   ],
+   "confidence": 0.9351,
+   "conflict_flag": false,
+   "mode_used": "graphrag",
+   "signals": {
+    "sufficiency": 0.8377,
+    "chunk_agreement": 0.7507,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9351
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "According to the ETH Zurich 2016 annual report, the total number of students rose slightly year-on-year to a record high of 19,815, with the percentage of women at 31.1 percent (+0.6 percent). A later chunk referring to autumn 2023 matriculation (not yet final) notes that women account for about 33 percent of new students, but does not give a total enrollment figure. The chunks do not provide more recent total student population statistics beyond the 2016 figure.",
+  "citations": [
+   "5a806b668caec4cf851a5ab15a0459c429e3fe1b_fixed_0",
+   "eda4721174a1ff5dc324b87b20686cd916e7997b_fixed_0"
+  ],
+  "confidence": 0.9351,
+  "conflict_flag": false,
+  "mode_used": "graphrag",
+  "signals": {
+   "sufficiency": 0.8377,
+   "chunk_agreement": 0.7507,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.9351
+  }
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "qid": "G03-001",
+ "query": "Which prize of the Swiss Physical Society was Joël Mesot awarded in 1995?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "joël mesot",
+   "swiss physical society",
+   "prize",
+   "1995"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1289,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "joël mesot",
+    "swiss physical society",
+    "prize",
+    "1995"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1329,
+   "mode": "bm25",
+   "query": "Which prize of the Swiss Physical Society was Joël Mesot awarded in 1995?",
+   "n_chunks": 8,
+   "top_ids": [
+    "0ebeca014d8401d72aab65fd321383587c3fa7e0_fixed_1",
+    "a3d2ede84e1df8910e404be2aa28c552ad553312_fixed_0",
+    "1f06442a2974c0246d352d4fc52eb5dbf573c122_fixed_0",
+    "571494f77a96e36d8f1029e252e0f686f3b7ee8f_fixed_9",
+    "71ed8afce27e30a5114bce36d2c202fccb6ed8c9_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1360,
+   "signals": {
+    "sufficiency": 0.5782,
+    "chunk_agreement": 0.6028,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1360,
+   "action": "generate",
+   "reason": "sufficiency 0.58 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 3348,
+   "draft_answer": "The provided evidence chunks do not contain any information about Joël Mesot or a prize he received from the Swiss Physical Society in 1995.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 3348,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 3939,
+   "rewritten_query": "Which award prize medal honour of the Swiss Physical Society SPS did Joël Mesot receive win obtain 1995?",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 4463,
+   "mode": "voting",
+   "query": "Which award prize medal honour of the Swiss Physical Society SPS did Joël Mesot receive win obtain 1995?",
+   "n_chunks": 8,
+   "top_ids": [
+    "dd06ade45ab0f7bdf4cc0b7a10bbf64e1f3274b5_fixed_1",
+    "be17604ca9d481e4b467695e1fbc2cb6a07d9ccb_fixed_0",
+    "9de7001d1f6adeb787dfd16aa0832f004d6038c5_fixed_0",
+    "126a5467948a2a9ac7e09cbd8b9c3395f4086f0d_fixed_2",
+    "be7a68bb6b23992ff2ae8b4ee7c941d8cc19ba9b_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 4481,
+   "signals": {
+    "sufficiency": 0.7218,
+    "chunk_agreement": 0.6692,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 4481,
+   "action": "generate",
+   "reason": "sufficiency 0.72 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 5674,
+   "draft_answer": "The provided chunks do not mention any award from the Swiss Physical Society (SPS) received by Joël Mesot in 1995.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 5674,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 1
+  },
+  {
+   "step": "recover",
+   "t_ms": 6239,
+   "rewritten_query": "Which prize award of the Swiss Physical Society or Société Suisse de Physique did Joël Mesot receive in 1995?",
+   "old_mode": "voting",
+   "new_mode": "graphrag",
+   "retries_left": 0
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 6259,
+   "mode": "graphrag",
+   "query": "Which prize award of the Swiss Physical Society or Société Suisse de Physique did Joël Mesot receive in 1995?",
+   "n_chunks": 8,
+   "top_ids": [
+    "be7a68bb6b23992ff2ae8b4ee7c941d8cc19ba9b_fixed_0",
+    "8ce837c16e7dad4f4db2f57facd68f83f1b8fa6d_fixed_0",
+    "fa3e3284b7591caf58351b0e60d20dcae1631034_fixed_0",
+    "0e53274e904256e6f2a1ffb58ba64fdb1f340eeb_fixed_0",
+    "a34e7cbaea62b2ac3ca14195ae91da5dea2e2831_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 6285,
+   "signals": {
+    "sufficiency": 0.6792,
+    "chunk_agreement": 0.7067,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 6285,
+   "action": "generate",
+   "reason": "sufficiency 0.68 ≥ 0.40 → generate",
+   "retries_left": 0
+  },
+  {
+   "step": "generate",
+   "t_ms": 7929,
+   "draft_answer": "The provided chunks do not mention any 1995 prize from the Swiss Physical Society / Société Suisse de Physique awarded to Joël Mesot.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 7929,
+   "action": "abstain",
+   "reason": "generator found no supporting evidence → abstain",
+   "retries_left": 0
+  },
+  {
+   "step": "final",
+   "t_ms": 7929,
+   "action": "abstain",
+   "answer": null,
+   "abstain_reason": "generator found no supporting evidence → abstain",
+   "confidence": 0.0,
+   "mode_used": "graphrag",
+   "signals": {
+    "sufficiency": 0.6792,
+    "chunk_agreement": 0.7067,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  }
+ ],
+ "final": {
+  "action": "abstain",
+  "answer": null,
+  "abstain_reason": "generator found no supporting evidence → abstain",
+  "confidence": 0.0,
+  "mode_used": "graphrag",
+  "signals": {
+   "sufficiency": 0.6792,
+   "chunk_agreement": 0.7067,
+   "grounding": 0.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.0
+  }
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "qid": "G07-009",
+ "query": "In which year was the company founded that commercialises ETH's four-legged walking robot?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth",
+   "walking robot",
+   "company founded"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1504,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth",
+    "walking robot",
+    "company founded"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1552,
+   "mode": "bm25",
+   "query": "In which year was the company founded that commercialises ETH's four-legged walking robot?",
+   "n_chunks": 8,
+   "top_ids": [
+    "18260261dec442c857b4292cbf931247cbb246c9_fixed_0",
+    "4ad885db4cc118083a3bce3f382c1a87eb850475_fixed_0",
+    "5c2f03b8108786b58b3c422514c7771af1021744_fixed_0",
+    "896a5b9fbbb6495a5091f82ac3b7d18169bdb285_fixed_1",
+    "4febcf13150a9b57eaf98e9cd9eff37222a578f2_fixed_2"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1587,
+   "signals": {
+    "sufficiency": 0.4674,
+    "chunk_agreement": 0.5508,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1587,
+   "action": "generate",
+   "reason": "sufficiency 0.47 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 3106,
+   "draft_answer": "The provided chunks do not contain any information about a company that commercialises ETH's four-legged walking robot or its founding year.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 3106,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 3798,
+   "rewritten_query": "When was ANYmal's parent company founded OR in which year was Anybotics established to commercialize ETH's quadruped walking robot",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 4541,
+   "mode": "voting",
+   "query": "When was ANYmal's parent company founded OR in which year was Anybotics established to commercialize ETH's quadruped walking robot",
+   "n_chunks": 8,
+   "top_ids": [
+    "a6ff7d05fd604abccf4cd8baff850f3fcb8e2bc9_fixed_1",
+    "16ae1ae070da8a787290e2a80696a5a413fb32e2_fixed_1",
+    "c52338b228fe9d87ffdeda63c4d61f1a6c6923ac_fixed_0",
+    "9c7ef00e2b912b79fbae73d0a623146446f6b993_fixed_1",
+    "f806990d4390f0183ea933f4ead50550339bfc5e_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 4560,
+   "signals": {
+    "sufficiency": 0.5989,
+    "chunk_agreement": 0.6794,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 4560,
+   "action": "generate",
+   "reason": "sufficiency 0.60 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 6299,
+   "draft_answer": "The chunks confirm that Anybotics is an ETH spin-off that commercialized the ANYmal walking robot, but they do not state the year in which Anybotics was founded or established.",
+   "citations": [
+    "9c7ef00e2b912b79fbae73d0a623146446f6b993_fixed_1"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 6299,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 1
+  },
+  {
+   "step": "recover",
+   "t_ms": 6884,
+   "rewritten_query": "In which year was the company founded that commercializes ETH Zurich's quadruped walking robot OR four-legged locomotion robot OR ANYmal robot",
+   "old_mode": "voting",
+   "new_mode": "graphrag",
+   "retries_left": 0
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 6909,
+   "mode": "graphrag",
+   "query": "In which year was the company founded that commercializes ETH Zurich's quadruped walking robot OR four-legged locomotion robot OR ANYmal robot",
+   "n_chunks": 8,
+   "top_ids": [
+    "c52338b228fe9d87ffdeda63c4d61f1a6c6923ac_fixed_0",
+    "86baadb979ff54a97c4a90bf5e6b93eb0df0a535_fixed_1",
+    "16ae1ae070da8a787290e2a80696a5a413fb32e2_fixed_1",
+    "4fb6aa7e2fe3f2d7ac830faf0e00bf1597186046_fixed_0",
+    "38d7f75ae71c0dbbc3df13f370d03aca0e60c967_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 6937,
+   "signals": {
+    "sufficiency": 0.616,
+    "chunk_agreement": 0.6906,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 6937,
+   "action": "generate",
+   "reason": "sufficiency 0.62 ≥ 0.40 → generate",
+   "retries_left": 0
+  },
+  {
+   "step": "generate",
+   "t_ms": 8286,
+   "draft_answer": "The provided chunks do not state the founding year of the company that commercializes ETH Zurich's ANYmal robot.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 8286,
+   "action": "abstain",
+   "reason": "generator found no supporting evidence → abstain",
+   "retries_left": 0
+  },
+  {
+   "step": "final",
+   "t_ms": 8286,
+   "action": "abstain",
+   "answer": null,
+   "abstain_reason": "generator found no supporting evidence → abstain",
+   "confidence": 0.0,
+   "mode_used": "graphrag",
+   "signals": {
+    "sufficiency": 0.616,
+    "chunk_agreement": 0.6906,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  }
+ ],
+ "final": {
+  "action": "abstain",
+  "answer": null,
+  "abstain_reason": "generator found no supporting evidence → abstain",
+  "confidence": 0.0,
+  "mode_used": "graphrag",
+  "signals": {
+   "sufficiency": 0.616,
+   "chunk_agreement": 0.6906,
+   "grounding": 0.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.0
+  }
+ }
+}

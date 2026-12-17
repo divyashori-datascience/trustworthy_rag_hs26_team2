@@ -81,9 +81,12 @@ def load_test(path=None) -> list[dict]:
 
     items = []
     for r in recs:
-        exp = str(pick(r, "expected_final_outcome", "expected_action", "expected_behavior", default="ANSWER"))
+        # The test file is released in two steps: first questions only (case_id, question),
+        # later the reference answers and expected actions. Without labels, expected is ""
+        # and acceptable is empty; only the output phase of notebook 03 runs then.
+        exp = str(pick(r, "expected_final_outcome", "expected_action", "expected_behavior", default=""))
         acc_raw = str(pick(r, "acceptable_final_outcomes", default=exp))
-        acc = {a.strip().lower() for a in acc_raw.split("|") if a.strip()}
+        acc = {a.strip().lower() for a in acc_raw.replace(",", "|").split("|") if a.strip()}
         cid = str(pick(r, "case_id", "id", "question_id"))
         items.append({
             "id": cid,

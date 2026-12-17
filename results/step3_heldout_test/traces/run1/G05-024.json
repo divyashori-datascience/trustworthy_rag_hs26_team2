@@ -1,0 +1,183 @@
+{
+ "qid": "G05-024",
+ "query": "By exactly how many points did geophysicist Stefano Maffei miss out on a Marie Skłodowska-Curie postdoctoral fellowship?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "stefano maffei",
+   "marie skłodowska-curie fellowship",
+   "geophysicist"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 799,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "stefano maffei",
+    "marie skłodowska-curie fellowship",
+    "geophysicist"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1465,
+   "mode": "bm25",
+   "query": "By exactly how many points did geophysicist Stefano Maffei miss out on a Marie Skłodowska-Curie postdoctoral fellowship?",
+   "n_chunks": 8,
+   "top_ids": [
+    "bf8b0648d4654f5fb47e9ae22847b0d7d1d5f8e0_fixed_0",
+    "59428b3122525b8f870baa99d72d19cda3fc0bde_fixed_0",
+    "a5aea81c433845cafb83cd721a5fb4fa264baf0e_fixed_2",
+    "0ad9bd89437944f2ecc9b30f89b735ac7c2638fc_fixed_1",
+    "318a3d6b4767aa4211ef00809f47d0ac45969e50_fixed_2"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1486,
+   "signals": {
+    "sufficiency": 0.3621,
+    "chunk_agreement": 0.5183,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1486,
+   "action": "switch_mode_and_retrieve",
+   "reason": "sufficiency 0.36 < 0.40; mode 'bm25' tried; recovering with a new mode + rewrite",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 2005,
+   "rewritten_query": "Stefano Maffei geophysicist Marie Curie postdoctoral fellowship points margin score difference rejection",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 2863,
+   "mode": "voting",
+   "query": "Stefano Maffei geophysicist Marie Curie postdoctoral fellowship points margin score difference rejection",
+   "n_chunks": 8,
+   "top_ids": [
+    "1a5d2a21ec9382d53c6056651dc7674c60309fc8_fixed_0",
+    "1a5d2a21ec9382d53c6056651dc7674c60309fc8_fixed_1",
+    "867192fbdf16805e098ca4bed700458aaf21796b_fixed_1",
+    "bff4a731cbf5dd80df65c77eddfbf3e51e397b97_fixed_0",
+    "0972816db0a25725424c7708ecaa5a23df24971b_fixed_4"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 2878,
+   "signals": {
+    "sufficiency": 0.5387,
+    "chunk_agreement": 0.6254,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 2878,
+   "action": "generate",
+   "reason": "sufficiency 0.54 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 7444,
+   "draft_answer": "The evidence mentions Stefano Maffei as an Italian-Swiss dual national researcher whose Marie Skłodowska-Curie fellowship application was unsuccessful, and notes he will continue to be financed by ETH funds but faces an uncertain future. However, the provided chunks do not state any specific points margin or score difference by which his application was rejected.",
+   "citations": [
+    "1a5d2a21ec9382d53c6056651dc7674c60309fc8_fixed_1"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 7444,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 13811,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft accurately states Maffei is Italian-Swiss, his Marie Skłodowska-Curie application was unsuccessful, he'll continue on ETH funds with uncertain future, and correctly notes the chunks don't mention a specific points margin or score difference.",
+   "signals": {
+    "sufficiency": 0.5387,
+    "chunk_agreement": 0.6254,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8155
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 13811,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 13812,
+   "action": "answer",
+   "answer": "The evidence mentions Stefano Maffei as an Italian-Swiss dual national researcher whose Marie Skłodowska-Curie fellowship application was unsuccessful, and notes he will continue to be financed by ETH funds but faces an uncertain future. However, the provided chunks do not state any specific points margin or score difference by which his application was rejected.",
+   "citations": [
+    "1a5d2a21ec9382d53c6056651dc7674c60309fc8_fixed_1"
+   ],
+   "confidence": 0.8155,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.5387,
+    "chunk_agreement": 0.6254,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8155
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "The evidence mentions Stefano Maffei as an Italian-Swiss dual national researcher whose Marie Skłodowska-Curie fellowship application was unsuccessful, and notes he will continue to be financed by ETH funds but faces an uncertain future. However, the provided chunks do not state any specific points margin or score difference by which his application was rejected.",
+  "citations": [
+   "1a5d2a21ec9382d53c6056651dc7674c60309fc8_fixed_1"
+  ],
+  "confidence": 0.8155,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.5387,
+   "chunk_agreement": 0.6254,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.8155
+  }
+ }
+}

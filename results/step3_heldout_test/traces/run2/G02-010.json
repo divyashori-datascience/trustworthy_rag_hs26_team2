@@ -1,0 +1,197 @@
+{
+ "qid": "G02-010",
+ "query": "Who won the Rossler Prize in 2013, and for what research?",
+ "profile": {
+  "lang": "en",
+  "query_type": "multihop",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "rossler prize",
+   "2013"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1105,
+   "lang": "en",
+   "query_type": "multihop",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "rossler prize",
+    "2013"
+   ],
+   "initial_mode": "graphrag"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1120,
+   "mode": "graphrag",
+   "query": "Who won the Rossler Prize in 2013, and for what research?",
+   "n_chunks": 8,
+   "top_ids": [
+    "f7f24fc4b9c131b32ea73051b0a7b1e8cdd9be36_fixed_2",
+    "fd151eaf1ee625f124570345e58f354775ec0d37_fixed_2",
+    "dd06ade45ab0f7bdf4cc0b7a10bbf64e1f3274b5_fixed_0",
+    "1f06442a2974c0246d352d4fc52eb5dbf573c122_fixed_0",
+    "0e53274e904256e6f2a1ffb58ba64fdb1f340eeb_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1147,
+   "signals": {
+    "sufficiency": 0.5144,
+    "chunk_agreement": 0.7191,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1147,
+   "action": "generate",
+   "reason": "sufficiency 0.51 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 5418,
+   "draft_answer": "The provided chunks do not identify the 2013 Rössler Prize winner or the associated research. They only mention that the Rössler Prize is presented at ETH's Thanksgiving event, without naming the 2013 recipient.",
+   "citations": [
+    "f7f24fc4b9c131b32ea73051b0a7b1e8cdd9be36_fixed_2"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 5418,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 5834,
+   "rewritten_query": "Rössler Prize 2013 winner research achievement",
+   "old_mode": "graphrag",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 6177,
+   "mode": "voting",
+   "query": "Rössler Prize 2013 winner research achievement",
+   "n_chunks": 8,
+   "top_ids": [
+    "add82cd39c8a8ca675ce03297b1d5b88035062a0_fixed_1",
+    "f7f24fc4b9c131b32ea73051b0a7b1e8cdd9be36_fixed_2",
+    "add82cd39c8a8ca675ce03297b1d5b88035062a0_fixed_4",
+    "0ebeca014d8401d72aab65fd321383587c3fa7e0_fixed_1",
+    "be17604ca9d481e4b467695e1fbc2cb6a07d9ccb_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 6201,
+   "signals": {
+    "sufficiency": 0.6478,
+    "chunk_agreement": 0.702,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 6201,
+   "action": "generate",
+   "reason": "sufficiency 0.65 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 8829,
+   "draft_answer": "The 2013 Max Rössler Prize (worth CHF 200,000) was won by 41-year-old Olivier Voinnet. The provided chunks mention him as the winner but do not describe the specific research achievement for which he received the prize.",
+   "citations": [
+    "add82cd39c8a8ca675ce03297b1d5b88035062a0_fixed_4"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 8829,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 11309,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft's claims (Voinnet, age 41, CHF 200,000 prize) are directly supported by chunk add82cd39c8a8ca675ce03297b1d5b88035062a0_fixed_4, and the draft correctly notes the chunks don't describe the specific research achievement.",
+   "signals": {
+    "sufficiency": 0.6478,
+    "chunk_agreement": 0.702,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8591
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 11309,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 11309,
+   "action": "answer",
+   "answer": "The 2013 Max Rössler Prize (worth CHF 200,000) was won by 41-year-old Olivier Voinnet. The provided chunks mention him as the winner but do not describe the specific research achievement for which he received the prize.",
+   "citations": [
+    "add82cd39c8a8ca675ce03297b1d5b88035062a0_fixed_4"
+   ],
+   "confidence": 0.8591,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.6478,
+    "chunk_agreement": 0.702,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8591
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "The 2013 Max Rössler Prize (worth CHF 200,000) was won by 41-year-old Olivier Voinnet. The provided chunks mention him as the winner but do not describe the specific research achievement for which he received the prize.",
+  "citations": [
+   "add82cd39c8a8ca675ce03297b1d5b88035062a0_fixed_4"
+  ],
+  "confidence": 0.8591,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.6478,
+   "chunk_agreement": 0.702,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.8591
+  }
+ }
+}

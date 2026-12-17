@@ -1,0 +1,225 @@
+{
+ "qid": "G11-010",
+ "query": "Welches neue Center soll Didier Queloz an der ETH als designated director aufbauen, und how many departments sind beteiligt?",
+ "profile": {
+  "lang": "de",
+  "query_type": "multihop",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "didier queloz",
+   "eth",
+   "center",
+   "designated director"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 710,
+   "lang": "de",
+   "query_type": "multihop",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "didier queloz",
+    "eth",
+    "center",
+    "designated director"
+   ],
+   "initial_mode": "graphrag"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 785,
+   "mode": "graphrag",
+   "query": "Welches neue Center soll Didier Queloz an der ETH als designated director aufbauen, und how many departments sind beteiligt?",
+   "n_chunks": 8,
+   "top_ids": [
+    "6f52558af9e6ddbb55bf4a3b51a5f78b479323e8_fixed_1",
+    "cd96de51db47f74f8dc0230a4efb24d1f8b214cb_fixed_2",
+    "9583376a7d5459197ba06739a3739d52af91adfb_fixed_1",
+    "93564faa2e085f66fefcbfd712852586db865cde_fixed_0",
+    "47f707c9a3a07d8e977e7737f2ff4ac3d0d4c824_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 814,
+   "signals": {
+    "sufficiency": 0.6011,
+    "chunk_agreement": 0.7592,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 814,
+   "action": "generate",
+   "reason": "sufficiency 0.60 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 3328,
+   "draft_answer": "Die bereitgestellten Evidenzausschnitte enthalten keine Informationen über Didier Queloz oder ein neues Center, das er als designated director an der ETH aufbauen soll.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 3328,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 3812,
+   "rewritten_query": "What new center will Didier Queloz build as designated director at ETH, and how many departments are involved?",
+   "old_mode": "graphrag",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 4873,
+   "mode": "voting",
+   "query": "What new center will Didier Queloz build as designated director at ETH, and how many departments are involved?",
+   "n_chunks": 8,
+   "top_ids": [
+    "7d4587a47a0afe8f596a80177143f7dce66db5bd_fixed_0",
+    "00859327fafc62821b53b9ad083e2a244c1b4470_fixed_1",
+    "00daf781272df2fe9f500569579c7401060c2fc5_fixed_1",
+    "00859327fafc62821b53b9ad083e2a244c1b4470_fixed_2",
+    "6d22a307dd96051f414547af969788ce17ad7c81_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 4892,
+   "signals": {
+    "sufficiency": 0.6201,
+    "chunk_agreement": 0.6858,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 4892,
+   "action": "generate",
+   "reason": "sufficiency 0.62 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 6882,
+   "draft_answer": "The provided chunks do not mention Didier Queloz or a new center he will build as designated director at ETH, nor the number of departments involved.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 6882,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 1
+  },
+  {
+   "step": "recover",
+   "t_ms": 7402,
+   "rewritten_query": "Center for Planetary Science OR Centre for Planetary Science Didier Queloz designated director ETH Zurich departments involved",
+   "old_mode": "voting",
+   "new_mode": "confidence",
+   "retries_left": 0
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 8150,
+   "mode": "confidence",
+   "query": "Center for Planetary Science OR Centre for Planetary Science Didier Queloz designated director ETH Zurich departments involved",
+   "n_chunks": 8,
+   "top_ids": [
+    "b49db4e18732f85c13981af5af52788e67fbeb87_fixed_2",
+    "b87f045fcc8f3bd544e4ec9996396d338bb3dc44_fixed_0",
+    "e46cdeea118906d3cc47cbb66cda16bc776f7e5e_fixed_0",
+    "212c7e570c295cdc83e98c6af76684e48d979746_fixed_2",
+    "fe974c8e3962883630d1ef68fdf19f3c83bae1b4_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 8172,
+   "signals": {
+    "sufficiency": 0.6696,
+    "chunk_agreement": 0.6996,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 8172,
+   "action": "generate",
+   "reason": "sufficiency 0.67 ≥ 0.40 → generate",
+   "retries_left": 0
+  },
+  {
+   "step": "generate",
+   "t_ms": 15998,
+   "draft_answer": "The evidence does not explicitly name a \"Center/Centre for Planetary Science\" at ETH Zurich with Didier Queloz as its designated director. The chunks mention that Didier Queloz (2019 Nobel laureate) holds chairs at the University of Geneva and the University of Cambridge's Cavendish Laboratory, and that ETH Zurich's former Department of Earth Sciences (D-ERDW) has been renamed the Department of Earth and Planetary Sciences (D-EAPS), but no direct link between Queloz's directorship and specific ETH departments is provided in the chunks.",
+   "citations": [
+    "b87f045fcc8f3bd544e4ec9996396d338bb3dc44_fixed_0",
+    "e46cdeea118906d3cc47cbb66cda16bc776f7e5e_fixed_0"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 15998,
+   "action": "abstain",
+   "reason": "generator found no supporting evidence → abstain",
+   "retries_left": 0
+  },
+  {
+   "step": "final",
+   "t_ms": 15998,
+   "action": "abstain",
+   "answer": null,
+   "abstain_reason": "generator found no supporting evidence → abstain",
+   "confidence": 0.0,
+   "mode_used": "confidence",
+   "signals": {
+    "sufficiency": 0.6696,
+    "chunk_agreement": 0.6996,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  }
+ ],
+ "final": {
+  "action": "abstain",
+  "answer": null,
+  "abstain_reason": "generator found no supporting evidence → abstain",
+  "confidence": 0.0,
+  "mode_used": "confidence",
+  "signals": {
+   "sufficiency": 0.6696,
+   "chunk_agreement": 0.6996,
+   "grounding": 0.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.0
+  }
+ }
+}

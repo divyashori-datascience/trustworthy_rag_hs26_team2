@@ -1,0 +1,197 @@
+{
+ "qid": "G01-001",
+ "query": "Which discovery earned Didier Queloz the 2019 Nobel Prize in Physics, and who made it with him?",
+ "profile": {
+  "lang": "en",
+  "query_type": "multihop",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "didier queloz",
+   "nobel prize in physics 2019",
+   "discovery"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 2045,
+   "lang": "en",
+   "query_type": "multihop",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "didier queloz",
+    "nobel prize in physics 2019",
+    "discovery"
+   ],
+   "initial_mode": "graphrag"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 17313,
+   "mode": "graphrag",
+   "query": "Which discovery earned Didier Queloz the 2019 Nobel Prize in Physics, and who made it with him?",
+   "n_chunks": 8,
+   "top_ids": [
+    "24e0520ef0fd609aa6599ba3e5ad9d4b115c9a95_fixed_0",
+    "1f06442a2974c0246d352d4fc52eb5dbf573c122_fixed_0",
+    "f7f24fc4b9c131b32ea73051b0a7b1e8cdd9be36_fixed_2",
+    "867192fbdf16805e098ca4bed700458aaf21796b_fixed_1",
+    "5519e355426644c9a9bb93436893bb7e367feaf3_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 18346,
+   "signals": {
+    "sufficiency": 0.5065,
+    "chunk_agreement": 0.7022,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 18346,
+   "action": "generate",
+   "reason": "sufficiency 0.51 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 20816,
+   "draft_answer": "The provided chunks do not contain information about Didier Queloz or the 2019 Nobel Prize in Physics.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 20816,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 21357,
+   "rewritten_query": "exoplanet discovery 51 Pegasi b Didier Queloz Michel Mayor 1995 Nobel Prize Physics",
+   "old_mode": "graphrag",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 23195,
+   "mode": "voting",
+   "query": "exoplanet discovery 51 Pegasi b Didier Queloz Michel Mayor 1995 Nobel Prize Physics",
+   "n_chunks": 8,
+   "top_ids": [
+    "b87f045fcc8f3bd544e4ec9996396d338bb3dc44_fixed_0",
+    "ef463f958a710c5feef5b0f5dd607d5ed7fad758_fixed_0",
+    "c992cdc421d3ad62bafef4c9da2caa44921c43d1_fixed_0",
+    "b48e365d7ea9716afe000d3e0297f0614bd8d5b0_fixed_2",
+    "a2126cb3268c342f01f19ac9f978685ca0aa8dc2_fixed_3"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 23212,
+   "signals": {
+    "sufficiency": 0.7096,
+    "chunk_agreement": 0.7047,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 23212,
+   "action": "generate",
+   "reason": "sufficiency 0.71 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 29212,
+   "draft_answer": "In 1995, Didier Queloz and his doctoral advisor Michel Mayor, both Swiss astronomers at the University of Geneva, discovered the first exoplanet orbiting a solar-type star (51 Pegasi b is implied by the question but not named in the chunks). They were awarded the 2019 Nobel Prize in Physics for this discovery. Note: the chunks say 2019, not 1995, for the Nobel Prize, and do not explicitly name '51 Pegasi b.'",
+   "citations": [
+    "b87f045fcc8f3bd544e4ec9996396d338bb3dc44_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 29213,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 33107,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft accurately reflects chunk b87f045f, noting the 1995 discovery, the researchers' affiliation, and the 2019 Nobel Prize. It also transparently acknowledges that '51 Pegasi b' is not named in the chunks and that the Nobel Prize year is 2019, not 1995.",
+   "signals": {
+    "sufficiency": 0.7096,
+    "chunk_agreement": 0.7047,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8838
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 33107,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 33107,
+   "action": "answer",
+   "answer": "In 1995, Didier Queloz and his doctoral advisor Michel Mayor, both Swiss astronomers at the University of Geneva, discovered the first exoplanet orbiting a solar-type star (51 Pegasi b is implied by the question but not named in the chunks). They were awarded the 2019 Nobel Prize in Physics for this discovery. Note: the chunks say 2019, not 1995, for the Nobel Prize, and do not explicitly name '51 Pegasi b.'",
+   "citations": [
+    "b87f045fcc8f3bd544e4ec9996396d338bb3dc44_fixed_0"
+   ],
+   "confidence": 0.8838,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.7096,
+    "chunk_agreement": 0.7047,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8838
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "In 1995, Didier Queloz and his doctoral advisor Michel Mayor, both Swiss astronomers at the University of Geneva, discovered the first exoplanet orbiting a solar-type star (51 Pegasi b is implied by the question but not named in the chunks). They were awarded the 2019 Nobel Prize in Physics for this discovery. Note: the chunks say 2019, not 1995, for the Nobel Prize, and do not explicitly name '51 Pegasi b.'",
+  "citations": [
+   "b87f045fcc8f3bd544e4ec9996396d338bb3dc44_fixed_0"
+  ],
+  "confidence": 0.8838,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.7096,
+   "chunk_agreement": 0.7047,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.8838
+  }
+ }
+}

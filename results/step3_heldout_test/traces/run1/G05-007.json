@@ -1,0 +1,186 @@
+{
+ "qid": "G05-007",
+ "query": "wich protien familly controls membraneles organels in cells acording to eth biochemists?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "protein family",
+   "membrane-less organelles",
+   "eth biochemists"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1147,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "protein family",
+    "membrane-less organelles",
+    "eth biochemists"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1714,
+   "mode": "bm25",
+   "query": "wich protien familly controls membraneles organels in cells acording to eth biochemists?",
+   "n_chunks": 8,
+   "top_ids": [
+    "fe974c8e3962883630d1ef68fdf19f3c83bae1b4_fixed_0",
+    "ab8e0ae9d585b01356892bd51a171dae17c1d5d0_fixed_1",
+    "e020869e213502cef055029d9b1839c6b5710f77_fixed_0",
+    "bb3916f955752f109a5c9dbe321e6c604c5df15c_fixed_4",
+    "b6c32117655cc6293aeb4cf4591e2e5134b08dc7_fixed_2"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1742,
+   "signals": {
+    "sufficiency": 0.389,
+    "chunk_agreement": 0.6104,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1742,
+   "action": "switch_mode_and_retrieve",
+   "reason": "sufficiency 0.39 < 0.40; mode 'bm25' tried; recovering with a new mode + rewrite",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 2237,
+   "rewritten_query": "protein family membrane-less organelles membraneless compartments phase separation according to ETH biochemistry research",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 4816,
+   "mode": "voting",
+   "query": "protein family membrane-less organelles membraneless compartments phase separation according to ETH biochemistry research",
+   "n_chunks": 8,
+   "top_ids": [
+    "dd1dffaf508021096e3c9346432c3fe838313641_fixed_1",
+    "dd1dffaf508021096e3c9346432c3fe838313641_fixed_0",
+    "6d44f85a593ffd0fd18618b2cf970acfbe6ed453_fixed_0",
+    "cd15685311c2a7f14e1b9d16387a86ee5173c84c_fixed_0",
+    "fa376043edcaa4ef7534f4beead7b304148bf4ae_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 4829,
+   "signals": {
+    "sufficiency": 0.5767,
+    "chunk_agreement": 0.685,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 4829,
+   "action": "generate",
+   "reason": "sufficiency 0.58 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 11191,
+   "draft_answer": "According to ETH biochemistry research led by Karsten Weis, the protein family studied in connection with membrane-less organelles is the DEAD-box ATPases. These proteins are found across bacteria, plants, and animals, and act as molecular switches: once bound to ATP, they also bind and transport RNA. Some DEAD-box ATPases have flexible 'arms' made of only a small subset of amino acids, a feature pointing to a special function. The research suggests that DEAD-box ATPases help keep membrane-less organelles in a fluid state, preventing them from transforming into sticky, defunct aggregates — the kind of permanent aggregates linked to neurodegenerative diseases. The provided chunks do not explicitly use the term 'phase separation,' though they describe the fluid vs. aggregated states of these membraneless compartments.",
+   "citations": [
+    "dd1dffaf508021096e3c9346432c3fe838313641_fixed_0",
+    "dd1dffaf508021096e3c9346432c3fe838313641_fixed_1"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 11191,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 16141,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "All claims in the draft (DEAD-box ATPases family, presence across bacteria/plants/animals, ATP-binding molecular switch behavior, RNA binding/transport, flexible arms of limited amino acids, keeping organelles fluid, preventing aggregates linked to neurodegenerative disease, and Weis's involvement) are directly supported by chunks 0 and 1. The draft also correctly notes that 'phase separation' is not explicitly used in the chunks.",
+   "signals": {
+    "sufficiency": 0.5767,
+    "chunk_agreement": 0.685,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8307
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 16141,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 16141,
+   "action": "answer",
+   "answer": "According to ETH biochemistry research led by Karsten Weis, the protein family studied in connection with membrane-less organelles is the DEAD-box ATPases. These proteins are found across bacteria, plants, and animals, and act as molecular switches: once bound to ATP, they also bind and transport RNA. Some DEAD-box ATPases have flexible 'arms' made of only a small subset of amino acids, a feature pointing to a special function. The research suggests that DEAD-box ATPases help keep membrane-less organelles in a fluid state, preventing them from transforming into sticky, defunct aggregates — the kind of permanent aggregates linked to neurodegenerative diseases. The provided chunks do not explicitly use the term 'phase separation,' though they describe the fluid vs. aggregated states of these membraneless compartments.",
+   "citations": [
+    "dd1dffaf508021096e3c9346432c3fe838313641_fixed_0",
+    "dd1dffaf508021096e3c9346432c3fe838313641_fixed_1"
+   ],
+   "confidence": 0.8307,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.5767,
+    "chunk_agreement": 0.685,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8307
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "According to ETH biochemistry research led by Karsten Weis, the protein family studied in connection with membrane-less organelles is the DEAD-box ATPases. These proteins are found across bacteria, plants, and animals, and act as molecular switches: once bound to ATP, they also bind and transport RNA. Some DEAD-box ATPases have flexible 'arms' made of only a small subset of amino acids, a feature pointing to a special function. The research suggests that DEAD-box ATPases help keep membrane-less organelles in a fluid state, preventing them from transforming into sticky, defunct aggregates — the kind of permanent aggregates linked to neurodegenerative diseases. The provided chunks do not explicitly use the term 'phase separation,' though they describe the fluid vs. aggregated states of these membraneless compartments.",
+  "citations": [
+   "dd1dffaf508021096e3c9346432c3fe838313641_fixed_0",
+   "dd1dffaf508021096e3c9346432c3fe838313641_fixed_1"
+  ],
+  "confidence": 0.8307,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.5767,
+   "chunk_agreement": 0.685,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.8307
+  }
+ }
+}

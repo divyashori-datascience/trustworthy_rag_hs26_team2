@@ -1,0 +1,118 @@
+{
+ "G01-009": {
+  "answers_question": "no",
+  "reason": "The system explicitly states that the provided chunks do not contain information about ANYmal's price or cost. While the answer provides background information about the robot, it does not answer the specific question asked about the cost."
+ },
+ "G01-010": {
+  "answers_question": "partly",
+  "reason": "The answer provides a specific number (19,815 students) for ETH Zurich, but only for 2016. While this directly addresses the question asked, it acknowledges that more recent data is not available, limiting the completeness of the answer. The response gives historical information rather than current enrollment figures, which may be what the questioner was seeking."
+ },
+ "G02-004": {
+  "answers_question": "yes",
+  "reason": "The system provides a direct and specific answer to the question. It states that ETH Zurich had last adjusted its tuition fees in 2004 before the 2017 increase, and even provides the additional context that this was 13 years prior to the 2017 adjustment. This directly answers when the previous adjustment had occurred."
+ },
+ "G02-010": {
+  "answers_question": "partly",
+  "reason": "The answer identifies who won the prize (Olivier Voinnet) but explicitly acknowledges that it does not provide the specific research achievement for which he was honored. Since the question asks for both the winner AND the research, and only the first part is answered, this is a partial answer."
+ },
+ "G04-002": {
+  "answers_question": "partly",
+  "reason": "The answer provides specific numbers for the knitted formwork weight (55 kg) and concrete load (5 tonnes), which directly answers the core technical question. However, it acknowledges that it cannot confirm these specific figures were from the Mexico City installation - it notes 'the chunks do not specifically mention the Mexico City location.' This introduces uncertainty about whether these measurements apply to the specific Mexico City project asked about, making it a partial answer rather than a complete one."
+ },
+ "G04-003": {
+  "answers_question": "partly",
+  "reason": "The answer provides information about the 2018 Spark Award winner (a biochemical/bacterial-therapy invention) and identifies the team and institutions involved, but explicitly states that individual inventor names are not provided. The question asks for both 'which invention' and 'who developed it' - while the type of invention is described, the specific name of the invention and the individual developers are missing, so the answer is incomplete."
+ },
+ "G04-008": {
+  "answers_question": "partly",
+  "reason": "The answer provides numerical estimates of researcher count (350 or 300) but acknowledges discrepancy between sources rather than giving a definitive answer. The hedging language ('around', 'differing figures', 'depending on the source/date') indicates uncertainty about which figure is current or accurate, so it only partially answers the specific question asked."
+ },
+ "G05-005": {
+  "answers_question": "yes",
+  "reason": "The system provides a direct, specific answer to the question about what percentage of Swiss car owners own the parking spot where their car is parked. The answer states a concrete figure (approximately 25 percent), which directly addresses the question asked."
+ },
+ "G05-007": {
+  "answers_question": "yes",
+  "reason": "The system provides a specific answer identifying the DEAD-box ATPase protein family as controlling membraneless organelles according to biochemists at ETH Zurich (specifically mentioning Weis's group). It directly addresses the question asked, providing the protein family name and its function in maintaining the fluid state of these organelles."
+ },
+ "G05-014": {
+  "answers_question": "yes",
+  "reason": "The system answer directly identifies the specific GPS signal quality measure affected by heavy rainfall and thunderstorms in the ETH study: the signal-to-noise ratio (SNR). It provides clear details about how SNR dropped significantly during storm events and returned to normal afterward, with supporting evidence from radar data comparison and publication details."
+ },
+ "G05-024": {
+  "answers_question": "no",
+  "reason": "The system answer explicitly states that the specific score and exact points margin by which Stefano Maffei missed the fellowship cutoff are not provided in the available evidence. The answer acknowledges the question cannot be answered with the given information rather than providing the specific number of points requested."
+ },
+ "G06-001": {
+  "answers_question": "yes",
+  "reason": "The system answer directly provides the specific founding date of the ETH retired members' association (PV ETH) as 25 March 1976, which is exactly what the question asks for."
+ },
+ "G06-006": {
+  "answers_question": "yes",
+  "reason": "The system answer directly provides the specific date when Walter Karlen became professor of mobile health systems at ETH Zurich: October 2014. This directly and specifically answers the question asked."
+ },
+ "G06-011": {
+  "answers_question": "partly",
+  "reason": "The system provides a specific answer to the first part of the question (16 members) but only partially addresses the second part about selection. While it identifies that members come from each department, it explicitly acknowledges that the exact selection process is not specified in the available evidence, leaving the 'how are they selected' portion of the question incompletely answered."
+ },
+ "G06-013": {
+  "answers_question": "no",
+  "reason": "The system answer does not provide the specific location where LIFE mission satellites will be positioned. Instead, it states that the provided information does not specify LIFE's location and clarifies that the L2 reference applies to JWST, not LIFE. While it mentions JWST is at L2, it does not answer where LIFE satellites will be located or confirm another observatory at that location."
+ },
+ "G07-006": {
+  "answers_question": "no",
+  "reason": "The system explicitly states that 'The chunks do not give a specific annual rate of ETH Zurich spin-off creation' and concludes that 'The evidence does not cover a precise annual number of spin-offs created.' While the answer provides context about ETH Zurich's entrepreneurship support structures and mentions some spin-off activity (six in top ten start-ups, investment figures), it does not answer the specific question asked about how many spin-offs are produced per year."
+ },
+ "G07-010": {
+  "answers_question": "partly",
+  "reason": "The answer identifies Didier Queloz as a Nobel laureate who moved to ETH Zurich and mentions his work with the ETH Center for the Origin and Prevalence of Life. However, it explicitly acknowledges uncertainty about whether he joined specifically in 2021 and does not definitively specify what he studies there, only that it involves this center. The answer hedges significantly on key details requested in the question."
+ },
+ "G08-001": {
+  "answers_question": "no",
+  "reason": "The system answer explicitly states that the provided evidence does not contain the specific information needed to answer the question. The question asks for two specific numerical pieces of information: (1) the amount of the tuition fee rise from autumn 2019, and (2) the exact annual tuition fee for autumn semester 2020/21. The system acknowledges that neither of these specific figures are available in the provided evidence, only that an increase occurred and it brought fees roughly in line with other universities."
+ },
+ "G08-006": {
+  "answers_question": "no",
+  "reason": "The system answer explicitly states that the provided chunks do not contain the specific tuition fee amounts for international students at ETH Zurich for autumn 2025. While the answer provides context about past fee increases and discussions, it does not provide the actual numerical answer to the question asked."
+ },
+ "G08-010": {
+  "answers_question": "no",
+  "reason": "The system answer states that the specific names of the two individuals who took over are not provided in the available evidence. The question asks for specific identification of who took over, but the system only confirms that someone did take over without naming them, which does not answer the question asked."
+ },
+ "G10-002": {
+  "answers_question": "yes",
+  "reason": "The answer directly identifies Prof. Domenico Giardini as the ETH Zurich professor responsible for leading the Swiss contribution to NASA's InSight Mars mission. It provides specific details about his role and his group's contributions to the SEIS seismometer project."
+ },
+ "G10-004": {
+  "answers_question": "yes",
+  "reason": "The answer directly identifies Didier Queloz as a Nobel Prize-winning physicist who joined ETH Zurich as a professor in 2021, provides his Nobel Prize year (2019), and includes relevant context about his field of research."
+ },
+ "G11-006": {
+  "answers_question": "no",
+  "reason": "The system answer contains a factual error that makes it unresponsive to the question. The question asks why Queloz won the 2019 Nobel Prize in Chemistry, but the answer states he won the 2019 Nobel Prize in Physics (not Chemistry). This is a different prize entirely. While the answer does explain what Queloz was awarded for (discovering an exoplanet), it attributes this to the wrong Nobel Prize category, which means it fundamentally answers a different question than what was asked."
+ },
+ "G11-008": {
+  "answers_question": "partly",
+  "reason": "The system answer addresses when fees were last adjusted before 2020/21 (2004, as stated in the 2017 announcement), but it explicitly states that it does not have information about the specific annual tuition fee amount that would apply from autumn semester 2020/21. Therefore, it only answers part of the two-part question."
+ },
+ "G12-005": {
+  "answers_question": "yes",
+  "reason": "The system provides a direct, specific answer that compares the two robots and gives clear guidance on when to use each based on the type of environment (underwater vs. terrestrial) and the nature of the operation (search/rescue vs. biodiversity surveying). It directly addresses the question of which robot to choose for difficult-to-access environments."
+ },
+ "G12-008": {
+  "answers_question": "no",
+  "reason": "The system answer directly contradicts the premise of the question. The question assumes ETH researchers concluded that maximising salt concentration was optimal, but the system answer clarifies they actually found the opposite - that an ideal salt concentration is NOT the highest possible one, but rather a relatively lower concentration. The answer refutes the question's underlying assumption rather than explaining why that assumption would be true."
+ },
+ "G12-009": {
+  "answers_question": "yes",
+  "reason": "The answer directly addresses how the Swiss research group (ETH Zurich) exploited a material that expands under tension (the special yarn that gets wider when pulled) to assess when a jogger should rest. It explains the mechanism of the textile sensor, how it detects stretching during running, and how the resulting signals predict exhaustion levels to indicate rest timing. The answer comprehensively addresses all key components of the question."
+ },
+ "G12-010": {
+  "answers_question": "no",
+  "reason": "The system answer explicitly states that 'the provided chunks do not state a specific fuel production rate in litres per hour.' While the answer provides detailed information about ETH's 2023 solar reactor experiment with ceramic materials, it does not provide the specific quantitative metric requested in the question (fuel production rate in litres per hour). The answer acknowledges that the exact information being asked for is not available in the source material."
+ },
+ "G02-003": {
+  "answers_question": "yes",
+  "reason": "The system answer directly addresses both parts of the question: it identifies E756DEL as the gene variant linked to tendon stiffness that is common in people of West African ancestry, and it specifies that it protects against severe cases of malaria. The answer provides specific information about the prevalence (one-third of African descent carriers) and explains the evolutionary reasoning for the variant's prevalence. While the answer includes a note about what isn't mentioned in evidence chunks, this doesn't detract from providing a direct and specific answer to the actual question asked."
+ }
+}

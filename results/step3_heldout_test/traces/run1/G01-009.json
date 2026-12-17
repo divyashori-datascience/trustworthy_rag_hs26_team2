@@ -1,0 +1,223 @@
+{
+ "qid": "G01-009",
+ "query": "How much does the walking robot ANYmal cost?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "anymal",
+   "walking robot",
+   "cost"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1248,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "anymal",
+    "walking robot",
+    "cost"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1461,
+   "mode": "bm25",
+   "query": "How much does the walking robot ANYmal cost?",
+   "n_chunks": 8,
+   "top_ids": [
+    "7723b4cecca5264c7c9d1e922d9ae0117e51bba0_fixed_1",
+    "e1b5049ab53945e9fd905aefaf7d2f65b41e2cc0_fixed_7",
+    "770b34bac568597b6970d7d1b8210d89cc7430c7_fixed_1",
+    "d7a08c939e694575a9d8f100ce669adc5467496e_fixed_1",
+    "a6ff7d05fd604abccf4cd8baff850f3fcb8e2bc9_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1490,
+   "signals": {
+    "sufficiency": 0.5344,
+    "chunk_agreement": 0.5835,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1490,
+   "action": "generate",
+   "reason": "sufficiency 0.53 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 2944,
+   "draft_answer": "The provided chunks do not state the cost of the ANYmal walking robot.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 2944,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 3327,
+   "rewritten_query": "ANYmal robot cost price purchase expense",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 5033,
+   "mode": "voting",
+   "query": "ANYmal robot cost price purchase expense",
+   "n_chunks": 8,
+   "top_ids": [
+    "16ae1ae070da8a787290e2a80696a5a413fb32e2_fixed_1",
+    "a6ff7d05fd604abccf4cd8baff850f3fcb8e2bc9_fixed_1",
+    "9c7ef00e2b912b79fbae73d0a623146446f6b993_fixed_1",
+    "dc833a71019a6afc8625621789530bb82cba7bee_fixed_2",
+    "dc833a71019a6afc8625621789530bb82cba7bee_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 5067,
+   "signals": {
+    "sufficiency": 0.5846,
+    "chunk_agreement": 0.7547,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 5067,
+   "action": "generate",
+   "reason": "sufficiency 0.58 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 6470,
+   "draft_answer": "The provided chunks do not contain any information about the cost, price, or purchase expense of the ANYmal robot.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 6470,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 1
+  },
+  {
+   "step": "recover",
+   "t_ms": 6850,
+   "rewritten_query": "ANYmal quadruped robot price cost purchase",
+   "old_mode": "voting",
+   "new_mode": "graphrag",
+   "retries_left": 0
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 6948,
+   "mode": "graphrag",
+   "query": "ANYmal quadruped robot price cost purchase",
+   "n_chunks": 8,
+   "top_ids": [
+    "9c7ef00e2b912b79fbae73d0a623146446f6b993_fixed_2",
+    "16ae1ae070da8a787290e2a80696a5a413fb32e2_fixed_1",
+    "1d924a18db43c1bc1708a7b79d05adf5c8c10f7f_fixed_0",
+    "c839b40fbe1db6e8809208ea8bc93acd58a5f40d_fixed_1",
+    "e65d54ca71d9493903498937b1e12776ab9aff3c_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 6978,
+   "signals": {
+    "sufficiency": 0.5928,
+    "chunk_agreement": 0.7588,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 6978,
+   "action": "generate",
+   "reason": "sufficiency 0.59 ≥ 0.40 → generate",
+   "retries_left": 0
+  },
+  {
+   "step": "generate",
+   "t_ms": 13090,
+   "draft_answer": "The provided chunks do not contain any information about the price or purchase cost of the ANYmal quadruped robot. They only discuss ANYmal's capabilities, its use in the DARPA Subterranean Challenge (where the team won $2 million in prize money), and related research.",
+   "citations": [
+    "9c7ef00e2b912b79fbae73d0a623146446f6b993_fixed_2",
+    "16ae1ae070da8a787290e2a80696a5a413fb32e2_fixed_1"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 13090,
+   "action": "abstain",
+   "reason": "generator found no supporting evidence → abstain",
+   "retries_left": 0
+  },
+  {
+   "step": "final",
+   "t_ms": 13090,
+   "action": "abstain",
+   "answer": null,
+   "abstain_reason": "generator found no supporting evidence → abstain",
+   "confidence": 0.0,
+   "mode_used": "graphrag",
+   "signals": {
+    "sufficiency": 0.5928,
+    "chunk_agreement": 0.7588,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  }
+ ],
+ "final": {
+  "action": "abstain",
+  "answer": null,
+  "abstain_reason": "generator found no supporting evidence → abstain",
+  "confidence": 0.0,
+  "mode_used": "graphrag",
+  "signals": {
+   "sufficiency": 0.5928,
+   "chunk_agreement": 0.7588,
+   "grounding": 0.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.0
+  }
+ }
+}

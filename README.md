@@ -26,7 +26,7 @@ All effects marked in bold hold with folds grouped by question family and withou
 | See the results interactively | [`docs/showcase/index.html`](docs/showcase/index.html): coverage slider on our real predictions, worked examples, team |
 | Understand Step 3 in plain language | [`docs/step3/HANDOVER.md`](docs/step3/HANDOVER.md) |
 | See the full design and every result table | [`docs/step3/design.md`](docs/step3/design.md), [`results/step3_dev_runs/`](results/step3_dev_runs/) |
-| Run the held-out test (when released) | [`notebooks/03_heldout_test.ipynb`](notebooks/03_heldout_test.ipynb) |
+| See the held-out test outputs (baseline and improved, with traces) | [`results/step3_heldout_test/`](results/step3_heldout_test/) · notebook: [`notebooks/03_heldout_test.ipynb`](notebooks/03_heldout_test.ipynb) |
 
 ## Project steps
 
@@ -35,7 +35,7 @@ All effects marked in bold hold with folds grouped by question family and withou
 | **1 · Audit** | Reproduced the reference system (21/25 actions match), audited all 25 traces, 3 diagnostic cases, failure taxonomy, index-coverage finding | Done | [`docs/reports/G02_Step1_report.pdf`](docs/reports/G02_Step1_report.pdf), [`docs/audit/`](docs/audit/README.md), [`notebooks/01_failure_demo.ipynb`](notebooks/01_failure_demo.ipynb) |
 | **2 · Benchmark** | 10 self-validated cases covering all 9 categories, with chunk IDs; coverage gaps documented separately | Done, submitted 23 Nov | [`benchmark/G02_benchmark.xlsx`](benchmark/G02_benchmark.xlsx), [`docs/benchmark/`](docs/benchmark/README.md) |
 | **3 · Improvement** | Track A: calibrator on decision-trace features plus self-check, abstention gate; ablation A0–A8, baselines, robustness, cost-sensitive scoring, judge check | Done on dev set | [`docs/step3/design.md`](docs/step3/design.md), [`src/ours/improvement/`](src/ours/improvement/), [`notebooks/02_step3_runs.ipynb`](notebooks/02_step3_runs.ipynb) |
-| **Held-out test** | Protocol fixed in advance: fit once on dev, apply once to the 43 test questions | Notebook ready, waiting for data | [`notebooks/03_heldout_test.ipynb`](notebooks/03_heldout_test.ipynb) |
+| **Held-out test** | Configuration frozen before testing (SHA-256 in `frozen.json`), then applied once to the 43 test questions × 3 runs; baseline and improved outputs with decision traces submitted 17 Dec | Phase A done; evaluation after the reference answers are released (21 Dec) | [`results/step3_heldout_test/`](results/step3_heldout_test/), [`notebooks/03_heldout_test.ipynb`](notebooks/03_heldout_test.ipynb) |
 | **Final report** | Analyses, results, limitations, reflection, worked examples, contributions | Draft for team review | [`docs/reports/G02_Final_report_DRAFT.pdf`](docs/reports/G02_Final_report_DRAFT.pdf) (source: [`docs/reports/final/`](docs/reports/final/)) |
 
 ### Step 3 result files (`results/step3_dev_runs/`)
@@ -60,7 +60,7 @@ src/ours/         our code: traces/ (audit), benchmark/ (chunk IDs), eval/ (run 
 notebooks/        00 setup · 01 failure demo · 02 Step 3 runs · 03 held-out test
 tools/            notebook builders and the extra-analysis script
 benchmark/        our submission (G02_benchmark.xlsx) and the instructor's dev set (dev/)
-results/          one folder per run; Step 3 results in step3_dev_runs/
+results/          one folder per run; Step 3 results in step3_dev_runs/, held-out outputs in step3_heldout_test/
 docs/             audit/, benchmark/, step3/, reports/ (PDFs + final report source), showcase/ (project page)
 ```
 
@@ -96,7 +96,8 @@ Indexes, API keys and large files are **not** in git. Indexes come from the shar
 - [x] **Wed 26 Nov · Q&A:** metrics aligned, Track A chosen
 - [x] **Wed 3 Dec · Q&A:** mechanism, results, trade-offs and ablation presented
 - [x] **13 Dec:** robustness, baselines and cost-sensitive analyses; final report draft; held-out notebook ready
-- [ ] **Held-out test:** run once when the instructor releases the 43 questions
+- [x] **17 Dec · Held-out test, Phase A:** configuration frozen, 43 questions × 3 runs, outputs and traces submitted
+- [ ] **From 21 Dec · Held-out test, Phase B:** evaluate with the released reference answers
 - [ ] **Team review of the report**, then individual contributions and AI-tool-use statement completed
 - [ ] **Wed 23 Dec · Final submission (ILIAS):** final report and a link to this repository
 

@@ -1,0 +1,149 @@
+{
+ "qid": "G12-009",
+ "query": "How did a Swiss research group exploit a material that gets wider under tension to assess when a jogger should rest?",
+ "profile": {
+  "lang": "en",
+  "query_type": "multihop",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "swiss research group",
+   "material",
+   "tension",
+   "jogger",
+   "rest assessment"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1319,
+   "lang": "en",
+   "query_type": "multihop",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "swiss research group",
+    "material",
+    "tension",
+    "jogger",
+    "rest assessment"
+   ],
+   "initial_mode": "graphrag"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 2238,
+   "mode": "graphrag",
+   "query": "How did a Swiss research group exploit a material that gets wider under tension to assess when a jogger should rest?",
+   "n_chunks": 8,
+   "top_ids": [
+    "2d4c3aa68648074c57034e6aa4501b21099020af_fixed_0",
+    "2d4c3aa68648074c57034e6aa4501b21099020af_fixed_1",
+    "65023f96b0235fdcd04b614261d9865c3e149325_fixed_0",
+    "5e99b6bc567f1bd0e20064c64abf1325a506ee31_fixed_0",
+    "33aa172b5df320a2a517b716354b16cf89158c44_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 2259,
+   "signals": {
+    "sufficiency": 0.5592,
+    "chunk_agreement": 0.7049,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 2259,
+   "action": "generate",
+   "reason": "sufficiency 0.56 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 7634,
+   "draft_answer": "ETH Zurich researchers led by Professor Carlo Menon developed a textile sensor made from a special yarn that expands (gets wider) when stretched. Two fibres in the yarn form a capacitor; as a runner moves, the yarn stretches and slackens, changing the gap between the fibres and thus the electric field and charge. Stitched into the thigh area of running leggings, this generates signals that can be used in real time to predict how exhausted the wearer is, helping prevent fatigue-related injuries (i.e., indicating when the jogger should rest). The provided chunks do not detail the specific exhaustion threshold or algorithm used to decide the exact moment to stop.",
+   "citations": [
+    "2d4c3aa68648074c57034e6aa4501b21099020af_fixed_0",
+    "2d4c3aa68648074c57034e6aa4501b21099020af_fixed_1"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 7634,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 2
+  },
+  {
+   "step": "verify",
+   "t_ms": 10458,
+   "grounded": true,
+   "grounding_score": 0.95,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft's claims about Professor Carlo Menon's group, the yarn-based capacitor sensor, stitching into thigh area of leggings, and predicting exhaustion in real time to prevent fatigue-related injuries are all supported by the evidence chunks. The draft also appropriately notes limits of the evidence.",
+   "signals": {
+    "sufficiency": 0.5592,
+    "chunk_agreement": 0.7049,
+    "grounding": 0.95,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8037
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 10458,
+   "action": "answer",
+   "reason": "grounded (score 0.95) → answer",
+   "retries_left": 2
+  },
+  {
+   "step": "final",
+   "t_ms": 10458,
+   "action": "answer",
+   "answer": "ETH Zurich researchers led by Professor Carlo Menon developed a textile sensor made from a special yarn that expands (gets wider) when stretched. Two fibres in the yarn form a capacitor; as a runner moves, the yarn stretches and slackens, changing the gap between the fibres and thus the electric field and charge. Stitched into the thigh area of running leggings, this generates signals that can be used in real time to predict how exhausted the wearer is, helping prevent fatigue-related injuries (i.e., indicating when the jogger should rest). The provided chunks do not detail the specific exhaustion threshold or algorithm used to decide the exact moment to stop.",
+   "citations": [
+    "2d4c3aa68648074c57034e6aa4501b21099020af_fixed_0",
+    "2d4c3aa68648074c57034e6aa4501b21099020af_fixed_1"
+   ],
+   "confidence": 0.8037,
+   "conflict_flag": false,
+   "mode_used": "graphrag",
+   "signals": {
+    "sufficiency": 0.5592,
+    "chunk_agreement": 0.7049,
+    "grounding": 0.95,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8037
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "ETH Zurich researchers led by Professor Carlo Menon developed a textile sensor made from a special yarn that expands (gets wider) when stretched. Two fibres in the yarn form a capacitor; as a runner moves, the yarn stretches and slackens, changing the gap between the fibres and thus the electric field and charge. Stitched into the thigh area of running leggings, this generates signals that can be used in real time to predict how exhausted the wearer is, helping prevent fatigue-related injuries (i.e., indicating when the jogger should rest). The provided chunks do not detail the specific exhaustion threshold or algorithm used to decide the exact moment to stop.",
+  "citations": [
+   "2d4c3aa68648074c57034e6aa4501b21099020af_fixed_0",
+   "2d4c3aa68648074c57034e6aa4501b21099020af_fixed_1"
+  ],
+  "confidence": 0.8037,
+  "conflict_flag": false,
+  "mode_used": "graphrag",
+  "signals": {
+   "sufficiency": 0.5592,
+   "chunk_agreement": 0.7049,
+   "grounding": 0.95,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.8037
+  }
+ }
+}
