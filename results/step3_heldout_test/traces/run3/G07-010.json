@@ -1,0 +1,197 @@
+{
+ "qid": "G07-010",
+ "query": "Which Nobel laureate moved to ETH Zurich in 2021, and what does he study there?",
+ "profile": {
+  "lang": "en",
+  "query_type": "multihop",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "nobel laureate",
+   "eth zurich",
+   "2021"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1244,
+   "lang": "en",
+   "query_type": "multihop",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "nobel laureate",
+    "eth zurich",
+    "2021"
+   ],
+   "initial_mode": "graphrag"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1272,
+   "mode": "graphrag",
+   "query": "Which Nobel laureate moved to ETH Zurich in 2021, and what does he study there?",
+   "n_chunks": 8,
+   "top_ids": [
+    "f7f24fc4b9c131b32ea73051b0a7b1e8cdd9be36_fixed_2",
+    "e07ec359f3fad9f6f7eade8ff23bb4f7365dd446_fixed_0",
+    "f7f24fc4b9c131b32ea73051b0a7b1e8cdd9be36_fixed_0",
+    "f76c12a829cc91dfbbd814cdf2afbc9415c6fabc_fixed_2",
+    "db4243fca79af881c2862b04d1f3044fd408f182_fixed_2"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1292,
+   "signals": {
+    "sufficiency": 0.7613,
+    "chunk_agreement": 0.7565,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1292,
+   "action": "generate",
+   "reason": "sufficiency 0.76 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 2725,
+   "draft_answer": "The provided chunks do not identify any Nobel laureate who moved to ETH Zurich in 2021 or describe what they study there.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 2725,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 3247,
+   "rewritten_query": "Nobel prize winner researcher joined ETH Zurich 2021 research group laboratory",
+   "old_mode": "graphrag",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 3811,
+   "mode": "voting",
+   "query": "Nobel prize winner researcher joined ETH Zurich 2021 research group laboratory",
+   "n_chunks": 8,
+   "top_ids": [
+    "be17604ca9d481e4b467695e1fbc2cb6a07d9ccb_fixed_0",
+    "0ebeca014d8401d72aab65fd321383587c3fa7e0_fixed_1",
+    "fd151eaf1ee625f124570345e58f354775ec0d37_fixed_2",
+    "1f06442a2974c0246d352d4fc52eb5dbf573c122_fixed_0",
+    "145c2b58f73f22de50cfc1a138371683c2ba8fad_fixed_2"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 3829,
+   "signals": {
+    "sufficiency": 0.6219,
+    "chunk_agreement": 0.7362,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 3829,
+   "action": "generate",
+   "reason": "sufficiency 0.62 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 6874,
+   "draft_answer": "Based on the evidence, Didier Queloz, who received the Nobel Prize for Physics in 2019, was appointed as a professor at ETH Zurich. He will help drive forward the establishment of the ETH Center for the Origin and Prevalence of Life. However, the chunks do not explicitly state that he joined in 2021 or specify the exact name of his research group/laboratory beyond the center being founded.",
+   "citations": [
+    "145c2b58f73f22de50cfc1a138371683c2ba8fad_fixed_2"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 6874,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 9630,
+   "grounded": true,
+   "grounding_score": 0.9,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft's claims about Queloz winning the 2019 Nobel Prize in Physics, being appointed professor at ETH Zurich, and helping drive the ETH Center for the Origin and Prevalence of Life are all supported by chunk 145c2b58. The draft appropriately acknowledges the evidence doesn't confirm the 2021 date or specific lab name.",
+   "signals": {
+    "sufficiency": 0.6219,
+    "chunk_agreement": 0.7362,
+    "grounding": 0.9,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8088
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 9630,
+   "action": "answer",
+   "reason": "grounded (score 0.90) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 9630,
+   "action": "answer",
+   "answer": "Based on the evidence, Didier Queloz, who received the Nobel Prize for Physics in 2019, was appointed as a professor at ETH Zurich. He will help drive forward the establishment of the ETH Center for the Origin and Prevalence of Life. However, the chunks do not explicitly state that he joined in 2021 or specify the exact name of his research group/laboratory beyond the center being founded.",
+   "citations": [
+    "145c2b58f73f22de50cfc1a138371683c2ba8fad_fixed_2"
+   ],
+   "confidence": 0.8088,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.6219,
+    "chunk_agreement": 0.7362,
+    "grounding": 0.9,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8088
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "Based on the evidence, Didier Queloz, who received the Nobel Prize for Physics in 2019, was appointed as a professor at ETH Zurich. He will help drive forward the establishment of the ETH Center for the Origin and Prevalence of Life. However, the chunks do not explicitly state that he joined in 2021 or specify the exact name of his research group/laboratory beyond the center being founded.",
+  "citations": [
+   "145c2b58f73f22de50cfc1a138371683c2ba8fad_fixed_2"
+  ],
+  "confidence": 0.8088,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.6219,
+   "chunk_agreement": 0.7362,
+   "grounding": 0.9,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.8088
+  }
+ }
+}

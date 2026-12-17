@@ -1,0 +1,147 @@
+{
+ "qid": "G12-009",
+ "query": "How did a Swiss research group exploit a material that gets wider under tension to assess when a jogger should rest?",
+ "profile": {
+  "lang": "en",
+  "query_type": "multihop",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "swiss research group",
+   "auxetic material",
+   "jogger",
+   "rest assessment"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1408,
+   "lang": "en",
+   "query_type": "multihop",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "swiss research group",
+    "auxetic material",
+    "jogger",
+    "rest assessment"
+   ],
+   "initial_mode": "graphrag"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1428,
+   "mode": "graphrag",
+   "query": "How did a Swiss research group exploit a material that gets wider under tension to assess when a jogger should rest?",
+   "n_chunks": 8,
+   "top_ids": [
+    "2d4c3aa68648074c57034e6aa4501b21099020af_fixed_0",
+    "2d4c3aa68648074c57034e6aa4501b21099020af_fixed_1",
+    "65023f96b0235fdcd04b614261d9865c3e149325_fixed_0",
+    "5e99b6bc567f1bd0e20064c64abf1325a506ee31_fixed_0",
+    "33aa172b5df320a2a517b716354b16cf89158c44_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1456,
+   "signals": {
+    "sufficiency": 0.4992,
+    "chunk_agreement": 0.7049,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1456,
+   "action": "generate",
+   "reason": "sufficiency 0.50 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 6815,
+   "draft_answer": "ETH Zurich researchers led by Professor Carlo Menon developed a textile sensor made of a special yarn that expands (gets wider) when pulled/stretched, generating an electrical signal without needing batteries or chips. The yarn consists of two fibres that form a capacitor holding an electric charge. When stitched into the thigh section of running leggings, it stretches and slackens with each stride, altering the gap between fibres and thus the capacitor's charge. These signals allow real-time prediction of a runner's exhaustion level, helping prevent fatigue-related injuries by indicating when the jogger should rest. The chunks don't specify the exact threshold or algorithm used to determine the rest point.",
+   "citations": [
+    "2d4c3aa68648074c57034e6aa4501b21099020af_fixed_0",
+    "2d4c3aa68648074c57034e6aa4501b21099020af_fixed_1"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 6815,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 2
+  },
+  {
+   "step": "verify",
+   "t_ms": 9426,
+   "grounded": true,
+   "grounding_score": 0.95,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft's claims about the yarn expanding under tension, forming a capacitor, being stitched into thigh section of leggings, generating signals without batteries/chips, and predicting exhaustion in real time are all supported by chunks 0 and 1. The acknowledgment that chunks don't specify the threshold is accurate.",
+   "signals": {
+    "sufficiency": 0.4992,
+    "chunk_agreement": 0.7049,
+    "grounding": 0.95,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.7797
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 9426,
+   "action": "answer",
+   "reason": "grounded (score 0.95) → answer",
+   "retries_left": 2
+  },
+  {
+   "step": "final",
+   "t_ms": 9426,
+   "action": "answer",
+   "answer": "ETH Zurich researchers led by Professor Carlo Menon developed a textile sensor made of a special yarn that expands (gets wider) when pulled/stretched, generating an electrical signal without needing batteries or chips. The yarn consists of two fibres that form a capacitor holding an electric charge. When stitched into the thigh section of running leggings, it stretches and slackens with each stride, altering the gap between fibres and thus the capacitor's charge. These signals allow real-time prediction of a runner's exhaustion level, helping prevent fatigue-related injuries by indicating when the jogger should rest. The chunks don't specify the exact threshold or algorithm used to determine the rest point.",
+   "citations": [
+    "2d4c3aa68648074c57034e6aa4501b21099020af_fixed_0",
+    "2d4c3aa68648074c57034e6aa4501b21099020af_fixed_1"
+   ],
+   "confidence": 0.7797,
+   "conflict_flag": false,
+   "mode_used": "graphrag",
+   "signals": {
+    "sufficiency": 0.4992,
+    "chunk_agreement": 0.7049,
+    "grounding": 0.95,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.7797
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "ETH Zurich researchers led by Professor Carlo Menon developed a textile sensor made of a special yarn that expands (gets wider) when pulled/stretched, generating an electrical signal without needing batteries or chips. The yarn consists of two fibres that form a capacitor holding an electric charge. When stitched into the thigh section of running leggings, it stretches and slackens with each stride, altering the gap between fibres and thus the capacitor's charge. These signals allow real-time prediction of a runner's exhaustion level, helping prevent fatigue-related injuries by indicating when the jogger should rest. The chunks don't specify the exact threshold or algorithm used to determine the rest point.",
+  "citations": [
+   "2d4c3aa68648074c57034e6aa4501b21099020af_fixed_0",
+   "2d4c3aa68648074c57034e6aa4501b21099020af_fixed_1"
+  ],
+  "confidence": 0.7797,
+  "conflict_flag": false,
+  "mode_used": "graphrag",
+  "signals": {
+   "sufficiency": 0.4992,
+   "chunk_agreement": 0.7049,
+   "grounding": 0.95,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.7797
+  }
+ }
+}

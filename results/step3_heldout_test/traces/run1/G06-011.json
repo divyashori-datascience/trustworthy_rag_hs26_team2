@@ -1,0 +1,144 @@
+{
+ "qid": "G06-011",
+ "query": "How many members does the new commission for good scientific practice at ETH Zurich have, and how are they selected?",
+ "profile": {
+  "lang": "en",
+  "query_type": "multihop",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth zurich",
+   "commission for good scientific practice",
+   "members",
+   "selection"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 749,
+   "lang": "en",
+   "query_type": "multihop",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth zurich",
+    "commission for good scientific practice",
+    "members",
+    "selection"
+   ],
+   "initial_mode": "graphrag"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 789,
+   "mode": "graphrag",
+   "query": "How many members does the new commission for good scientific practice at ETH Zurich have, and how are they selected?",
+   "n_chunks": 8,
+   "top_ids": [
+    "c2a0f54e64dc66d4b7be5556ac81ed893c0952a3_fixed_0",
+    "cf8d96d8ad72fa05a74b1e40bea2e718c5d9f105_fixed_1",
+    "f7f24fc4b9c131b32ea73051b0a7b1e8cdd9be36_fixed_0",
+    "606b9b05ea83230166cb5dc96fffcb8f0a200eaa_fixed_0",
+    "cf8d96d8ad72fa05a74b1e40bea2e718c5d9f105_fixed_2"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 816,
+   "signals": {
+    "sufficiency": 0.7806,
+    "chunk_agreement": 0.755,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 816,
+   "action": "generate",
+   "reason": "sufficiency 0.78 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 3870,
+   "draft_answer": "The new commission for good scientific practice at ETH Zurich has 16 members, with one member from each department. The evidence does not specify the detailed selection process beyond this representation.",
+   "citations": [
+    "c2a0f54e64dc66d4b7be5556ac81ed893c0952a3_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 3870,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 2
+  },
+  {
+   "step": "verify",
+   "t_ms": 6068,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft's claim of 16 members, one from each department, is directly supported by chunk c2a0f54e. The draft correctly notes the evidence lacks further selection details.",
+   "signals": {
+    "sufficiency": 0.7806,
+    "chunk_agreement": 0.755,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9122
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 6068,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 2
+  },
+  {
+   "step": "final",
+   "t_ms": 6068,
+   "action": "answer",
+   "answer": "The new commission for good scientific practice at ETH Zurich has 16 members, with one member from each department. The evidence does not specify the detailed selection process beyond this representation.",
+   "citations": [
+    "c2a0f54e64dc66d4b7be5556ac81ed893c0952a3_fixed_0"
+   ],
+   "confidence": 0.9122,
+   "conflict_flag": false,
+   "mode_used": "graphrag",
+   "signals": {
+    "sufficiency": 0.7806,
+    "chunk_agreement": 0.755,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9122
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "The new commission for good scientific practice at ETH Zurich has 16 members, with one member from each department. The evidence does not specify the detailed selection process beyond this representation.",
+  "citations": [
+   "c2a0f54e64dc66d4b7be5556ac81ed893c0952a3_fixed_0"
+  ],
+  "confidence": 0.9122,
+  "conflict_flag": false,
+  "mode_used": "graphrag",
+  "signals": {
+   "sufficiency": 0.7806,
+   "chunk_agreement": 0.755,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.9122
+  }
+ }
+}

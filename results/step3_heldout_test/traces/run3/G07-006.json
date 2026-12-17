@@ -1,0 +1,187 @@
+{
+ "qid": "G07-006",
+ "query": "How many spin-offs does ETH Zurich produce per year?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth zurich",
+   "spin-offs"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1186,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth zurich",
+    "spin-offs"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1228,
+   "mode": "bm25",
+   "query": "How many spin-offs does ETH Zurich produce per year?",
+   "n_chunks": 8,
+   "top_ids": [
+    "6e83ef5f648cfa19e291fc43ca453efac8496801_fixed_0",
+    "be31ed3681fd4ca120c0b76e6fe182b95fcea7ff_fixed_0",
+    "d18d4eaafa05879d8800cab0cbec3ba4b5e215f2_fixed_0",
+    "71799fa5c7efa23bec80b0c0367b38dedae7f52e_fixed_2",
+    "3249045281f3eefbc4070891875c4d864c8349b2_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1265,
+   "signals": {
+    "sufficiency": 0.385,
+    "chunk_agreement": 0.5389,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1265,
+   "action": "switch_mode_and_retrieve",
+   "reason": "sufficiency 0.39 < 0.40; mode 'bm25' tried; recovering with a new mode + rewrite",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 1887,
+   "rewritten_query": "ETH Zurich spin-off companies annual rate startup creation university commercialization",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 2593,
+   "mode": "voting",
+   "query": "ETH Zurich spin-off companies annual rate startup creation university commercialization",
+   "n_chunks": 8,
+   "top_ids": [
+    "03be73c7d06868ebe19d1fd227d8082b717f77af_fixed_3",
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_1",
+    "f7344911a425c45fde15e61b5baece68e996085b_fixed_0",
+    "5a806b668caec4cf851a5ab15a0459c429e3fe1b_fixed_0",
+    "7d4587a47a0afe8f596a80177143f7dce66db5bd_fixed_2"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 2620,
+   "signals": {
+    "sufficiency": 0.8258,
+    "chunk_agreement": 0.7202,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 2620,
+   "action": "generate",
+   "reason": "sufficiency 0.83 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 9358,
+   "draft_answer": "The chunks do not give a specific annual rate of ETH Zurich spin-off creation. They do indicate commercialization activity: six ETH spin-offs were in the top ten of the 'Top 100 Swiss Start-ups' ranking, and over ten million Swiss francs were invested in ETH spin-offs in the year referenced. ETH Transfer, established about 11 years before the article, serves as the contact point for ETH members founding companies, providing advice, networking, premises, infrastructure access, and coaching. The Pioneer Fellowships programme, launched in 2010, supports students turning research into market-ready products. Additional support structures include the Student Project House, Innovation & Entrepreneurship Lab, and the ETH AI Center's entrepreneurship programme (Talent Kick). The evidence does not cover a precise annual number of spin-offs created.",
+   "citations": [
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_1",
+    "f7344911a425c45fde15e61b5baece68e996085b_fixed_0",
+    "7d4587a47a0afe8f596a80177143f7dce66db5bd_fixed_2"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 9358,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 13407,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "All claims in the draft are directly supported by the evidence chunks, including the spin-off ranking, investment figure, ETH Transfer's role, Pioneer Fellowships, and other support structures. The draft correctly notes no precise annual spin-off creation rate is given.",
+   "signals": {
+    "sufficiency": 0.8258,
+    "chunk_agreement": 0.7202,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9303
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 13407,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 13407,
+   "action": "answer",
+   "answer": "The chunks do not give a specific annual rate of ETH Zurich spin-off creation. They do indicate commercialization activity: six ETH spin-offs were in the top ten of the 'Top 100 Swiss Start-ups' ranking, and over ten million Swiss francs were invested in ETH spin-offs in the year referenced. ETH Transfer, established about 11 years before the article, serves as the contact point for ETH members founding companies, providing advice, networking, premises, infrastructure access, and coaching. The Pioneer Fellowships programme, launched in 2010, supports students turning research into market-ready products. Additional support structures include the Student Project House, Innovation & Entrepreneurship Lab, and the ETH AI Center's entrepreneurship programme (Talent Kick). The evidence does not cover a precise annual number of spin-offs created.",
+   "citations": [
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_1",
+    "f7344911a425c45fde15e61b5baece68e996085b_fixed_0",
+    "7d4587a47a0afe8f596a80177143f7dce66db5bd_fixed_2"
+   ],
+   "confidence": 0.9303,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.8258,
+    "chunk_agreement": 0.7202,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9303
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "The chunks do not give a specific annual rate of ETH Zurich spin-off creation. They do indicate commercialization activity: six ETH spin-offs were in the top ten of the 'Top 100 Swiss Start-ups' ranking, and over ten million Swiss francs were invested in ETH spin-offs in the year referenced. ETH Transfer, established about 11 years before the article, serves as the contact point for ETH members founding companies, providing advice, networking, premises, infrastructure access, and coaching. The Pioneer Fellowships programme, launched in 2010, supports students turning research into market-ready products. Additional support structures include the Student Project House, Innovation & Entrepreneurship Lab, and the ETH AI Center's entrepreneurship programme (Talent Kick). The evidence does not cover a precise annual number of spin-offs created.",
+  "citations": [
+   "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_1",
+   "f7344911a425c45fde15e61b5baece68e996085b_fixed_0",
+   "7d4587a47a0afe8f596a80177143f7dce66db5bd_fixed_2"
+  ],
+  "confidence": 0.9303,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.8258,
+   "chunk_agreement": 0.7202,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.9303
+  }
+ }
+}

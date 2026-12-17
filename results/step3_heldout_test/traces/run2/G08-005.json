@@ -1,0 +1,96 @@
+{
+ "qid": "G08-005",
+ "query": "What is Professor Günther responsible for at ETH Zurich?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": true,
+  "ambiguity_reason": "Multiple professors with the surname Günther may work at ETH Zurich, making it unclear which person is being referenced.",
+  "entities": [
+   "günther",
+   "eth zurich",
+   "professor"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1696,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": true,
+   "ambiguity_reason": "Multiple professors with the surname Günther may work at ETH Zurich, making it unclear which person is being referenced.",
+   "entities": [
+    "günther",
+    "eth zurich",
+    "professor"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1730,
+   "mode": "bm25",
+   "query": "What is Professor Günther responsible for at ETH Zurich?",
+   "n_chunks": 8,
+   "top_ids": [
+    "7b5c6a81a97ef7e5e61f156e9c4d7f69e04e4e13_fixed_1",
+    "c4668ab3d2692c80d7cf0a761e3697da26745aca_fixed_0",
+    "747e3339e4b715411ddd16fddff19e304add730d_fixed_3",
+    "91f5cf534170b9365c6ff00ee2be77106a787ecb_fixed_1",
+    "c202bc813e4a50b398381476822361019bb1b02d_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1760,
+   "signals": {
+    "sufficiency": 0.642,
+    "chunk_agreement": 0.5903,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 1,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1760,
+   "action": "clarify",
+   "reason": "ambiguity flag set (Multiple professors with the surname Günther may work at ETH Zurich, making it unclear which person is being referenced.); evidence not strong (sufficiency 0.64 < 0.65) → clarify instead of answering",
+   "retries_left": 2
+  },
+  {
+   "step": "final",
+   "t_ms": 2311,
+   "action": "clarify",
+   "answer": null,
+   "clarifying_question": "Which Professor Günther are you referring to? (ETH Zurich has multiple professors with the surname Günther in different departments)",
+   "confidence": 0.0,
+   "mode_used": "bm25",
+   "signals": {
+    "sufficiency": 0.642,
+    "chunk_agreement": 0.5903,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 1,
+    "confidence": 0.0
+   }
+  }
+ ],
+ "final": {
+  "action": "clarify",
+  "answer": null,
+  "clarifying_question": "Which Professor Günther are you referring to? (ETH Zurich has multiple professors with the surname Günther in different departments)",
+  "confidence": 0.0,
+  "mode_used": "bm25",
+  "signals": {
+   "sufficiency": 0.642,
+   "chunk_agreement": 0.5903,
+   "grounding": 0.0,
+   "contradiction": 0.0,
+   "ambiguity": 1,
+   "confidence": 0.0
+  }
+ }
+}

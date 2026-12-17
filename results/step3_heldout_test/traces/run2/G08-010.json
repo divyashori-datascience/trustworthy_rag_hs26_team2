@@ -1,0 +1,202 @@
+{
+ "qid": "G08-010",
+ "query": "Who took over as ETH's conflict mediators for staff and students in April 2018?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth",
+   "conflict mediators",
+   "april 2018"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1462,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth",
+    "conflict mediators",
+    "april 2018"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1517,
+   "mode": "bm25",
+   "query": "Who took over as ETH's conflict mediators for staff and students in April 2018?",
+   "n_chunks": 8,
+   "top_ids": [
+    "2624ad5ddef4ceb5d800061b96ff04843c190bdc_fixed_0",
+    "27b61bd7531bc7cb3c90f46612803e9fa99a7b46_fixed_1",
+    "642ccc5f2a40d756b7bead1e39ed0f704fb01cbd_fixed_0",
+    "49ff2a5db097c711f11db3ad4bbe33794c09b2b8_fixed_0",
+    "d63bd3e607424bbd5a639a1d93e4ac718a7a7841_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1552,
+   "signals": {
+    "sufficiency": 0.5541,
+    "chunk_agreement": 0.6372,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1552,
+   "action": "generate",
+   "reason": "sufficiency 0.55 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 5403,
+   "draft_answer": "The chunks only indicate that Wilfred van Gunsteren completed his four-year term as ombudsman on 31 March 2018 and mention 'two prominent individuals' were involved, but the names of his successors are not provided in the evidence.",
+   "citations": [
+    "2624ad5ddef4ceb5d800061b96ff04843c190bdc_fixed_0"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 5403,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 5960,
+   "rewritten_query": "conflict mediation ombudsperson ombudsman ETH staff students April 2018 takeover",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 7901,
+   "mode": "voting",
+   "query": "conflict mediation ombudsperson ombudsman ETH staff students April 2018 takeover",
+   "n_chunks": 8,
+   "top_ids": [
+    "c789e88284babc5b58b1378b8deceb73c634d43f_fixed_0",
+    "92a3631236af11477e7f1deea6cd73ecc319c9ee_fixed_0",
+    "2624ad5ddef4ceb5d800061b96ff04843c190bdc_fixed_0",
+    "aa10bb283458f34dc3d342c47e9ceaff45b0f434_fixed_0",
+    "afdc13575972b93840ae5ad9cb374de679c46fa4_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 7916,
+   "signals": {
+    "sufficiency": 0.7596,
+    "chunk_agreement": 0.8412,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 7917,
+   "action": "generate",
+   "reason": "sufficiency 0.76 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 14029,
+   "draft_answer": "On 31 March 2018, Wilfred van Gunsteren, Professor Emeritus of Computer-Aided Chemistry at ETH, completed his four-year term as ombudsman. ETH President Lino Guzzella thanked him for his dedication in aiding ETH members during conflicts. He was succeeded (the ombudspersons trio being completed in April 2018) by new ombudspersons including Margrit Leuthold (responsible for strategic positioning of medical research at ETH Zurich) and Peter Frischknecht (long-serving department and study programme coordinator at D-USYS, retired June 2017), joining Gerhard Tröster. The ETH Ombudspersons' Office, founded in 1998, is the central contact point for all ETH members in conflicts and operates independently of the ETH administration.",
+   "citations": [
+    "c789e88284babc5b58b1378b8deceb73c634d43f_fixed_0",
+    "2624ad5ddef4ceb5d800061b96ff04843c190bdc_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 14029,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 17611,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "All claims in the draft—van Gunsteren's end of term on 31 March 2018, Guzzella's thanks, the new ombudspersons Leuthold and Frischknecht joining Tröster, and the 1998 founding of the independent Ombudspersons' Office—are directly supported by the evidence chunks.",
+   "signals": {
+    "sufficiency": 0.7596,
+    "chunk_agreement": 0.8412,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9038
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 17611,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 17611,
+   "action": "answer",
+   "answer": "On 31 March 2018, Wilfred van Gunsteren, Professor Emeritus of Computer-Aided Chemistry at ETH, completed his four-year term as ombudsman. ETH President Lino Guzzella thanked him for his dedication in aiding ETH members during conflicts. He was succeeded (the ombudspersons trio being completed in April 2018) by new ombudspersons including Margrit Leuthold (responsible for strategic positioning of medical research at ETH Zurich) and Peter Frischknecht (long-serving department and study programme coordinator at D-USYS, retired June 2017), joining Gerhard Tröster. The ETH Ombudspersons' Office, founded in 1998, is the central contact point for all ETH members in conflicts and operates independently of the ETH administration.",
+   "citations": [
+    "c789e88284babc5b58b1378b8deceb73c634d43f_fixed_0",
+    "2624ad5ddef4ceb5d800061b96ff04843c190bdc_fixed_0"
+   ],
+   "confidence": 0.9038,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.7596,
+    "chunk_agreement": 0.8412,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9038
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "On 31 March 2018, Wilfred van Gunsteren, Professor Emeritus of Computer-Aided Chemistry at ETH, completed his four-year term as ombudsman. ETH President Lino Guzzella thanked him for his dedication in aiding ETH members during conflicts. He was succeeded (the ombudspersons trio being completed in April 2018) by new ombudspersons including Margrit Leuthold (responsible for strategic positioning of medical research at ETH Zurich) and Peter Frischknecht (long-serving department and study programme coordinator at D-USYS, retired June 2017), joining Gerhard Tröster. The ETH Ombudspersons' Office, founded in 1998, is the central contact point for all ETH members in conflicts and operates independently of the ETH administration.",
+  "citations": [
+   "c789e88284babc5b58b1378b8deceb73c634d43f_fixed_0",
+   "2624ad5ddef4ceb5d800061b96ff04843c190bdc_fixed_0"
+  ],
+  "confidence": 0.9038,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.7596,
+   "chunk_agreement": 0.8412,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.9038
+  }
+ }
+}

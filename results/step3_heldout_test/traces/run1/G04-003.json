@@ -1,0 +1,145 @@
+{
+ "qid": "G04-003",
+ "query": "Which invention won ETH Zurich's Spark Award in 2018, and who developed it?",
+ "profile": {
+  "lang": "en",
+  "query_type": "multihop",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth zurich",
+   "spark award",
+   "2018"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1291,
+   "lang": "en",
+   "query_type": "multihop",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth zurich",
+    "spark award",
+    "2018"
+   ],
+   "initial_mode": "graphrag"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1424,
+   "mode": "graphrag",
+   "query": "Which invention won ETH Zurich's Spark Award in 2018, and who developed it?",
+   "n_chunks": 8,
+   "top_ids": [
+    "5af26abf7f00278516785eacf68a79c60e771b1f_fixed_0",
+    "51e0aa2adcc9d40be48979f3ea21b2f03a18e8b4_fixed_0",
+    "f3a43e5af7420050a268094bcb2b23ff2c7db818_fixed_0",
+    "7ce99b3f8b225d79cecbfb92a1504d7b8480b7c0_fixed_0",
+    "f77383570aced2acba06534df434f8f00e698603_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1452,
+   "signals": {
+    "sufficiency": 0.8717,
+    "chunk_agreement": 0.8055,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1452,
+   "action": "generate",
+   "reason": "sufficiency 0.87 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 5179,
+   "draft_answer": "The 2018 Spark Award was won by a new biochemical process/invention developed by a multidisciplinary team of bioinformaticians, micro- and molecular biologists, and doctors from ETH Zurich and the University Hospital Zurich, who founded the spin-off PharmaBiome to bring it to market. The chunks do not name the individual inventors.",
+   "citations": [
+    "51e0aa2adcc9d40be48979f3ea21b2f03a18e8b4_fixed_0",
+    "f3a43e5af7420050a268094bcb2b23ff2c7db818_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 5179,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 2
+  },
+  {
+   "step": "verify",
+   "t_ms": 9744,
+   "grounded": true,
+   "grounding_score": 0.9,
+   "contradiction_score": 0.1,
+   "unsupported_claims": [],
+   "reason": "The draft's claims about the 2018 Spark Award being for a new biochemical process developed by a multidisciplinary team from ETH and University Hospital Zurich, who founded PharmaBiome, are directly supported by the chunks. The chunks also do not name individual inventors, consistent with the draft's statement.",
+   "signals": {
+    "sufficiency": 0.8717,
+    "chunk_agreement": 0.8055,
+    "grounding": 0.9,
+    "contradiction": 0.1,
+    "ambiguity": 0,
+    "confidence": 0.8887
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 9744,
+   "action": "answer",
+   "reason": "grounded (score 0.90) → answer",
+   "retries_left": 2
+  },
+  {
+   "step": "final",
+   "t_ms": 9744,
+   "action": "answer",
+   "answer": "The 2018 Spark Award was won by a new biochemical process/invention developed by a multidisciplinary team of bioinformaticians, micro- and molecular biologists, and doctors from ETH Zurich and the University Hospital Zurich, who founded the spin-off PharmaBiome to bring it to market. The chunks do not name the individual inventors.",
+   "citations": [
+    "51e0aa2adcc9d40be48979f3ea21b2f03a18e8b4_fixed_0",
+    "f3a43e5af7420050a268094bcb2b23ff2c7db818_fixed_0"
+   ],
+   "confidence": 0.8887,
+   "conflict_flag": false,
+   "mode_used": "graphrag",
+   "signals": {
+    "sufficiency": 0.8717,
+    "chunk_agreement": 0.8055,
+    "grounding": 0.9,
+    "contradiction": 0.1,
+    "ambiguity": 0,
+    "confidence": 0.8887
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "The 2018 Spark Award was won by a new biochemical process/invention developed by a multidisciplinary team of bioinformaticians, micro- and molecular biologists, and doctors from ETH Zurich and the University Hospital Zurich, who founded the spin-off PharmaBiome to bring it to market. The chunks do not name the individual inventors.",
+  "citations": [
+   "51e0aa2adcc9d40be48979f3ea21b2f03a18e8b4_fixed_0",
+   "f3a43e5af7420050a268094bcb2b23ff2c7db818_fixed_0"
+  ],
+  "confidence": 0.8887,
+  "conflict_flag": false,
+  "mode_used": "graphrag",
+  "signals": {
+   "sufficiency": 0.8717,
+   "chunk_agreement": 0.8055,
+   "grounding": 0.9,
+   "contradiction": 0.1,
+   "ambiguity": 0,
+   "confidence": 0.8887
+  }
+ }
+}

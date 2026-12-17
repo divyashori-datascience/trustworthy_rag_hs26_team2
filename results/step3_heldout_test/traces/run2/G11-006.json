@@ -1,0 +1,197 @@
+{
+ "qid": "G11-006",
+ "query": "Why was Didier Queloz awarded the 2019 Nobel Prize in Chemistry?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "didier queloz",
+   "nobel prize in chemistry",
+   "2019"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1176,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "didier queloz",
+    "nobel prize in chemistry",
+    "2019"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1214,
+   "mode": "bm25",
+   "query": "Why was Didier Queloz awarded the 2019 Nobel Prize in Chemistry?",
+   "n_chunks": 8,
+   "top_ids": [
+    "f7b8abd5b1603fe6556e56e89b7773a61e378b2d_fixed_0",
+    "0530436b888c739d896de4bb52ff52ba015fbc59_fixed_2",
+    "2685b4529c67f1c76dbf2939d14ea461c6854e1c_fixed_0",
+    "0530436b888c739d896de4bb52ff52ba015fbc59_fixed_1",
+    "b11856d71673169252df0b516e5dcea430ea22e9_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1243,
+   "signals": {
+    "sufficiency": 0.4993,
+    "chunk_agreement": 0.5777,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1243,
+   "action": "generate",
+   "reason": "sufficiency 0.50 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 2874,
+   "draft_answer": "The provided chunks do not contain information about why Didier Queloz was awarded the 2019 Nobel Prize in Chemistry.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 2874,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 3273,
+   "rewritten_query": "Didier Queloz Nobel Prize Physics 2019 exoplanet discovery detection",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 3777,
+   "mode": "voting",
+   "query": "Didier Queloz Nobel Prize Physics 2019 exoplanet discovery detection",
+   "n_chunks": 8,
+   "top_ids": [
+    "c992cdc421d3ad62bafef4c9da2caa44921c43d1_fixed_0",
+    "ef463f958a710c5feef5b0f5dd607d5ed7fad758_fixed_1",
+    "ef463f958a710c5feef5b0f5dd607d5ed7fad758_fixed_0",
+    "ef463f958a710c5feef5b0f5dd607d5ed7fad758_fixed_2",
+    "b87f045fcc8f3bd544e4ec9996396d338bb3dc44_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 3802,
+   "signals": {
+    "sufficiency": 0.7397,
+    "chunk_agreement": 0.7775,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 3802,
+   "action": "generate",
+   "reason": "sufficiency 0.74 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 9312,
+   "draft_answer": "Didier Queloz, together with his doctoral advisor Michel Mayor, discovered the first exoplanet orbiting a solar-type star in 1995 at the University of Geneva. The two Swiss astronomers were awarded the 2019 Nobel Prize in Physics for this groundbreaking discovery. Queloz has since participated in the detection of numerous other planets and increasingly focuses his research on searching for potentially habitable planets. He holds a chair at the University of Geneva and has been a professor at the University of Cambridge's Cavendish Laboratory since 2013. The chunks do not provide specific details about the detection method used.",
+   "citations": [
+    "b87f045fcc8f3bd544e4ec9996396d338bb3dc44_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 9312,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 13660,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "All claims in the draft are directly supported by chunk b87f045fcc8f3bd544e4ec9996396d338bb3dc44_fixed_0, and the draft correctly notes that detection method details are not provided.",
+   "signals": {
+    "sufficiency": 0.7397,
+    "chunk_agreement": 0.7775,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8959
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 13660,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 13660,
+   "action": "answer",
+   "answer": "Didier Queloz, together with his doctoral advisor Michel Mayor, discovered the first exoplanet orbiting a solar-type star in 1995 at the University of Geneva. The two Swiss astronomers were awarded the 2019 Nobel Prize in Physics for this groundbreaking discovery. Queloz has since participated in the detection of numerous other planets and increasingly focuses his research on searching for potentially habitable planets. He holds a chair at the University of Geneva and has been a professor at the University of Cambridge's Cavendish Laboratory since 2013. The chunks do not provide specific details about the detection method used.",
+   "citations": [
+    "b87f045fcc8f3bd544e4ec9996396d338bb3dc44_fixed_0"
+   ],
+   "confidence": 0.8959,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.7397,
+    "chunk_agreement": 0.7775,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8959
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "Didier Queloz, together with his doctoral advisor Michel Mayor, discovered the first exoplanet orbiting a solar-type star in 1995 at the University of Geneva. The two Swiss astronomers were awarded the 2019 Nobel Prize in Physics for this groundbreaking discovery. Queloz has since participated in the detection of numerous other planets and increasingly focuses his research on searching for potentially habitable planets. He holds a chair at the University of Geneva and has been a professor at the University of Cambridge's Cavendish Laboratory since 2013. The chunks do not provide specific details about the detection method used.",
+  "citations": [
+   "b87f045fcc8f3bd544e4ec9996396d338bb3dc44_fixed_0"
+  ],
+  "confidence": 0.8959,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.7397,
+   "chunk_agreement": 0.7775,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.8959
+  }
+ }
+}

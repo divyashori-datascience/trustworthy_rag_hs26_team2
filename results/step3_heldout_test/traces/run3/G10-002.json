@@ -1,0 +1,207 @@
+{
+ "qid": "G10-002",
+ "query": "Which ETH professor was responsible for the Swiss contribution to NASA's InSight Mars mission?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "ETH",
+   "NASA",
+   "InSight",
+   "Mars mission",
+   "Swiss contribution"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 695,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "ETH",
+    "NASA",
+    "InSight",
+    "Mars mission",
+    "Swiss contribution"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 748,
+   "mode": "bm25",
+   "query": "Which ETH professor was responsible for the Swiss contribution to NASA's InSight Mars mission?",
+   "n_chunks": 8,
+   "top_ids": [
+    "b7471c1deec222c6c0529cfaf9285b9c075c5096_fixed_0",
+    "6d3d151e1c4de30db8f6d37c4a136e9799c770fa_fixed_7",
+    "731f7aa08b550dc467d692a8ed92d8bcca108eff_fixed_0",
+    "b0b32a4db004b32a72500d328ed562be03e63684_fixed_2",
+    "212c7e570c295cdc83e98c6af76684e48d979746_fixed_5"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 784,
+   "signals": {
+    "sufficiency": 0.4971,
+    "chunk_agreement": 0.5878,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 784,
+   "action": "generate",
+   "reason": "sufficiency 0.50 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 2069,
+   "draft_answer": "The provided chunks do not mention NASA's InSight Mars mission or the ETH professor responsible for the Swiss contribution to it.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 2069,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 2648,
+   "rewritten_query": "ETH professor Swiss contribution NASA InSight Mars lander mission Insight seismic instrument SEIS Insight",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 3306,
+   "mode": "voting",
+   "query": "ETH professor Swiss contribution NASA InSight Mars lander mission Insight seismic instrument SEIS Insight",
+   "n_chunks": 8,
+   "top_ids": [
+    "eabf733798084feb10ea2be00bbee9a82221f18b_fixed_0",
+    "b20694164fd05b873e66907f31bb9e4ce2f49f01_fixed_1",
+    "413ea541927f5ad91d7ac0ef5bd83a73847d0f17_fixed_0",
+    "e492c4a336e2171e03f7a9084bee3e28bb9e7766_fixed_2",
+    "b20694164fd05b873e66907f31bb9e4ce2f49f01_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 3331,
+   "signals": {
+    "sufficiency": 0.8267,
+    "chunk_agreement": 0.8246,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 3331,
+   "action": "generate",
+   "reason": "sufficiency 0.83 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 9176,
+   "draft_answer": "ETH Zurich's contribution to NASA's InSight Mars mission was led by Prof. Domenico Giardini, head of the Mars team at ETH Zurich. His group, through the Aerospace Electronics and Instruments Laboratory at ETH, delivered the highly sensitive electronics for the SEIS (Seismic Experiment for Interior Structure) seismometer. ETH also contributed project management and, together with seismologists from the Swiss Seismological Service, designed and ran the daily operations of the Marsquake Service, which analyzed and characterized data from SEIS. The SEIS instrument itself was provided by France's CNES. Swiss involvement in the mission dated back to 1997.",
+   "citations": [
+    "413ea541927f5ad91d7ac0ef5bd83a73847d0f17_fixed_0",
+    "b20694164fd05b873e66907f31bb9e4ce2f49f01_fixed_0",
+    "b20694164fd05b873e66907f31bb9e4ce2f49f01_fixed_1"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 9176,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 12456,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "All claims in the draft—Giardini leading the ETH Mars team, the Aerospace Electronics and Instruments Laboratory delivering SEIS electronics, project management, the Marsquake Service with the Swiss Seismological Service, CNES providing SEIS, and Swiss involvement since 1997—are directly supported by the evidence chunks.",
+   "signals": {
+    "sufficiency": 0.8267,
+    "chunk_agreement": 0.8246,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9307
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 12456,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 12456,
+   "action": "answer",
+   "answer": "ETH Zurich's contribution to NASA's InSight Mars mission was led by Prof. Domenico Giardini, head of the Mars team at ETH Zurich. His group, through the Aerospace Electronics and Instruments Laboratory at ETH, delivered the highly sensitive electronics for the SEIS (Seismic Experiment for Interior Structure) seismometer. ETH also contributed project management and, together with seismologists from the Swiss Seismological Service, designed and ran the daily operations of the Marsquake Service, which analyzed and characterized data from SEIS. The SEIS instrument itself was provided by France's CNES. Swiss involvement in the mission dated back to 1997.",
+   "citations": [
+    "413ea541927f5ad91d7ac0ef5bd83a73847d0f17_fixed_0",
+    "b20694164fd05b873e66907f31bb9e4ce2f49f01_fixed_0",
+    "b20694164fd05b873e66907f31bb9e4ce2f49f01_fixed_1"
+   ],
+   "confidence": 0.9307,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.8267,
+    "chunk_agreement": 0.8246,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9307
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "ETH Zurich's contribution to NASA's InSight Mars mission was led by Prof. Domenico Giardini, head of the Mars team at ETH Zurich. His group, through the Aerospace Electronics and Instruments Laboratory at ETH, delivered the highly sensitive electronics for the SEIS (Seismic Experiment for Interior Structure) seismometer. ETH also contributed project management and, together with seismologists from the Swiss Seismological Service, designed and ran the daily operations of the Marsquake Service, which analyzed and characterized data from SEIS. The SEIS instrument itself was provided by France's CNES. Swiss involvement in the mission dated back to 1997.",
+  "citations": [
+   "413ea541927f5ad91d7ac0ef5bd83a73847d0f17_fixed_0",
+   "b20694164fd05b873e66907f31bb9e4ce2f49f01_fixed_0",
+   "b20694164fd05b873e66907f31bb9e4ce2f49f01_fixed_1"
+  ],
+  "confidence": 0.9307,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.8267,
+   "chunk_agreement": 0.8246,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.9307
+  }
+ }
+}

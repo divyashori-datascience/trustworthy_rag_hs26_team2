@@ -1,0 +1,201 @@
+{
+ "qid": "G04-002",
+ "query": "How much did the knitted formwork of the KnitCandela shell in Mexico City weigh, and how much concrete did it carry?",
+ "profile": {
+  "lang": "en",
+  "query_type": "multihop",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "knitcandela",
+   "knitted formwork",
+   "mexico city",
+   "shell",
+   "concrete"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1427,
+   "lang": "en",
+   "query_type": "multihop",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "knitcandela",
+    "knitted formwork",
+    "mexico city",
+    "shell",
+    "concrete"
+   ],
+   "initial_mode": "graphrag"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1439,
+   "mode": "graphrag",
+   "query": "How much did the knitted formwork of the KnitCandela shell in Mexico City weigh, and how much concrete did it carry?",
+   "n_chunks": 8,
+   "top_ids": [
+    "7b9120fc0b2972732e06d343e1528527ac2ffb56_fixed_2",
+    "780baac64c6adee2c9fbd6e1418eb86fef0b3ad0_fixed_4",
+    "7b9120fc0b2972732e06d343e1528527ac2ffb56_fixed_0",
+    "7b9120fc0b2972732e06d343e1528527ac2ffb56_fixed_1",
+    "da432afa3013f765e33f21b2fa5b064dbc43d32b_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1466,
+   "signals": {
+    "sufficiency": 0.529,
+    "chunk_agreement": 0.7235,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1466,
+   "action": "generate",
+   "reason": "sufficiency 0.53 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 3051,
+   "draft_answer": "The provided chunks do not contain any information about the KnitCandela shell in Mexico City, its knitted formwork weight, or the amount of concrete it carried.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 3051,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 3459,
+   "rewritten_query": "knitted fabric formwork KnitCandela pavilion Mexico City weight concrete load capacity",
+   "old_mode": "graphrag",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 3868,
+   "mode": "voting",
+   "query": "knitted fabric formwork KnitCandela pavilion Mexico City weight concrete load capacity",
+   "n_chunks": 8,
+   "top_ids": [
+    "c2215c8e4432327810f2221009daa41a4e997d90_fixed_0",
+    "fd3d2995707d8c4951e4097ae9c222d14f42638c_fixed_1",
+    "fd3d2995707d8c4951e4097ae9c222d14f42638c_fixed_0",
+    "6f21c854caac4601aef9f399a7f3b09798788f75_fixed_0",
+    "b0bef242843ba1656c6589d11d2ae639ed2543e9_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 3886,
+   "signals": {
+    "sufficiency": 0.5838,
+    "chunk_agreement": 0.6712,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 3886,
+   "action": "generate",
+   "reason": "sufficiency 0.58 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 9630,
+   "draft_answer": "The KnitCandela-related technology (developed at ETH Zurich) used a knitted formwork weighing 55 kilograms to support 5 tonnes (5,000 kg) of concrete. The knitted shuttering was produced in 36 hours by an industrial knitting machine as a double-layered 3D textile made of four long strips, with the lower layer forming the visible patterned ceiling and the upper layer containing cable sleeves and pockets for balloons that create hollow spaces to save material and weight. The chunks do not specifically mention the Mexico City location of the KnitCandela pavilion.",
+   "citations": [
+    "c2215c8e4432327810f2221009daa41a4e997d90_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 9630,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 14802,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "All factual claims in the draft (55 kg formwork, 5 tonnes concrete, 36 hours knitting, double-layered 3D textile of four strips, lower layer patterned ceiling, upper layer with cable sleeves and balloon pockets for hollow spaces) are directly supported by chunk c2215c8e. The draft also correctly notes that Mexico City is not mentioned in the chunks.",
+   "signals": {
+    "sufficiency": 0.5838,
+    "chunk_agreement": 0.6712,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8335
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 14802,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 14802,
+   "action": "answer",
+   "answer": "The KnitCandela-related technology (developed at ETH Zurich) used a knitted formwork weighing 55 kilograms to support 5 tonnes (5,000 kg) of concrete. The knitted shuttering was produced in 36 hours by an industrial knitting machine as a double-layered 3D textile made of four long strips, with the lower layer forming the visible patterned ceiling and the upper layer containing cable sleeves and pockets for balloons that create hollow spaces to save material and weight. The chunks do not specifically mention the Mexico City location of the KnitCandela pavilion.",
+   "citations": [
+    "c2215c8e4432327810f2221009daa41a4e997d90_fixed_0"
+   ],
+   "confidence": 0.8335,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.5838,
+    "chunk_agreement": 0.6712,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8335
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "The KnitCandela-related technology (developed at ETH Zurich) used a knitted formwork weighing 55 kilograms to support 5 tonnes (5,000 kg) of concrete. The knitted shuttering was produced in 36 hours by an industrial knitting machine as a double-layered 3D textile made of four long strips, with the lower layer forming the visible patterned ceiling and the upper layer containing cable sleeves and pockets for balloons that create hollow spaces to save material and weight. The chunks do not specifically mention the Mexico City location of the KnitCandela pavilion.",
+  "citations": [
+   "c2215c8e4432327810f2221009daa41a4e997d90_fixed_0"
+  ],
+  "confidence": 0.8335,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.5838,
+   "chunk_agreement": 0.6712,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.8335
+  }
+ }
+}

@@ -1,0 +1,199 @@
+{
+ "qid": "G10-004",
+ "query": "Which Nobel Prize-winning physicist joined ETH Zurich as a professor in 2021?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "nobel prize",
+   "physicist",
+   "eth zurich",
+   "2021"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1276,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "nobel prize",
+    "physicist",
+    "eth zurich",
+    "2021"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1330,
+   "mode": "bm25",
+   "query": "Which Nobel Prize-winning physicist joined ETH Zurich as a professor in 2021?",
+   "n_chunks": 8,
+   "top_ids": [
+    "92c21d1117d84f8a92392e382d54c03ad49cddf1_fixed_0",
+    "2a4078003823dfdc04ce008248994daa15490c4b_fixed_0",
+    "a99fd7fc6a142200bb540c0ffcb14e85ae4e952f_fixed_0",
+    "459980eff9a2088f6ccf7c918ffa8d91e04783c4_fixed_0",
+    "24e0520ef0fd609aa6599ba3e5ad9d4b115c9a95_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1364,
+   "signals": {
+    "sufficiency": 0.6776,
+    "chunk_agreement": 0.5874,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1364,
+   "action": "generate",
+   "reason": "sufficiency 0.68 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 2480,
+   "draft_answer": "The provided chunks do not identify a Nobel Prize-winning physicist who joined ETH Zurich as a professor in 2021.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 2480,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 2920,
+   "rewritten_query": "Which Nobel Prize-winning physicist professor appointment ETH Zurich 2021",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 3335,
+   "mode": "voting",
+   "query": "Which Nobel Prize-winning physicist professor appointment ETH Zurich 2021",
+   "n_chunks": 8,
+   "top_ids": [
+    "8a46d4438c5cf6f50d06b031ffc1dfc6da72ce8f_fixed_3",
+    "92c21d1117d84f8a92392e382d54c03ad49cddf1_fixed_0",
+    "145c2b58f73f22de50cfc1a138371683c2ba8fad_fixed_2",
+    "0a276447fe04147c612eb7f7349406207d04a6d0_fixed_0",
+    "212c7e570c295cdc83e98c6af76684e48d979746_fixed_5"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 3359,
+   "signals": {
+    "sufficiency": 0.8452,
+    "chunk_agreement": 0.7494,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 3359,
+   "action": "generate",
+   "reason": "sufficiency 0.85 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 5302,
+   "draft_answer": "Didier Queloz, who received the Nobel Prize for Physics in 2019, was appointed as a professor at ETH Zurich (announced among nine professors appointed). He focuses on exoplanet discovery and the search for potentially inhabitable planets.",
+   "citations": [
+    "145c2b58f73f22de50cfc1a138371683c2ba8fad_fixed_2"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 5302,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 7860,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft's claims about Didier Queloz receiving the 2019 Nobel Prize in Physics, being appointed as professor at ETH Zurich among nine professors, and his focus on exoplanet discovery and potentially inhabitable planets are all directly supported by chunk 145c2b58.",
+   "signals": {
+    "sufficiency": 0.8452,
+    "chunk_agreement": 0.7494,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9381
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 7860,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 7860,
+   "action": "answer",
+   "answer": "Didier Queloz, who received the Nobel Prize for Physics in 2019, was appointed as a professor at ETH Zurich (announced among nine professors appointed). He focuses on exoplanet discovery and the search for potentially inhabitable planets.",
+   "citations": [
+    "145c2b58f73f22de50cfc1a138371683c2ba8fad_fixed_2"
+   ],
+   "confidence": 0.9381,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.8452,
+    "chunk_agreement": 0.7494,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9381
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "Didier Queloz, who received the Nobel Prize for Physics in 2019, was appointed as a professor at ETH Zurich (announced among nine professors appointed). He focuses on exoplanet discovery and the search for potentially inhabitable planets.",
+  "citations": [
+   "145c2b58f73f22de50cfc1a138371683c2ba8fad_fixed_2"
+  ],
+  "confidence": 0.9381,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.8452,
+   "chunk_agreement": 0.7494,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.9381
+  }
+ }
+}

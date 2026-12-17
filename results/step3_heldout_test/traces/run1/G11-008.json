@@ -1,0 +1,144 @@
+{
+ "qid": "G11-008",
+ "query": "According to the tuition fee increase announced in 2017, how much were ETH Zurich's annual tuition fees to amount to from the autumn semester 2020/21, and when had the fees last been adjusted before that?",
+ "profile": {
+  "lang": "en",
+  "query_type": "multihop",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth zurich",
+   "tuition fees",
+   "2017",
+   "2020/21"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1295,
+   "lang": "en",
+   "query_type": "multihop",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth zurich",
+    "tuition fees",
+    "2017",
+    "2020/21"
+   ],
+   "initial_mode": "graphrag"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1325,
+   "mode": "graphrag",
+   "query": "According to the tuition fee increase announced in 2017, how much were ETH Zurich's annual tuition fees to amount to from the autumn semester 2020/21, and when had the fees last been adjusted before that?",
+   "n_chunks": 8,
+   "top_ids": [
+    "6df21a1874bb1595e8a7fd89e814e68611c05125_fixed_0",
+    "5a806b668caec4cf851a5ab15a0459c429e3fe1b_fixed_0",
+    "0f7148418e5ea89f8314d70b3f71fda2dd2fe932_fixed_2",
+    "887bb902a6c20d19858cc7c7348aca6db6094d58_fixed_0",
+    "b62aff32c44023e4d7d5d305ed680069e8093bb4_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1348,
+   "signals": {
+    "sufficiency": 0.7802,
+    "chunk_agreement": 0.7463,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1348,
+   "action": "generate",
+   "reason": "sufficiency 0.78 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 4765,
+   "draft_answer": "The evidence states that the 2017 tuition fee adjustment was the first in 13 years, i.e. since 2004. However, the chunks do not specify the exact annual tuition fee amount that would apply from the autumn semester 2020/21.",
+   "citations": [
+    "6df21a1874bb1595e8a7fd89e814e68611c05125_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 4765,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 2
+  },
+  {
+   "step": "verify",
+   "t_ms": 7013,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft only claims the adjustment was the first in 13 years since 2004, which is directly supported by chunk 1, and correctly notes that the specific fee amount for 2020/21 is not in the evidence.",
+   "signals": {
+    "sufficiency": 0.7802,
+    "chunk_agreement": 0.7463,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9121
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 7013,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 2
+  },
+  {
+   "step": "final",
+   "t_ms": 7013,
+   "action": "answer",
+   "answer": "The evidence states that the 2017 tuition fee adjustment was the first in 13 years, i.e. since 2004. However, the chunks do not specify the exact annual tuition fee amount that would apply from the autumn semester 2020/21.",
+   "citations": [
+    "6df21a1874bb1595e8a7fd89e814e68611c05125_fixed_0"
+   ],
+   "confidence": 0.9121,
+   "conflict_flag": false,
+   "mode_used": "graphrag",
+   "signals": {
+    "sufficiency": 0.7802,
+    "chunk_agreement": 0.7463,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9121
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "The evidence states that the 2017 tuition fee adjustment was the first in 13 years, i.e. since 2004. However, the chunks do not specify the exact annual tuition fee amount that would apply from the autumn semester 2020/21.",
+  "citations": [
+   "6df21a1874bb1595e8a7fd89e814e68611c05125_fixed_0"
+  ],
+  "confidence": 0.9121,
+  "conflict_flag": false,
+  "mode_used": "graphrag",
+  "signals": {
+   "sufficiency": 0.7802,
+   "chunk_agreement": 0.7463,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.9121
+  }
+ }
+}

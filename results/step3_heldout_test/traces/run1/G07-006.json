@@ -1,0 +1,193 @@
+{
+ "qid": "G07-006",
+ "query": "How many spin-offs does ETH Zurich produce per year?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth zurich",
+   "spin-offs"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1256,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth zurich",
+    "spin-offs"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1691,
+   "mode": "bm25",
+   "query": "How many spin-offs does ETH Zurich produce per year?",
+   "n_chunks": 8,
+   "top_ids": [
+    "6e83ef5f648cfa19e291fc43ca453efac8496801_fixed_0",
+    "be31ed3681fd4ca120c0b76e6fe182b95fcea7ff_fixed_0",
+    "d18d4eaafa05879d8800cab0cbec3ba4b5e215f2_fixed_0",
+    "71799fa5c7efa23bec80b0c0367b38dedae7f52e_fixed_2",
+    "3249045281f3eefbc4070891875c4d864c8349b2_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1727,
+   "signals": {
+    "sufficiency": 0.385,
+    "chunk_agreement": 0.5389,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1727,
+   "action": "switch_mode_and_retrieve",
+   "reason": "sufficiency 0.39 < 0.40; mode 'bm25' tried; recovering with a new mode + rewrite",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 2339,
+   "rewritten_query": "ETH Zurich spin-off companies annual production rate university startups entrepreneurship",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 3009,
+   "mode": "voting",
+   "query": "ETH Zurich spin-off companies annual production rate university startups entrepreneurship",
+   "n_chunks": 8,
+   "top_ids": [
+    "7d4587a47a0afe8f596a80177143f7dce66db5bd_fixed_2",
+    "f798612e8e0874390565e360f8282a5d25bd3789_fixed_0",
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_1",
+    "f7344911a425c45fde15e61b5baece68e996085b_fixed_0",
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 3037,
+   "signals": {
+    "sufficiency": 0.8519,
+    "chunk_agreement": 0.8048,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 3037,
+   "action": "generate",
+   "reason": "sufficiency 0.85 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 12298,
+   "draft_answer": "The evidence indicates that ETH Zurich actively fosters entrepreneurship and spin-off creation. In 2012, 22 new spin-offs were founded, with over a third in information and communication technology, and others in mechanical engineering, services/consulting, electrical engineering, nanotechnology, biotechnology, pharmaceuticals, and medical devices. Six ETH Zurich spin-offs were ranked in the top ten of the \"Top 100 Swiss Start-ups,\" and over ten million Swiss francs were invested in ETH spin-offs that year. ETH supports entrepreneurship through ETH transfer (the contact point for spin-offs), the Pioneer Fellowships (launched in 2010), the Student Project House, the Innovation & Entrepreneurship Lab, Talent Kick, and a partnership with UBS to promote innovation. The evidence does not provide a general annual production rate of spin-offs beyond the 2012 figure of 22.",
+   "citations": [
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_0",
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_1",
+    "f7344911a425c45fde15e61b5baece68e996085b_fixed_0",
+    "7d4587a47a0afe8f596a80177143f7dce66db5bd_fixed_2",
+    "f798612e8e0874390565e360f8282a5d25bd3789_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 12298,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 15078,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "All claims in the draft are supported by the evidence chunks, including the 2012 figure of 22 spin-offs, the sector breakdown, the top 10 ranking, the 10 million francs investment, and the various support programs mentioned.",
+   "signals": {
+    "sufficiency": 0.8519,
+    "chunk_agreement": 0.8048,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9408
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 15078,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 15078,
+   "action": "answer",
+   "answer": "The evidence indicates that ETH Zurich actively fosters entrepreneurship and spin-off creation. In 2012, 22 new spin-offs were founded, with over a third in information and communication technology, and others in mechanical engineering, services/consulting, electrical engineering, nanotechnology, biotechnology, pharmaceuticals, and medical devices. Six ETH Zurich spin-offs were ranked in the top ten of the \"Top 100 Swiss Start-ups,\" and over ten million Swiss francs were invested in ETH spin-offs that year. ETH supports entrepreneurship through ETH transfer (the contact point for spin-offs), the Pioneer Fellowships (launched in 2010), the Student Project House, the Innovation & Entrepreneurship Lab, Talent Kick, and a partnership with UBS to promote innovation. The evidence does not provide a general annual production rate of spin-offs beyond the 2012 figure of 22.",
+   "citations": [
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_0",
+    "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_1",
+    "f7344911a425c45fde15e61b5baece68e996085b_fixed_0",
+    "7d4587a47a0afe8f596a80177143f7dce66db5bd_fixed_2",
+    "f798612e8e0874390565e360f8282a5d25bd3789_fixed_0"
+   ],
+   "confidence": 0.9408,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.8519,
+    "chunk_agreement": 0.8048,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9408
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "The evidence indicates that ETH Zurich actively fosters entrepreneurship and spin-off creation. In 2012, 22 new spin-offs were founded, with over a third in information and communication technology, and others in mechanical engineering, services/consulting, electrical engineering, nanotechnology, biotechnology, pharmaceuticals, and medical devices. Six ETH Zurich spin-offs were ranked in the top ten of the \"Top 100 Swiss Start-ups,\" and over ten million Swiss francs were invested in ETH spin-offs that year. ETH supports entrepreneurship through ETH transfer (the contact point for spin-offs), the Pioneer Fellowships (launched in 2010), the Student Project House, the Innovation & Entrepreneurship Lab, Talent Kick, and a partnership with UBS to promote innovation. The evidence does not provide a general annual production rate of spin-offs beyond the 2012 figure of 22.",
+  "citations": [
+   "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_0",
+   "a8ba827c47dc7f38700c0c1b787bd1d1b0281096_fixed_1",
+   "f7344911a425c45fde15e61b5baece68e996085b_fixed_0",
+   "7d4587a47a0afe8f596a80177143f7dce66db5bd_fixed_2",
+   "f798612e8e0874390565e360f8282a5d25bd3789_fixed_0"
+  ],
+  "confidence": 0.9408,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.8519,
+   "chunk_agreement": 0.8048,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.9408
+  }
+ }
+}

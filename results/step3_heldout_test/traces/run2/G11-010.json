@@ -1,0 +1,263 @@
+{
+ "qid": "G11-010",
+ "query": "Welches neue Center soll Didier Queloz an der ETH als designated director aufbauen, und how many departments sind beteiligt?",
+ "profile": {
+  "lang": "de",
+  "query_type": "multihop",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "didier queloz",
+   "eth zurich",
+   "center",
+   "designated director"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1330,
+   "lang": "de",
+   "query_type": "multihop",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "didier queloz",
+    "eth zurich",
+    "center",
+    "designated director"
+   ],
+   "initial_mode": "graphrag"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1344,
+   "mode": "graphrag",
+   "query": "Welches neue Center soll Didier Queloz an der ETH als designated director aufbauen, und how many departments sind beteiligt?",
+   "n_chunks": 8,
+   "top_ids": [
+    "6f52558af9e6ddbb55bf4a3b51a5f78b479323e8_fixed_1",
+    "cd96de51db47f74f8dc0230a4efb24d1f8b214cb_fixed_2",
+    "9583376a7d5459197ba06739a3739d52af91adfb_fixed_1",
+    "93564faa2e085f66fefcbfd712852586db865cde_fixed_0",
+    "47f707c9a3a07d8e977e7737f2ff4ac3d0d4c824_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1373,
+   "signals": {
+    "sufficiency": 0.5261,
+    "chunk_agreement": 0.7592,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1373,
+   "action": "generate",
+   "reason": "sufficiency 0.53 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 3947,
+   "draft_answer": "Die bereitgestellten Evidenz-Chunks enthalten keine Informationen zu Didier Queloz oder einem von ihm als designated director aufzubauenden Center an der ETH.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 3947,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 4478,
+   "rewritten_query": "Didier Queloz director center ETH Zurich building establishing founding departments involved",
+   "old_mode": "graphrag",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 4978,
+   "mode": "voting",
+   "query": "Didier Queloz director center ETH Zurich building establishing founding departments involved",
+   "n_chunks": 8,
+   "top_ids": [
+    "b11856d71673169252df0b516e5dcea430ea22e9_fixed_1",
+    "404ddf5a025166647069160ce6fd2f1776d6f73b_fixed_1",
+    "fe974c8e3962883630d1ef68fdf19f3c83bae1b4_fixed_1",
+    "f7f24fc4b9c131b32ea73051b0a7b1e8cdd9be36_fixed_1",
+    "00daf781272df2fe9f500569579c7401060c2fc5_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 4996,
+   "signals": {
+    "sufficiency": 0.6351,
+    "chunk_agreement": 0.7137,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 4996,
+   "action": "generate",
+   "reason": "sufficiency 0.64 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 8748,
+   "draft_answer": "The provided chunks do not mention Didier Queloz or a center he directs at ETH Zurich. Therefore, no information is available in the evidence about the building, founding, or departments involved in such a center.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 8748,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 1
+  },
+  {
+   "step": "recover",
+   "t_ms": 9217,
+   "rewritten_query": "new center Didier Queloz ETH director departments involved exoplanet research institute",
+   "old_mode": "voting",
+   "new_mode": "confidence",
+   "retries_left": 0
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 9855,
+   "mode": "confidence",
+   "query": "new center Didier Queloz ETH director departments involved exoplanet research institute",
+   "n_chunks": 8,
+   "top_ids": [
+    "b87f045fcc8f3bd544e4ec9996396d338bb3dc44_fixed_0",
+    "fe974c8e3962883630d1ef68fdf19f3c83bae1b4_fixed_0",
+    "c992cdc421d3ad62bafef4c9da2caa44921c43d1_fixed_0",
+    "ef463f958a710c5feef5b0f5dd607d5ed7fad758_fixed_0",
+    "e46cdeea118906d3cc47cbb66cda16bc776f7e5e_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 9875,
+   "signals": {
+    "sufficiency": 0.665,
+    "chunk_agreement": 0.6965,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 9875,
+   "action": "generate",
+   "reason": "sufficiency 0.67 ≥ 0.40 → generate",
+   "retries_left": 0
+  },
+  {
+   "step": "generate",
+   "t_ms": 17335,
+   "draft_answer": "The evidence does not directly describe a new center headed by Didier Queloz as director, nor does it list the departments involved. What the chunks do show: Queloz (Nobel laureate 2019, Geneva/Cambridge) works on exoplanets and potentially habitable planets. At ETH Zurich, exoplanet research is carried out at the Institute for Particle Physics and Astrophysics, including the Exoplanets and Habitability group led by Prof. Sascha Quanz, which leads the international LIFE initiative. The Department of Earth and Planetary Sciences (D-EAPS, formerly D-ERDW) is also connected to planetary research. The chunks do not confirm Queloz as director of a specific new ETH center or enumerate all involved departments.",
+   "citations": [
+    "b87f045fcc8f3bd544e4ec9996396d338bb3dc44_fixed_0",
+    "c992cdc421d3ad62bafef4c9da2caa44921c43d1_fixed_0",
+    "ef463f958a710c5feef5b0f5dd607d5ed7fad758_fixed_0",
+    "e46cdeea118906d3cc47cbb66cda16bc776f7e5e_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 17335,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 0
+  },
+  {
+   "step": "verify",
+   "t_ms": 20157,
+   "grounded": true,
+   "grounding_score": 0.9,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft's claims about Queloz's background, Quanz leading the Exoplanets and Habitability group, the LIFE initiative, and the D-EAPS/D-ERDW naming are all supported by the chunks. The draft appropriately notes that the evidence does not confirm Queloz as director of a new ETH center.",
+   "signals": {
+    "sufficiency": 0.665,
+    "chunk_agreement": 0.6965,
+    "grounding": 0.9,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.826
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 20157,
+   "action": "answer",
+   "reason": "grounded (score 0.90) → answer",
+   "retries_left": 0
+  },
+  {
+   "step": "final",
+   "t_ms": 20157,
+   "action": "answer",
+   "answer": "The evidence does not directly describe a new center headed by Didier Queloz as director, nor does it list the departments involved. What the chunks do show: Queloz (Nobel laureate 2019, Geneva/Cambridge) works on exoplanets and potentially habitable planets. At ETH Zurich, exoplanet research is carried out at the Institute for Particle Physics and Astrophysics, including the Exoplanets and Habitability group led by Prof. Sascha Quanz, which leads the international LIFE initiative. The Department of Earth and Planetary Sciences (D-EAPS, formerly D-ERDW) is also connected to planetary research. The chunks do not confirm Queloz as director of a specific new ETH center or enumerate all involved departments.",
+   "citations": [
+    "b87f045fcc8f3bd544e4ec9996396d338bb3dc44_fixed_0",
+    "c992cdc421d3ad62bafef4c9da2caa44921c43d1_fixed_0",
+    "ef463f958a710c5feef5b0f5dd607d5ed7fad758_fixed_0",
+    "e46cdeea118906d3cc47cbb66cda16bc776f7e5e_fixed_0"
+   ],
+   "confidence": 0.826,
+   "conflict_flag": false,
+   "mode_used": "confidence",
+   "signals": {
+    "sufficiency": 0.665,
+    "chunk_agreement": 0.6965,
+    "grounding": 0.9,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.826
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "The evidence does not directly describe a new center headed by Didier Queloz as director, nor does it list the departments involved. What the chunks do show: Queloz (Nobel laureate 2019, Geneva/Cambridge) works on exoplanets and potentially habitable planets. At ETH Zurich, exoplanet research is carried out at the Institute for Particle Physics and Astrophysics, including the Exoplanets and Habitability group led by Prof. Sascha Quanz, which leads the international LIFE initiative. The Department of Earth and Planetary Sciences (D-EAPS, formerly D-ERDW) is also connected to planetary research. The chunks do not confirm Queloz as director of a specific new ETH center or enumerate all involved departments.",
+  "citations": [
+   "b87f045fcc8f3bd544e4ec9996396d338bb3dc44_fixed_0",
+   "c992cdc421d3ad62bafef4c9da2caa44921c43d1_fixed_0",
+   "ef463f958a710c5feef5b0f5dd607d5ed7fad758_fixed_0",
+   "e46cdeea118906d3cc47cbb66cda16bc776f7e5e_fixed_0"
+  ],
+  "confidence": 0.826,
+  "conflict_flag": false,
+  "mode_used": "confidence",
+  "signals": {
+   "sufficiency": 0.665,
+   "chunk_agreement": 0.6965,
+   "grounding": 0.9,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.826
+  }
+ }
+}

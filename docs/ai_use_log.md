@@ -26,3 +26,5 @@ Replace every `<tool>` with the real tool name and version. Each person adds the
 | Nov | Hanieh | Claude (Anthropic, Claude.ai) | LaTeX formatting assistance | Results checked and peer-reviewed |
 | Nov–Dec | Hanieh | Claude (Anthropic, Claude.ai) | Code review assistance | Manually verified against source code |
 | Dec | Hanieh | Claude (Anthropic, Claude.ai), Canva | Presentation formatting and wording assistance | Content and results manually verified |
+| Nov–Dec | Faranak | OpenAI ChatGPT (GPT-6) | Understanding the judge-check task, evaluation criteria, Google Sheets/GitHub workflow, and report review | Checked the instructions and file entries manually; made my final evaluation judgments independently |
+| | Hanieh | | | |

@@ -1,0 +1,183 @@
+{
+ "qid": "G05-007",
+ "query": "wich protien familly controls membraneles organels in cells acording to eth biochemists?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "protein family",
+   "membrane-less organelles",
+   "eth biochemists"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 692,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "protein family",
+    "membrane-less organelles",
+    "eth biochemists"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 735,
+   "mode": "bm25",
+   "query": "wich protien familly controls membraneles organels in cells acording to eth biochemists?",
+   "n_chunks": 8,
+   "top_ids": [
+    "fe974c8e3962883630d1ef68fdf19f3c83bae1b4_fixed_0",
+    "ab8e0ae9d585b01356892bd51a171dae17c1d5d0_fixed_1",
+    "e020869e213502cef055029d9b1839c6b5710f77_fixed_0",
+    "bb3916f955752f109a5c9dbe321e6c604c5df15c_fixed_4",
+    "b6c32117655cc6293aeb4cf4591e2e5134b08dc7_fixed_2"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 764,
+   "signals": {
+    "sufficiency": 0.389,
+    "chunk_agreement": 0.6104,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 764,
+   "action": "switch_mode_and_retrieve",
+   "reason": "sufficiency 0.39 < 0.40; mode 'bm25' tried; recovering with a new mode + rewrite",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 1199,
+   "rewritten_query": "protein family membrane organelles dynamics control organization ETH Zurich biochemistry",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1670,
+   "mode": "voting",
+   "query": "protein family membrane organelles dynamics control organization ETH Zurich biochemistry",
+   "n_chunks": 8,
+   "top_ids": [
+    "00b9f35d5a5e486826046ad2a027848eb4f2d680_fixed_0",
+    "fa376043edcaa4ef7534f4beead7b304148bf4ae_fixed_1",
+    "747e3339e4b715411ddd16fddff19e304add730d_fixed_2",
+    "dd1dffaf508021096e3c9346432c3fe838313641_fixed_1",
+    "00b9f35d5a5e486826046ad2a027848eb4f2d680_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1689,
+   "signals": {
+    "sufficiency": 0.4823,
+    "chunk_agreement": 0.6769,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1689,
+   "action": "generate",
+   "reason": "sufficiency 0.48 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 6068,
+   "draft_answer": "The evidence points to research at ETH Zurich on the DEAD-box ATPase protein family, which controls the dynamics and organization of membraneless organelles. According to biochemist Weis's group, these organelles can otherwise transform into sticky, defunct aggregates linked to neurodegenerative diseases; DEAD-box ATPases help keep the organelles in a fluid state, thereby preventing dangerous aggregation. The chunks do not provide further detail on the molecular mechanism or on membrane-bound (as opposed to membraneless) organelles.",
+   "citations": [
+    "dd1dffaf508021096e3c9346432c3fe838313641_fixed_1"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 6068,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 8636,
+   "grounded": true,
+   "grounding_score": 0.95,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft's claims about DEAD-box ATPases, membraneless organelles, aggregation linked to neurodegenerative diseases, and Weis's group are all supported by chunk dd1dffaf. The caveat about missing mechanistic detail is accurate.",
+   "signals": {
+    "sufficiency": 0.4823,
+    "chunk_agreement": 0.6769,
+    "grounding": 0.95,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.7729
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 8636,
+   "action": "answer",
+   "reason": "grounded (score 0.95) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 8636,
+   "action": "answer",
+   "answer": "The evidence points to research at ETH Zurich on the DEAD-box ATPase protein family, which controls the dynamics and organization of membraneless organelles. According to biochemist Weis's group, these organelles can otherwise transform into sticky, defunct aggregates linked to neurodegenerative diseases; DEAD-box ATPases help keep the organelles in a fluid state, thereby preventing dangerous aggregation. The chunks do not provide further detail on the molecular mechanism or on membrane-bound (as opposed to membraneless) organelles.",
+   "citations": [
+    "dd1dffaf508021096e3c9346432c3fe838313641_fixed_1"
+   ],
+   "confidence": 0.7729,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.4823,
+    "chunk_agreement": 0.6769,
+    "grounding": 0.95,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.7729
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "The evidence points to research at ETH Zurich on the DEAD-box ATPase protein family, which controls the dynamics and organization of membraneless organelles. According to biochemist Weis's group, these organelles can otherwise transform into sticky, defunct aggregates linked to neurodegenerative diseases; DEAD-box ATPases help keep the organelles in a fluid state, thereby preventing dangerous aggregation. The chunks do not provide further detail on the molecular mechanism or on membrane-bound (as opposed to membraneless) organelles.",
+  "citations": [
+   "dd1dffaf508021096e3c9346432c3fe838313641_fixed_1"
+  ],
+  "confidence": 0.7729,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.4823,
+   "chunk_agreement": 0.6769,
+   "grounding": 0.95,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.7729
+  }
+ }
+}

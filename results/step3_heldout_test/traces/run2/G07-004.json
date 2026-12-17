@@ -1,0 +1,233 @@
+{
+ "qid": "G07-004",
+ "query": "Wie hiess die Rakete, mit der ein ETH-Studierendenteam 2019 am Spaceport America Cup den zweiten Platz in seiner Kategorie erreichte?",
+ "profile": {
+  "lang": "de",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth",
+   "spaceport america cup",
+   "2019",
+   "rakete"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1246,
+   "lang": "de",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth",
+    "spaceport america cup",
+    "2019",
+    "rakete"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1319,
+   "mode": "bm25",
+   "query": "Wie hiess die Rakete, mit der ein ETH-Studierendenteam 2019 am Spaceport America Cup den zweiten Platz in seiner Kategorie erreichte?",
+   "n_chunks": 8,
+   "top_ids": [
+    "ffb562a6e8c78d44f923543a8be33b213f232dd9_fixed_1",
+    "e1b5049ab53945e9fd905aefaf7d2f65b41e2cc0_fixed_3",
+    "ffb562a6e8c78d44f923543a8be33b213f232dd9_fixed_0",
+    "5cf7cf1daeb47d71080360bb79df28fda4891fe8_fixed_0",
+    "9bc432249601b61882334b67ff18f91752eff0bd_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1349,
+   "signals": {
+    "sufficiency": 0.5757,
+    "chunk_agreement": 0.6011,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1349,
+   "action": "generate",
+   "reason": "sufficiency 0.58 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 4634,
+   "draft_answer": "Die bereitgestellten Belege erwähnen zwar die Teilnahme eines ETH-Teams (ARIS) am Spaceport America Cup und die Anforderungen an die Rakete, nennen jedoch keinen Namen der Rakete, mit der 2019 der zweite Platz in der Kategorie erreicht wurde.",
+   "citations": [
+    "ffb562a6e8c78d44f923543a8be33b213f232dd9_fixed_0",
+    "ffb562a6e8c78d44f923543a8be33b213f232dd9_fixed_1"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 4634,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 5079,
+   "rewritten_query": "ETH student team rocket Spaceport America Cup 2019 second place category competition",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 5673,
+   "mode": "voting",
+   "query": "ETH student team rocket Spaceport America Cup 2019 second place category competition",
+   "n_chunks": 8,
+   "top_ids": [
+    "ffb562a6e8c78d44f923543a8be33b213f232dd9_fixed_1",
+    "ffb562a6e8c78d44f923543a8be33b213f232dd9_fixed_0",
+    "9bc432249601b61882334b67ff18f91752eff0bd_fixed_0",
+    "81d79e753f9a5a59100a858fdf352df415ed7122_fixed_0",
+    "a54e3c793854faafd91670b8105b1db5f0a1bfee_fixed_3"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 5700,
+   "signals": {
+    "sufficiency": 0.7067,
+    "chunk_agreement": 0.6546,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 5700,
+   "action": "generate",
+   "reason": "sufficiency 0.71 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 9935,
+   "draft_answer": "The provided chunks do not clearly state that an ETH rocket team (ARIS) won second place at the Spaceport America Cup 2019. The chunks describe ARIS participating in the Spaceport America Cup with rockets required to reach 10,000 feet, but do not mention their placement. The second-place finish mentioned is for the Swissloop team at the Hyperloop competition (not Spaceport America Cup), where they came second behind TU Munich.",
+   "citations": [
+    "ffb562a6e8c78d44f923543a8be33b213f232dd9_fixed_0",
+    "ffb562a6e8c78d44f923543a8be33b213f232dd9_fixed_1",
+    "9bc432249601b61882334b67ff18f91752eff0bd_fixed_0",
+    "a54e3c793854faafd91670b8105b1db5f0a1bfee_fixed_3"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 9935,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 1
+  },
+  {
+   "step": "recover",
+   "t_ms": 10879,
+   "rewritten_query": "Wie hiess die Rakete, mit der ein ETH-Studierendenteam 2019 am Spaceport America Cup oder Student Launch Competition den zweiten Platz in seiner Kategorie erreichte? Spaceport America New Mexico Raketenentwicklung ETH Zurich student rocket competition second place 2019",
+   "old_mode": "voting",
+   "new_mode": "graphrag",
+   "retries_left": 0
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 10902,
+   "mode": "graphrag",
+   "query": "Wie hiess die Rakete, mit der ein ETH-Studierendenteam 2019 am Spaceport America Cup oder Student Launch Competition den zweiten Platz in seiner Kategorie erreichte? Spaceport America New Mexico Raketenentwicklung ETH Zurich student rocket competition second place 2019",
+   "n_chunks": 8,
+   "top_ids": [
+    "ffb562a6e8c78d44f923543a8be33b213f232dd9_fixed_1",
+    "735117701d04a1b096686084c643b680365cd254_fixed_0",
+    "dc442f25a14f4ad7e1043d6e2e34bfeca7474188_fixed_0",
+    "a54e3c793854faafd91670b8105b1db5f0a1bfee_fixed_3",
+    "817c61a2f595ab8575cc4e69891891a8f94b1349_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 10926,
+   "signals": {
+    "sufficiency": 0.7235,
+    "chunk_agreement": 0.7079,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 10926,
+   "action": "generate",
+   "reason": "sufficiency 0.72 ≥ 0.40 → generate",
+   "retries_left": 0
+  },
+  {
+   "step": "generate",
+   "t_ms": 15571,
+   "draft_answer": "Die bereitgestellten Textausschnitte erwähnen zwar, dass ein ETH-Studierendenteam 2019 am Spaceport America Cup in New Mexico teilgenommen hat, nennen aber nicht den Namen der Rakete. Der Name der Rakete geht aus den vorliegenden Chunks nicht hervor.",
+   "citations": [
+    "ffb562a6e8c78d44f923543a8be33b213f232dd9_fixed_1",
+    "a54e3c793854faafd91670b8105b1db5f0a1bfee_fixed_3"
+   ],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 15571,
+   "action": "abstain",
+   "reason": "generator found no supporting evidence → abstain",
+   "retries_left": 0
+  },
+  {
+   "step": "final",
+   "t_ms": 15571,
+   "action": "abstain",
+   "answer": null,
+   "abstain_reason": "generator found no supporting evidence → abstain",
+   "confidence": 0.0,
+   "mode_used": "graphrag",
+   "signals": {
+    "sufficiency": 0.7235,
+    "chunk_agreement": 0.7079,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  }
+ ],
+ "final": {
+  "action": "abstain",
+  "answer": null,
+  "abstain_reason": "generator found no supporting evidence → abstain",
+  "confidence": 0.0,
+  "mode_used": "graphrag",
+  "signals": {
+   "sufficiency": 0.7235,
+   "chunk_agreement": 0.7079,
+   "grounding": 0.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.0
+  }
+ }
+}

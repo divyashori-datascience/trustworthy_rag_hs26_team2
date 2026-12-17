@@ -1,0 +1,199 @@
+{
+ "qid": "G10-002",
+ "query": "Which ETH professor was responsible for the Swiss contribution to NASA's InSight Mars mission?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth professor",
+   "swiss",
+   "nasa insight",
+   "mars mission"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1543,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth professor",
+    "swiss",
+    "nasa insight",
+    "mars mission"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 2027,
+   "mode": "bm25",
+   "query": "Which ETH professor was responsible for the Swiss contribution to NASA's InSight Mars mission?",
+   "n_chunks": 8,
+   "top_ids": [
+    "b7471c1deec222c6c0529cfaf9285b9c075c5096_fixed_0",
+    "6d3d151e1c4de30db8f6d37c4a136e9799c770fa_fixed_7",
+    "731f7aa08b550dc467d692a8ed92d8bcca108eff_fixed_0",
+    "b0b32a4db004b32a72500d328ed562be03e63684_fixed_2",
+    "212c7e570c295cdc83e98c6af76684e48d979746_fixed_5"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 2048,
+   "signals": {
+    "sufficiency": 0.5121,
+    "chunk_agreement": 0.5878,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 2049,
+   "action": "generate",
+   "reason": "sufficiency 0.51 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 3575,
+   "draft_answer": "The provided chunks do not contain information about the Swiss contribution to NASA's InSight Mars mission or which ETH professor was responsible for it.",
+   "citations": [],
+   "evidence_found": false
+  },
+  {
+   "step": "decide",
+   "t_ms": 3575,
+   "action": "switch_mode_and_retrieve",
+   "reason": "generator reports evidence does not contain the answer; recovering",
+   "retries_left": 2
+  },
+  {
+   "step": "recover",
+   "t_ms": 4099,
+   "rewritten_query": "Which ETH Zurich professor led the Swiss contribution to NASA InSight Mars lander mission instruments",
+   "old_mode": "bm25",
+   "new_mode": "voting",
+   "retries_left": 1
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 4630,
+   "mode": "voting",
+   "query": "Which ETH Zurich professor led the Swiss contribution to NASA InSight Mars lander mission instruments",
+   "n_chunks": 8,
+   "top_ids": [
+    "b20694164fd05b873e66907f31bb9e4ce2f49f01_fixed_0",
+    "b20694164fd05b873e66907f31bb9e4ce2f49f01_fixed_1",
+    "fe974c8e3962883630d1ef68fdf19f3c83bae1b4_fixed_0",
+    "c093743e378b9e7b873242ace1767e729362a45a_fixed_2",
+    "fe974c8e3962883630d1ef68fdf19f3c83bae1b4_fixed_1"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 4650,
+   "signals": {
+    "sufficiency": 0.7614,
+    "chunk_agreement": 0.7224,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 4650,
+   "action": "generate",
+   "reason": "sufficiency 0.76 ≥ 0.40 → generate",
+   "retries_left": 1
+  },
+  {
+   "step": "generate",
+   "t_ms": 7352,
+   "draft_answer": "Prof. Domenico Giardini, head of the Mars team at ETH Zurich, led the Swiss contribution to the NASA InSight Mars lander mission, which included the seismometer electronics, project management, and the design and daily operation of the Marsquake Service.",
+   "citations": [
+    "b20694164fd05b873e66907f31bb9e4ce2f49f01_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 7352,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 1
+  },
+  {
+   "step": "verify",
+   "t_ms": 9362,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "All claims in the draft are directly supported by chunk b20694164fd05b873e66907f31bb9e4ce2f49f01_fixed_0, which identifies Prof. Domenico Giardini as head of the Mars team at ETH Zurich and lists the Swiss contributions.",
+   "signals": {
+    "sufficiency": 0.7614,
+    "chunk_agreement": 0.7224,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9046
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 9362,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 1
+  },
+  {
+   "step": "final",
+   "t_ms": 9362,
+   "action": "answer",
+   "answer": "Prof. Domenico Giardini, head of the Mars team at ETH Zurich, led the Swiss contribution to the NASA InSight Mars lander mission, which included the seismometer electronics, project management, and the design and daily operation of the Marsquake Service.",
+   "citations": [
+    "b20694164fd05b873e66907f31bb9e4ce2f49f01_fixed_0"
+   ],
+   "confidence": 0.9046,
+   "conflict_flag": false,
+   "mode_used": "voting",
+   "signals": {
+    "sufficiency": 0.7614,
+    "chunk_agreement": 0.7224,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.9046
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "Prof. Domenico Giardini, head of the Mars team at ETH Zurich, led the Swiss contribution to the NASA InSight Mars lander mission, which included the seismometer electronics, project management, and the design and daily operation of the Marsquake Service.",
+  "citations": [
+   "b20694164fd05b873e66907f31bb9e4ce2f49f01_fixed_0"
+  ],
+  "confidence": 0.9046,
+  "conflict_flag": false,
+  "mode_used": "voting",
+  "signals": {
+   "sufficiency": 0.7614,
+   "chunk_agreement": 0.7224,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.9046
+  }
+ }
+}

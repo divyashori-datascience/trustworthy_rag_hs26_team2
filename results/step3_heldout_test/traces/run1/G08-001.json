@@ -1,0 +1,144 @@
+{
+ "qid": "G08-001",
+ "query": "By how much will ETH Zurich's tuition fees rise from autumn 2019, and what will they amount to per year from the autumn semester 2020/21?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth zurich",
+   "tuition fees",
+   "2019",
+   "2020"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1517,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth zurich",
+    "tuition fees",
+    "2019",
+    "2020"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 2146,
+   "mode": "bm25",
+   "query": "By how much will ETH Zurich's tuition fees rise from autumn 2019, and what will they amount to per year from the autumn semester 2020/21?",
+   "n_chunks": 8,
+   "top_ids": [
+    "6df21a1874bb1595e8a7fd89e814e68611c05125_fixed_0",
+    "063834deff4e2d2c8a06d14095ceb2d9ea4ffd81_fixed_3",
+    "5c110e285624a4a58aa9382d4d12f52a5669b81b_fixed_1",
+    "ad92c3d83762e70b384f73be520742d69e7c1eff_fixed_0",
+    "8adacd9ad5e2ee98d5e97dfe98c7b2587a0694ba_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 2167,
+   "signals": {
+    "sufficiency": 0.6633,
+    "chunk_agreement": 0.5402,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 2167,
+   "action": "generate",
+   "reason": "sufficiency 0.66 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 6819,
+   "draft_answer": "According to the chunks, ETH Zurich's tuition fees will be increased (the first adjustment since 2004), but the specific amount of the rise and the exact per-year fee from autumn semester 2020/21 are not stated in the provided evidence. The chunks only note that after the increase, ETH's fees will be roughly comparable to the universities of Basel or Lucerne, slightly higher than the University of Zurich for Swiss students, and significantly lower than USI Lugano and the University of St. Gallen.",
+   "citations": [
+    "6df21a1874bb1595e8a7fd89e814e68611c05125_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 6819,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 2
+  },
+  {
+   "step": "verify",
+   "t_ms": 9697,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft correctly acknowledges that the specific amount of the increase and the per-year fee from autumn 2020/21 are not stated in the evidence, and the comparisons it makes to other universities are directly supported by chunk 6df21a18.",
+   "signals": {
+    "sufficiency": 0.6633,
+    "chunk_agreement": 0.5402,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8653
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 9697,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 2
+  },
+  {
+   "step": "final",
+   "t_ms": 9698,
+   "action": "answer",
+   "answer": "According to the chunks, ETH Zurich's tuition fees will be increased (the first adjustment since 2004), but the specific amount of the rise and the exact per-year fee from autumn semester 2020/21 are not stated in the provided evidence. The chunks only note that after the increase, ETH's fees will be roughly comparable to the universities of Basel or Lucerne, slightly higher than the University of Zurich for Swiss students, and significantly lower than USI Lugano and the University of St. Gallen.",
+   "citations": [
+    "6df21a1874bb1595e8a7fd89e814e68611c05125_fixed_0"
+   ],
+   "confidence": 0.8653,
+   "conflict_flag": false,
+   "mode_used": "bm25",
+   "signals": {
+    "sufficiency": 0.6633,
+    "chunk_agreement": 0.5402,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8653
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "According to the chunks, ETH Zurich's tuition fees will be increased (the first adjustment since 2004), but the specific amount of the rise and the exact per-year fee from autumn semester 2020/21 are not stated in the provided evidence. The chunks only note that after the increase, ETH's fees will be roughly comparable to the universities of Basel or Lucerne, slightly higher than the University of Zurich for Swiss students, and significantly lower than USI Lugano and the University of St. Gallen.",
+  "citations": [
+   "6df21a1874bb1595e8a7fd89e814e68611c05125_fixed_0"
+  ],
+  "confidence": 0.8653,
+  "conflict_flag": false,
+  "mode_used": "bm25",
+  "signals": {
+   "sufficiency": 0.6633,
+   "chunk_agreement": 0.5402,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.8653
+  }
+ }
+}

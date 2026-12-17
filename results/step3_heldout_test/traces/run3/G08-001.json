@@ -1,0 +1,144 @@
+{
+ "qid": "G08-001",
+ "query": "By how much will ETH Zurich's tuition fees rise from autumn 2019, and what will they amount to per year from the autumn semester 2020/21?",
+ "profile": {
+  "lang": "en",
+  "query_type": "entity",
+  "ambiguity_flag": false,
+  "ambiguity_reason": null,
+  "entities": [
+   "eth zurich",
+   "tuition fees",
+   "autumn 2019",
+   "autumn 2020/21"
+  ]
+ },
+ "timeline": [
+  {
+   "step": "profile",
+   "t_ms": 1480,
+   "lang": "en",
+   "query_type": "entity",
+   "ambiguity_flag": false,
+   "ambiguity_reason": null,
+   "entities": [
+    "eth zurich",
+    "tuition fees",
+    "autumn 2019",
+    "autumn 2020/21"
+   ],
+   "initial_mode": "bm25"
+  },
+  {
+   "step": "retrieve",
+   "t_ms": 1552,
+   "mode": "bm25",
+   "query": "By how much will ETH Zurich's tuition fees rise from autumn 2019, and what will they amount to per year from the autumn semester 2020/21?",
+   "n_chunks": 8,
+   "top_ids": [
+    "6df21a1874bb1595e8a7fd89e814e68611c05125_fixed_0",
+    "063834deff4e2d2c8a06d14095ceb2d9ea4ffd81_fixed_3",
+    "5c110e285624a4a58aa9382d4d12f52a5669b81b_fixed_1",
+    "ad92c3d83762e70b384f73be520742d69e7c1eff_fixed_0",
+    "8adacd9ad5e2ee98d5e97dfe98c7b2587a0694ba_fixed_0"
+   ]
+  },
+  {
+   "step": "analyze",
+   "t_ms": 1582,
+   "signals": {
+    "sufficiency": 0.5883,
+    "chunk_agreement": 0.5402,
+    "grounding": 0.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.0
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 1582,
+   "action": "generate",
+   "reason": "sufficiency 0.59 ≥ 0.40 → generate",
+   "retries_left": 2
+  },
+  {
+   "step": "generate",
+   "t_ms": 5422,
+   "draft_answer": "According to the chunk, ETH Zurich's tuition fees will be increased (the first adjustment since 2004), bringing them roughly in line with the universities of Basel or Lucerne. However, the provided evidence does not state the specific amount of the increase nor the exact annual tuition fee that will apply from the autumn semester 2020/21.",
+   "citations": [
+    "6df21a1874bb1595e8a7fd89e814e68611c05125_fixed_0"
+   ],
+   "evidence_found": true
+  },
+  {
+   "step": "decide",
+   "t_ms": 5422,
+   "action": "verify",
+   "reason": "draft produced → verify groundedness",
+   "retries_left": 2
+  },
+  {
+   "step": "verify",
+   "t_ms": 8670,
+   "grounded": true,
+   "grounding_score": 1.0,
+   "contradiction_score": 0.0,
+   "unsupported_claims": [],
+   "reason": "The draft accurately reflects that the evidence mentions the tuition fee increase being the first since 2004 and roughly aligning with Basel/Lucerne, and correctly notes the evidence lacks specific figures for the increase and the 2020/21 annual amount.",
+   "signals": {
+    "sufficiency": 0.5883,
+    "chunk_agreement": 0.5402,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8353
+   }
+  },
+  {
+   "step": "decide",
+   "t_ms": 8670,
+   "action": "answer",
+   "reason": "grounded (score 1.00) → answer",
+   "retries_left": 2
+  },
+  {
+   "step": "final",
+   "t_ms": 8670,
+   "action": "answer",
+   "answer": "According to the chunk, ETH Zurich's tuition fees will be increased (the first adjustment since 2004), bringing them roughly in line with the universities of Basel or Lucerne. However, the provided evidence does not state the specific amount of the increase nor the exact annual tuition fee that will apply from the autumn semester 2020/21.",
+   "citations": [
+    "6df21a1874bb1595e8a7fd89e814e68611c05125_fixed_0"
+   ],
+   "confidence": 0.8353,
+   "conflict_flag": false,
+   "mode_used": "bm25",
+   "signals": {
+    "sufficiency": 0.5883,
+    "chunk_agreement": 0.5402,
+    "grounding": 1.0,
+    "contradiction": 0.0,
+    "ambiguity": 0,
+    "confidence": 0.8353
+   }
+  }
+ ],
+ "final": {
+  "action": "answer",
+  "answer": "According to the chunk, ETH Zurich's tuition fees will be increased (the first adjustment since 2004), bringing them roughly in line with the universities of Basel or Lucerne. However, the provided evidence does not state the specific amount of the increase nor the exact annual tuition fee that will apply from the autumn semester 2020/21.",
+  "citations": [
+   "6df21a1874bb1595e8a7fd89e814e68611c05125_fixed_0"
+  ],
+  "confidence": 0.8353,
+  "conflict_flag": false,
+  "mode_used": "bm25",
+  "signals": {
+   "sufficiency": 0.5883,
+   "chunk_agreement": 0.5402,
+   "grounding": 1.0,
+   "contradiction": 0.0,
+   "ambiguity": 0,
+   "confidence": 0.8353
+  }
+ }
+}
