@@ -32,4 +32,9 @@ The files below are the contents of `G02_heldout_outputs_and_traces.zip`, the pa
 | Abstain (unchanged) | 12 | 10 | 12 | 34 |
 | Clarify (unchanged) | 2 | 2 | 2 | 6 |
 
-Whether the withheld answers were the wrong ones is evaluated in Phase B, once the instructor releases the reference answers on 21 Dec.
+## Phase B (22 Dec): evaluation with the released labels
+
+Run with [`notebooks/03b_heldout_phaseB_light.ipynb`](../../notebooks/03b_heldout_phaseB_light.ipynb) on exactly the outputs above. The notebook checks that `frozen.json` is the submitted file (SHA-256) and that refitting on the 314 development rows gives the frozen τ = 0.125. It then grades the 76 answers that need grading with the same LLM judge as the development runs, and evaluates once.
+
+- **Results:** [`heldout_results.md`](heldout_results.md), with all 43 questions and without our own 3, each for wrong-answer cost 0 and 1. The machine-readable versions are `heldout_*_cost*.json`.
+- **Not in the repo:** the instructor's labels file (`Test_Benchmark_PRIVATE_v1.0`), which must not be shared with other groups; the judge's per-answer reasons, which can repeat the reference answers; and the per-category tables, which together with the public test questions would hint at the labels. All three are kept in Drive.

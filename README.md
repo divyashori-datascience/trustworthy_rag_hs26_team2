@@ -97,7 +97,7 @@ Indexes, API keys and large files are **not** in git. Indexes come from the shar
 - [x] **Wed 3 Dec · Q&A:** mechanism, results, trade-offs and ablation presented
 - [x] **13 Dec:** robustness, baselines and cost-sensitive analyses; final report draft; held-out notebook ready
 - [x] **17 Dec · Held-out test, Phase A:** configuration frozen, 43 questions × 3 runs, outputs and traces submitted
-- [ ] **From 21 Dec · Held-out test, Phase B:** evaluate with the released reference answers
+- [x] **22 Dec · Held-out test, Phase B:** graded and evaluated with the released reference answers (`results/step3_heldout_test/heldout_results.md`, report §5.8)
 - [x] **17 Dec:** individual contributions and AI-tool-use statement completed (`docs/ai_use_log.md`, report §9–10)
 - [ ] **Team review of the report**
 - [ ] **Wed 23 Dec · Final submission (ILIAS):** final report and a link to this repository

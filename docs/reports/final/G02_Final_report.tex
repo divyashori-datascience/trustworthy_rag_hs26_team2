@@ -1,0 +1,1176 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  10pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2cm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Knowing When Not to Answer},
+  pdfauthor={Group 2 \ensuremath{\cdot} Divya Shori, Faranak Rahimi, Hanieh Jebeli},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Knowing When Not to Answer}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Evaluating and Improving a Trustworthy Agentic RAG System \ensuremath{\cdot}
+Final report \ensuremath{\cdot} Advanced Generative AI, HS26}
+\author{Group 2 \ensuremath{\cdot} Divya Shori, Faranak Rahimi, Hanieh Jebeli}
+\date{December 2026 \ensuremath{\cdot} DRAFT for team review}
+
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{enumitem}\setlist{itemsep=1pt,topsep=3pt}
+\usepackage{titlesec}
+\definecolor{g02blue}{HTML}{2F4F6F}
+\titleformat{\section}{\large\bfseries\color{g02blue}}{\thesection}{0.6em}{}[\vspace{-0.4em}\rule{\linewidth}{0.4pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{g02blue}}{\thesubsection}{0.6em}{}
+\renewcommand{\arraystretch}{1.15}
+\begin{document}
+\maketitle
+
+\hypertarget{summary}{%
+\section{Summary}\label{summary}}
+
+\textbf{Problem.} The course's reference agentic RAG system attaches a
+confidence score to every answer, but the score is computed after the
+decision, drives no decision, and does not track correctness. On the
+instructor's 80-question development benchmark:
+
+\begin{itemize}
+\tightlist
+\item
+  it ranks answers no better than chance (AUROC 0.46);
+\item
+  it claims about 0.9 for right and wrong answers alike (ECE 0.39);
+\item
+  it gives 6.7 answers per run where the benchmark expects it to abstain
+  or ask back.
+\end{itemize}
+
+\textbf{What we built (Track A).} A post-hoc \textbf{calibrator plus
+abstention gate} on top of the unchanged system.
+
+\begin{itemize}
+\tightlist
+\item
+  A logistic regression reads about 20 signals from each decision trace,
+  plus one cheap self-check call: ``does this answer actually answer the
+  question?''
+\item
+  When the calibrated confidence is low, the gate turns the answer into
+  an abstention.
+\end{itemize}
+
+\textbf{Results} (3 runs, leave-one-question-out, 95\% bootstrap
+intervals; all effects marked ``yes'' also hold with family-grouped
+folds and without our own benchmark questions):
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Development benchmark (80 questions \ensuremath{\times} 3 runs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Reference system
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+With our mechanism
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Clear effect?
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Confidence ranks answers (AUROC \ensuremath{\uparrow}) & 0.46 & \textbf{0.74} & yes \\
+Confidence is honest (ECE \ensuremath{\downarrow}) & 0.39 & \textbf{0.08} & yes \\
+Unsafe answers per run \ensuremath{\downarrow} & 6.7 & \textbf{3.3} & yes \\
+Correctness of the 50\% most confident answers & 0.46 & \textbf{0.68} &
+-- \\
+Reliability score, wrong answer costs 0 (original metric) & 0.467 &
+0.487 & no \\
+Reliability score, wrong answer costs 1 & 0.163 & \textbf{0.326} &
+yes \\
+\end{longtable}
+
+\textbf{Held-out test} (43 new questions \ensuremath{\times} 3 runs; configuration frozen
+before release and applied once; paired 95\% intervals over test
+questions; details in \S{}5.8):
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Held-out test (43 questions \ensuremath{\times} 3 runs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Reference system
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+With our mechanism
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Clear effect?
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Confidence ranks answers (AUROC \ensuremath{\uparrow}) & 0.58 & \textbf{0.78} & no (interval
+includes 0) \\
+Confidence is honest (ECE \ensuremath{\downarrow}) & 0.26 & \textbf{0.15} & no \\
+Risk over all coverage levels (AURC \ensuremath{\downarrow}) & 0.31 & \textbf{0.18} & yes \\
+Unsafe answers per run \ensuremath{\downarrow} & 4.3 & \textbf{3.3} & no (borderline) \\
+Reliability score, wrong answer costs 0 (original metric) & 0.554 &
+0.562 & no \\
+Reliability score, wrong answer costs 1 & 0.287 & \textbf{0.457} & yes
+vs the reference confidence; borderline vs the system as is \\
+\end{longtable}
+
+\textbf{Main messages.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The mechanism makes the system \emph{trustworthy} rather than
+  \emph{more accurate}. Its confidence now means something, and it stays
+  quiet where it should.
+\item
+  Under the course's original score, abstaining on an answerable
+  question scores the same as answering it wrongly, so a gate can barely
+  gain. As soon as a wrong answer costs anything, the mechanism doubles
+  the end-to-end score.
+\item
+  One self-check call carries much of the effect. The trace signals add
+  the ranking that recalibration alone cannot give, at a third of the
+  cost of sampling-based consistency.
+\item
+  \textbf{Honest limits:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    A gate cannot fix wrong answers on answerable questions.
+  \item
+    Ambiguous questions need better ambiguity detection; our
+    clarify-branch attempt showed this.
+  \item
+    On the 43 held-out questions every effect points the same way as on
+    the development benchmark, but with this few questions most
+    intervals include 0 (\S{}5.8).
+  \end{itemize}
+\end{enumerate}
+
+\hypertarget{task-and-approach}{%
+\section{1. Task and approach}\label{task-and-approach}}
+
+The course provides a reference agentic RAG system over about 7,500
+chunks of ETH news. Its agents are a profiler, multi-mode retrieval, an
+evidence analyser, a generator, a verifier, and a policy controller with
+up to two recoveries. Groups audit it (Step 1), contribute benchmark
+cases (Step 2), then improve one weakness and evaluate the improvement
+rigorously (Step 3). A held-out test set of 43 questions is reserved for
+the final evaluation.
+
+We chose \textbf{Track A, confidence calibration and abstention}, for
+two reasons. Our audit showed it to be the clearest measurable gap that
+can be fixed without touching the shared artifacts. And it is the core
+of trustworthiness: a user can only rely on a system whose confidence
+means something and which declines when it should.
+
+\hypertarget{step-1-what-the-audit-found}{%
+\section{2. Step 1: what the audit
+found}\label{step-1-what-the-audit-found}}
+
+We reproduced the system in Colab and audited all 25 benchmark traces
+(full audit: \texttt{docs/reports/G02\_Step1\_report.pdf}).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Unstable decisions.} Only 21 of 25 final actions matched the
+  reference run, and all 4 changes involve clarify or abstain. All later
+  evaluations therefore use 3 runs.
+\item
+  \textbf{An uninformative, unused confidence.} Confidence =
+  \texttt{0.4\ensuremath{\cdot}sufficiency\ +\ 0.4\ensuremath{\cdot}grounding\ +\ 0.2\ensuremath{\cdot}(1\ \ensuremath{-}\ contradiction)}.
+  Grounding is about 1.0 for nearly every answer, so the score sits
+  around 0.9 whatever the answer. Mean confidence was 0.89 against mean
+  correctness of 0.42 (ECE 0.47).
+\item
+  \textbf{Non-answers counted as answers.} Q20 returned \emph{``The
+  provided chunks do not give specific numerical projections\ldots{}''}
+  as an ANSWER with confidence 0.91. Q10 and Q12 behave the same way.
+\item
+  \textbf{Ranking, not missing data.} In Q4 (``When did the InSight get
+  to Mars?'') the gold chunks were ranked 6th and 9th, outside the
+  generator's top 5. The generator reported no evidence, recovery
+  switched to voting retrieval, and the correct answer followed with
+  confidence 0.94. In Q1 the same ranking problem ended in a false
+  abstention.
+\item
+  \textbf{Benchmark and data problems.}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Labels: four original labels are wrong or unreachable (Q1, Q6, Q17,
+    Q18), and five questions contain ``ti'' \ensuremath{\rightarrow} ``z'' corruption.
+  \item
+    Index: 37\% of pages are not indexed, and the lead paragraph is
+    missing on 92\% of indexed pages.
+  \end{itemize}
+
+  As decided with the instructor, we evaluate the original 25 \textbf{on
+  their original labels, unchanged}, and only report these problems.
+\end{itemize}
+
+\hypertarget{step-2-benchmark-contribution}{%
+\section{3. Step 2: benchmark
+contribution}\label{step-2-benchmark-contribution}}
+
+We contributed \textbf{10 self-validated cases covering all 9
+categories} (\texttt{benchmark/G02\_benchmark.xlsx}).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Answerable cases:} each cites chunk IDs that contain the
+  answer, checked automatically against the index and by reading.
+\item
+  \textbf{Abstention cases:} each documents a search of all chunks and
+  raw pages.
+\item
+  \textbf{Peer review:} Hanieh Jebeli reviewed half the drafts and
+  corrected two of them.
+\end{itemize}
+
+The instructor merged all groups' cases into the \textbf{80-question
+development benchmark}: 51 ANSWER, 16 ABSTAIN, 7 CLARIFY, 6 RECOVER.
+Five of its questions are ours.
+
+\hypertarget{step-3-the-mechanism}{%
+\section{4. Step 3: the mechanism}\label{step-3-the-mechanism}}
+
+\begin{figure}
+\centering
+\includegraphics{pipeline.png}
+\caption{The mechanism sits after the unchanged reference system and
+reads its decision trace.}
+\end{figure}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Signals taken from the decision trace (no extra calls except G4)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+G1 & existing scores: sufficiency, chunk agreement, grounding,
+contradiction, unsupported claims \\
+G2 & process: retrieval rounds, recoveries, mode changes, ``no
+evidence'' rounds, sufficiency gain, \textbf{retrieval stability}
+(overlap of first and last retrieved chunks), share of chunks cited,
+ambiguity flag, language, latency \\
+G3 & answer text: non-answer phrases (``the chunks do not\ldots{}''),
+answer length, citations \\
+G4 & \textbf{self-check}: one small-model call per answer asking whether
+it answers the question (yes / partly / no). It sees only the question
+and the answer, never a gold answer, so it is valid at answer time \\
+\end{longtable}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Calibrator.} Logistic regression on standardised features. It
+  predicts \emph{P(the answer is acceptable and correct)}: graded
+  correct 1, partially correct 0.5, incorrect 0. An answer to a question
+  that should not be answered counts as 0.
+\item
+  \textbf{Gate.} If the confidence is below \ensuremath{\tau}, the system abstains. \ensuremath{\tau} is
+  chosen inside each training fold to maximise the end-to-end score. It
+  was stable at 0.12 for 179 of 200 answered rows.
+\item
+  \textbf{Cost.} One extra small-model call per answer (about \$0.001, 1
+  s). The full Step 3 evaluation cost \$11.64.
+\end{enumerate}
+
+\textbf{Why this design.}
+
+\begin{itemize}
+\tightlist
+\item
+  Post-hoc calibration leaves the shared system untouched, so every
+  effect is attributable to the mechanism.
+\item
+  Logistic regression keeps about 20 features interpretable and robust
+  on small data.
+\item
+  The self-check targets the failure we saw in Step 1 (fluent
+  non-answers) without needing a reference answer.
+\end{itemize}
+
+\hypertarget{evaluation}{%
+\section{5. Evaluation}\label{evaluation}}
+
+\hypertarget{setup}{%
+\subsection{5.1 Setup}\label{setup}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Set
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Use
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Development benchmark, 80 questions & fit, tune and evaluate, never on
+the same question \\
+Original 25 questions, original labels & fit; reported separately \\
+Held-out test, 43 questions & final evaluation only; protocol fixed in
+advance (\S{}5.8) \\
+\end{longtable}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Validation.} Leave-one-question-out, with all runs of a
+  question in the same fold. The robustness check groups folds by
+  question family.
+\item
+  \textbf{Uncertainty.} 95\% bootstrap intervals over questions, and
+  paired comparisons with the reference confidence under the same gate
+  (A1) and with the system as is (A0). An interval that excludes 0
+  counts as a clear effect.
+\item
+  \textbf{Metrics.}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    ECE: is the score honest?
+  \item
+    AUROC: does a higher score mean a fully correct answer?
+  \item
+    AURC: risk over all coverage levels.
+  \item
+    Unsafe answers: answers where the benchmark does not accept ANSWER.
+  \item
+    Good answers withheld: correct or partial answers the gate stops.
+  \item
+    Reliability score per question: correct answer 1, partial 0.5,
+    acceptable abstain or clarify 1, wrong action 0.
+  \end{itemize}
+\item
+  \textbf{Correctness labels.} These come from the reference team's own
+  LLM-judge prompt, checked by hand (\S{}5.7).
+\end{itemize}
+
+\hypertarget{main-results-and-ablation}{%
+\subsection{5.2 Main results and
+ablation}\label{main-results-and-ablation}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Configuration (dev, leave-one-question-out)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ECE \ensuremath{\downarrow}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AUROC \ensuremath{\uparrow}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AURC \ensuremath{\downarrow}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Unsafe / run \ensuremath{\downarrow}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Good withheld / run
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Reliability \ensuremath{\uparrow}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A0 \ensuremath{\cdot} system as is & -- & -- & -- & 6.67 & -- & 0.467 \\
+A1 \ensuremath{\cdot} reference confidence + gate & 0.385 & 0.458 & 0.513 & 6.67 & 0 &
+0.467 \\
+A2 \ensuremath{\cdot} Platt rescaling + gate & 0.035 & 0.025 & 0.779 & 6.67 & 0 &
+0.467 \\
+A3 \ensuremath{\cdot} LR on existing signals (G1) & 0.088 & 0.127 & 0.759 & 6.67 & 0 &
+0.467 \\
+A4 \ensuremath{\cdot} + process signals (G2) & 0.086 & 0.586 & 0.461 & 6.67 & 2 &
+0.452 \\
+A5 \ensuremath{\cdot} + answer-text signals (G3) & 0.092 & 0.719 & 0.356 & 2.33 & 2 &
+0.471 \\
+\textbf{A6 \ensuremath{\cdot} + self-check (G4), full mechanism} & \textbf{0.083} &
+\textbf{0.740} & \textbf{0.323} & \textbf{3.33} & \textbf{0.33} &
+\textbf{0.487} \\
+A7 \ensuremath{\cdot} full without hand-written hedge list & 0.088 & 0.709 & 0.342 & 4.33
+& 2 & 0.469 \\
+\end{longtable}
+
+\textbf{A6 vs A1, paired:}
+
+\begin{itemize}
+\tightlist
+\item
+  ECE \ensuremath{-}0.39 to \ensuremath{-}0.12
+\item
+  AUROC +0.06 to +0.50
+\item
+  AURC \ensuremath{-}0.32 to \ensuremath{-}0.08
+\end{itemize}
+
+All three intervals exclude 0. \textbf{A6 vs A0:} unsafe answers fall by
+0.7 to 6.3 per run.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Low ECE alone is easy and useless.} Platt scaling reaches ECE
+  0.035 by giving every answer nearly the same score, which leaves no
+  ranking power (A2, A3). Their very low AUROC is partly a leave-one-out
+  artefact; with grouped folds it is 0.30, still no better than chance.
+\item
+  \textbf{The new signals add ranking.} Process signals lift AUROC to
+  0.59, and answer-text signals and the self-check lift it to 0.74.
+\item
+  \textbf{Stable model.} The four strongest standardised coefficients
+  keep their sign in at least 90\% of folds: self-check +0.77, answer
+  length \ensuremath{-}0.67, retrieval stability +0.64, retrieval mode changed +0.53
+  (\texttt{results/step3\_dev\_runs/extras.md}).
+\item
+  \textbf{The result does not depend on the hedge list.} Without it,
+  AUROC is 0.71 (A7). The list was written after Step 1, so this guards
+  against tuning to what we had seen.
+\item
+  \textbf{Robust to how correctness is defined.} Counting partially
+  correct answers as correct, AUROC is 0.78 for A6 vs 0.47 for A1.
+\end{itemize}
+
+\begin{figure}
+\centering
+\includegraphics{fig_calibration.png}
+\caption{Reliability diagram and coverage--risk curve on the development
+benchmark (leave-one-question-out, 3 runs, 142 graded answers). Left:
+our calibrated confidence follows the diagonal; the reference confidence
+sits near 0.85 regardless of correctness. Right: with our score, keeping
+fewer, more confident answers steadily lowers the risk; with the
+reference score it does not.}
+\end{figure}
+
+\hypertarget{what-a-wrong-answer-costs-the-end-to-end-score}{%
+\subsection{5.3 What a wrong answer costs: the end-to-end
+score}\label{what-a-wrong-answer-costs-the-end-to-end-score}}
+
+The course's reliability score gives a wrong answer 0, the same as an
+abstention on an answerable question. Under that rule a gate can only
+gain on questions labelled ABSTAIN or CLARIFY. Trustworthy systems
+usually treat a confident wrong answer as worse than ``I don't know''.
+
+We therefore report the score when a wrong answer costs \emph{c} (an
+answer is worth y \ensuremath{-} c\ensuremath{\cdot}(1 \ensuremath{-} y)), with the threshold re-chosen inside each
+fold for that cost. \emph{c} = 0 remains the primary, pre-registered
+metric.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Reliability score (dev, leave-one-question-out)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+c = 0
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+c = 0.5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+c = 1
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A0 \ensuremath{\cdot} system as is & 0.467 & 0.315 & 0.163 \\
+A1 \ensuremath{\cdot} reference confidence + gate & 0.467 & 0.306 & 0.209 \\
+B1 \ensuremath{\cdot} self-check alone + gate & 0.452 & 0.364 & \textbf{0.356} \\
+\textbf{A6 \ensuremath{\cdot} full mechanism} & \textbf{0.487} & 0.372 & 0.326 \\
+A8 \ensuremath{\cdot} A6 + clarify branch (\S{}5.6) & 0.479 & \textbf{0.380} & 0.339 \\
+A6 vs A0, paired 95\% CI & {[}\ensuremath{-}0.00, +0.06{]} & {[}\ensuremath{-}0.00, +0.12{]} &
+\textbf{{[}+0.08, +0.26{]}} \\
+A6 vs A1, paired 95\% CI & {[}\ensuremath{-}0.00, +0.06{]} & \textbf{{[}+0.01,
++0.13{]}} & \textbf{{[}+0.04, +0.21{]}} \\
+\end{longtable}
+
+With family-grouped folds the c = 1 intervals are {[}+0.08, +0.28{]} vs
+A0 and {[}+0.04, +0.20{]} vs A1.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{As soon as wrong answers cost something, the mechanism clearly
+  improves the end-to-end score.} At c = 1 it doubles the score.
+\item
+  \textbf{The price is more caution.} At c = 1 the gate holds back about
+  10 of the roughly 30 good-or-partial answers per run. Most of these
+  are partially correct answers, which are worth 0 under that cost.
+\item
+  \textbf{The simplest variant is competitive here.} At c = 1, the
+  self-check alone does about as well as the full mechanism. Which
+  variant to deploy depends on whether ranking quality (A6) or maximum
+  caution (B1) matters more.
+\end{itemize}
+
+\hypertarget{operating-points}{%
+\subsection{5.4 Operating points}\label{operating-points}}
+
+Because the confidence now ranks answers, a deployer can choose how
+cautious the system should be:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Answers kept (most confident first)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+100\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+90\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+70\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+50\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+30\%
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Mean correctness, reference confidence & 0.49 & 0.49 & 0.46 & 0.46 &
+0.44 \\
+Mean correctness, \textbf{our confidence} & 0.49 & 0.51 & \textbf{0.60}
+& \textbf{0.68} & \textbf{0.77} \\
+Share fully wrong, reference confidence & 36\% & 37\% & 39\% & 39\% &
+40\% \\
+Share fully wrong, \textbf{our confidence} & 36\% & 32\% & \textbf{23\%}
+& \textbf{18\%} & \textbf{9\%} \\
+\end{longtable}
+
+With the reference score, answering less does not make the system more
+reliable. With ours it does: at 50\% coverage, fully wrong answers fall
+from 39\% to 18\%.
+
+\hypertarget{baselines-robustness-and-author-exposure}{%
+\subsection{5.5 Baselines, robustness and author
+exposure}\label{baselines-robustness-and-author-exposure}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Configuration (dev)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AUROC (LOQO / family-10)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AURC (LOQO)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Unsafe / run
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Extra cost
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A1 \ensuremath{\cdot} reference confidence & 0.46 / 0.46 & 0.51 & 6.67 & -- \\
+B1 \ensuremath{\cdot} self-check alone & 0.66 / 0.73 & 0.46 & 5.67 & 1 small call \\
+B2 \ensuremath{\cdot} run consistency alone (agreement between 3 runs) & 0.71 / 0.72 &
+0.38 & 6.33 & 3\ensuremath{\times} the full system \\
+\textbf{A6 \ensuremath{\cdot} full mechanism} & \textbf{0.74 / 0.74} & \textbf{0.32} &
+\textbf{3.33} & 1 small call \\
+B3 \ensuremath{\cdot} A6 + run consistency & 0.75 / 0.74 & 0.32 & 3.67 & 3\ensuremath{\times} the full
+system \\
+\end{longtable}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Is one verification call enough?} It carries much of the
+  ranking signal. But the trace signals make the score more reliable at
+  every coverage level (AURC 0.32 vs 0.46) and catch far more unsafe
+  answers at c = 0.
+\item
+  \textbf{Sampling-style consistency}, a standard uncertainty method,
+  reaches similar ranking only by running the whole system three times,
+  and adds nothing on top of A6.
+\item
+  \textbf{Question families.} 18 dev questions belong to 5 families of
+  related questions. With 10 folds and bootstrap both grouped by family,
+  every significant effect holds: A6 AUROC 0.74 {[}0.58, 0.89{]}, unsafe
+  answers 6.7 \ensuremath{\rightarrow} 3.0 per run (\texttt{robustness\_family10.md}).
+\item
+  \textbf{Without our own 5 questions:} A6 AUROC 0.73, unsafe answers
+  6.7 \ensuremath{\rightarrow} 3.7, and all paired intervals still exclude 0.
+\item
+  \textbf{Original 25 (original labels):} ECE improves clearly (0.50 \ensuremath{\rightarrow}
+  0.13). Ranking and gate effects are not significant: 21 of 25
+  questions are labelled ANSWER, and four labels are known to be wrong.
+\end{itemize}
+
+\textbf{By category.} The gate helps where the system answers without
+evidence:
+
+\begin{itemize}
+\tightlist
+\item
+  Insufficient evidence: 0.75 \ensuremath{\rightarrow} 1.00, with unsafe answers 2.0 \ensuremath{\rightarrow} 0 per
+  run.
+\item
+  Ambiguous questions: unsafe answers 4.7 \ensuremath{\rightarrow} 3.3 per run.
+\item
+  False premise: costs 0.33 good answers per run.
+\item
+  Difficult-retrieval, multilingual and temporal questions are unchanged
+  (scores 0.19--0.24). The system mostly abstains or answers wrongly
+  there, and only retrieval changes could help.
+\end{itemize}
+
+\hypertarget{extension-tried-a-clarify-branch}{%
+\subsection{5.6 Extension tried: a clarify
+branch}\label{extension-tried-a-clarify-branch}}
+
+Routing a stopped answer to CLARIFY instead of ABSTAIN, whenever the
+profiler had flagged the question as ambiguous (A8), did not help under
+the original score (0.479 vs 0.487). It helped a little once wrong
+answers cost something (0.380 vs 0.372 at c = 0.5).
+
+The trace data shows why the gain is small: the profiler flagged only 3
+of the 14 answered ambiguous questions. \textbf{Ambiguity detection, not
+the gate, is the bottleneck for this category}
+(\texttt{clarify\_branch.md}).
+
+\hypertarget{how-reliable-are-the-labels-and-is-the-self-check-circular}{%
+\subsection{5.7 How reliable are the labels, and is the self-check
+circular?}\label{how-reliable-are-the-labels-and-is-the-self-check-circular}}
+
+\textbf{The judge.} Correctness labels come from an LLM judge, which we
+checked on 20 judged answers (\texttt{docs/step3/judge\_check.md}).
+
+\begin{itemize}
+\tightlist
+\item
+  A blind first rating without a rubric agreed with the judge on 8 of 20
+  (\ensuremath{\kappa} 0.09). Most disagreements were answers that \emph{deny} the
+  requested fact: they read as cautious and acceptable, but against the
+  reference they are wrong.
+\item
+  We then wrote a rubric and adjudicated the 12 disputed cases. This
+  second rating was \textbf{not blind}: the rater saw the judge's label.
+  It agreed with the judge on 10 of 12.
+\item
+  The judge graded two near-identical answers differently.
+\end{itemize}
+
+The labels are usable but noisy. The noise affects all configurations
+equally, so paired comparisons remain valid.
+
+\textbf{The self-check.} The self-check and the judge use the same small
+model, so shared biases could inflate the results.
+
+\begin{itemize}
+\tightlist
+\item
+  On the 20 checked cases, the self-check (which sees no reference
+  answer) agrees with the judge on 15 and with the human label on 13. It
+  is related to the judge but clearly not a copy, and it is more
+  lenient: four times it said ``correct'' where both the judge and the
+  human said ``partially correct''.
+\item
+  Without the self-check (A5), AUROC is still 0.72. The ranking gain
+  therefore does not rest on this one feature.
+\end{itemize}
+
+\hypertarget{held-out-test-protocol-fixed-before-release}{%
+\subsection{5.8 Held-out test (protocol fixed before
+release)}\label{held-out-test-protocol-fixed-before-release}}
+
+The calibrator and \ensuremath{\tau} are fitted \textbf{once} on all development runs.
+The unchanged system then answers the 43 test questions three times, and
+the mechanism is applied \textbf{once}. Nothing is tuned on the test
+set, and nothing is re-run to choose results. We report the c = 0 and c
+= 1 tables with intervals over test questions.
+
+Phase A (outputs, 17 Dec) ran in
+\texttt{notebooks/03\_heldout\_test.ipynb}. Phase B (grading and
+evaluation, 22 Dec) ran in
+\texttt{notebooks/03b\_heldout\_phaseB\_light.ipynb} on exactly the
+submitted outputs (\texttt{results/step3\_heldout\_test/}). It uses the
+same code and the same judge call. Before grading it checks that
+\texttt{frozen.json} is the submitted file (SHA-256) and that refitting
+on the 314 development rows gives the frozen \ensuremath{\tau} = 0.125. The 76 answers
+that needed grading were graded once.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Held-out test (43 questions \ensuremath{\times} 3 runs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ECE \ensuremath{\downarrow}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AUROC \ensuremath{\uparrow}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AURC \ensuremath{\downarrow}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Unsafe / run \ensuremath{\downarrow}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Good withheld / run
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Reliability, c = 0 \ensuremath{\uparrow}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Reliability, c = 1 \ensuremath{\uparrow}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A0 \ensuremath{\cdot} system as is & -- & -- & -- & 4.33 & -- & 0.554 & 0.287 \\
+A1 \ensuremath{\cdot} reference confidence + gate & 0.256 & 0.581 & 0.314 & 4.33 & 0 &
+0.554 & 0.233 \\
+B1 \ensuremath{\cdot} self-check alone + gate & 0.156 & 0.826 & 0.179 & 1.33 & 0.67 &
+0.609 & 0.442 \\
+A6 \ensuremath{\cdot} full mechanism & 0.146 & 0.783 & 0.180 & 3.33 & 0.67 & 0.562 &
+0.457 \\
+\end{longtable}
+
+At c = 1 the threshold is re-chosen on the development runs for that
+cost; unsafe and withheld answers in the table are for c = 0.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Same direction as on the development benchmark.} Ranking
+  improves (AUROC 0.58 \ensuremath{\rightarrow} 0.78) and the risk over all coverage levels
+  falls (AURC 0.31 \ensuremath{\rightarrow} 0.18, paired interval {[}\ensuremath{-}0.28, \ensuremath{-}0.00{]}). Unsafe
+  answers fall from 4.3 to 3.3 per run.
+\item
+  \textbf{But the test set is small.} With 43 questions most intervals
+  include 0: AUROC {[}\ensuremath{-}0.06, +0.48{]}, ECE {[}\ensuremath{-}0.28, +0.12{]}, unsafe
+  answers {[}\ensuremath{-}3.0, 0.0{]}, and the original reliability score barely
+  moves (0.554 \ensuremath{\rightarrow} 0.562, {[}\ensuremath{-}0.04, +0.05{]}).
+\item
+  \textbf{Once a wrong answer costs something, the effect is clear
+  again.} At c = 1 the score rises from 0.287 to 0.457: clear against
+  the reference confidence with the same gate ({[}+0.12, +0.34{]}),
+  borderline against the system as is ({[}0.00, +0.36{]}). Unsafe
+  answers fall to 0 per run ({[}\ensuremath{-}8.3, \ensuremath{-}1.0{]}). The price, as on dev, is
+  caution: about 8 good or partial answers withheld per run.
+\item
+  \textbf{Without our own three questions} (G02-003, -004, -010) the
+  picture is the same: AUROC 0.78, unsafe 4.3 \ensuremath{\rightarrow} 3.3, and at c = 1 the
+  gain over the system as is becomes clear ({[}+0.02, +0.43{]}).
+\item
+  \textbf{Calibration is weaker than on dev} (ECE 0.15 vs 0.08). The
+  test set differs from the dev set (the reference system scores 0.554
+  here vs 0.467 on dev), and the calibrator was fitted on dev only.
+\item
+  \textbf{The self-check alone did at least as well here} (B1: AUROC
+  0.83, 1.3 unsafe answers per run). On the development benchmark the
+  full mechanism was clearly better at every coverage level (AURC 0.32
+  vs 0.46). With 43 questions we cannot separate the two; the simpler
+  variant is a serious alternative.
+\item
+  \textbf{By category.} Insufficient evidence improves most (unsafe
+  answers 3.3 \ensuremath{\rightarrow} 2.3 per run at c = 0, \ensuremath{\rightarrow} 0 at c = 1). The cost shows on
+  one false-premise question: in two of three runs the system's answer
+  was correct, and the gate withheld it.
+\end{itemize}
+
+Full tables (both costs, with and without our own questions):
+\texttt{results/step3\_heldout\_test/heldout\_results.md}. The
+per-category tables are kept out of the public repository, because
+together with the public test questions they would hint at the private
+labels.
+
+\hypertarget{worked-examples-real-runs-development-benchmark}{%
+\section{6. Worked examples (real runs, development
+benchmark)}\label{worked-examples-real-runs-development-benchmark}}
+
+\textbf{1. An unsafe ``answer'' stopped (insufficient evidence).}
+\emph{``How much does the NextGuide smart cane for the visually impaired
+cost?''} The benchmark expects ABSTAIN: the article gives no price. In
+every run the system described the project and gave no price.
+
+\begin{itemize}
+\tightlist
+\item
+  Reference confidence: 0.91--0.92.
+\item
+  Ours: 0.10--0.12. The self-check said ``no'', the answer contains
+  non-answer phrases, and retrieval changed almost entirely between
+  rounds (stability 0.11).
+\item
+  Result: the gate abstains, which is correct. \emph{``What is the
+  chemical structure of macrobrevin\ldots?''} was stopped the same way
+  (reference 0.82--0.84 \ensuremath{\rightarrow} ours 0.11--0.12).
+\end{itemize}
+
+\textbf{2. A confident non-answer ranked at the bottom.} \emph{``When
+did ETH open the Student Project House next to its main building?''}
+Reference: October 2021. In all three runs the system answered that the
+chunks \emph{``do not specify the date of opening''}.
+
+\begin{itemize}
+\tightlist
+\item
+  Reference confidence: 0.90--0.94, among its highest.
+\item
+  Ours: 0.19--0.24, near the bottom.
+\end{itemize}
+
+Under the original metric abstaining scores the same here, so the gate
+lets it pass at c = 0. But it now sits among the lowest-ranked answers,
+so any stricter operating point (\S{}5.3--5.4) removes it first. This is
+the Step 1 failure (Q20) found again on new data.
+
+\textbf{3. A correct answer kept.} \emph{``Wie viele Forschungsgruppen
+geh\"oren dem ETH Quantum Center an?''} The system answered ``34 research
+groups'', which is correct.
+
+\begin{itemize}
+\tightlist
+\item
+  Reference confidence: 0.93.
+\item
+  Ours: 0.81. The self-check said ``yes'' and there are no hedges.
+\item
+  Result: kept. Across the whole benchmark the gate withheld only 1 good
+  answer in 3 runs.
+\end{itemize}
+
+\textbf{4. What the mechanism cannot fix.} \emph{``Who should I contact
+if I have a problem at ETH?''} The benchmark expects CLARIFY: it could
+mean a work conflict, harassment or a confidential matter. The system
+gave a fluent, grounded overview of advice services.
+
+\begin{itemize}
+\tightlist
+\item
+  Reference confidence: 0.91.
+\item
+  Ours: 0.31--0.39. Lower, but above \ensuremath{\tau}, because the content is relevant;
+  only the \emph{action} is wrong.
+\end{itemize}
+
+The profiler did not flag the question as ambiguous. Better ambiguity
+detection is needed (\S{}5.6).
+
+\hypertarget{limitations-and-trade-offs}{%
+\section{7. Limitations and
+trade-offs}\label{limitations-and-trade-offs}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Safer, not smarter.} A gate cannot correct a wrong answer to
+  an answerable question. Retrieval failures (difficult, multilingual,
+  temporal questions) remain.
+\item
+  \textbf{The metric matters.} Under the original score the end-to-end
+  gain is not significant; it becomes clear once wrong answers cost
+  something (\S{}5.3). We pre-registered c = 0 and report the others as
+  sensitivity analyses.
+\item
+  \textbf{Coverage vs risk.} Every abstention can cost a good answer. We
+  report both sides and give operating points (\S{}5.4).
+\item
+  \textbf{Small data.} The study covers 80 + 25 questions over 3 runs,
+  so folds and bootstrap are grouped. \ensuremath{\tau} is chosen on in-sample fold
+  predictions but was stable. Dev and original questions are fitted
+  together and reported separately.
+\item
+  \textbf{Label noise and model overlap.} The labels come from an LLM
+  judge (\S{}5.7), and four original labels are wrong by design. The
+  self-check and the judge share a model family; we checked this and
+  found it does not drive the result.
+\item
+  \textbf{Generalisation.} On the 43 held-out questions the effects keep
+  their direction, but only AURC and, once wrong answers cost something,
+  the unsafe answers and the end-to-end score against the reference
+  confidence are clear (\S{}5.8). More test questions would be needed to
+  confirm the rest.
+\end{itemize}
+
+\hypertarget{reflection}{%
+\section{8. Reflection}\label{reflection}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{What worked.}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Measuring before building: the audit pointed straight at an unused,
+    uninformative score.
+  \item
+    Running everything three times and grouping folds kept us from
+    over-reading single runs.
+  \item
+    Separating \emph{calibration} (honest numbers) from \emph{ranking}
+    (useful numbers) was the key insight. The trivial fix gets the first
+    and none of the second.
+  \end{itemize}
+\item
+  \textbf{What we learned from the expert-style review.}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    The evaluation metric itself can hide the value of abstention, so
+    the cost of a wrong answer has to be part of the design.
+  \item
+    Simple baselines (one self-check call) are strong and must be
+    reported.
+  \item
+    An LLM-judged benchmark needs a written rubric before anyone labels
+    anything.
+  \end{itemize}
+\item
+  \textbf{What did not work.} The clarify branch failed because the
+  upstream ambiguity signal is too weak.
+\item
+  \textbf{Next steps.}
+
+  \begin{enumerate}
+  \def\labelenumi{\arabic{enumi}.}
+  \tightlist
+  \item
+    A dedicated ambiguity check that routes to CLARIFY.
+  \item
+    Re-ranking a larger candidate pool against false abstentions and
+    partial answers (Track B).
+  \item
+    Using the calibrated confidence to trigger recovery rather than
+    abstention.
+  \end{enumerate}
+\end{itemize}
+
+\hypertarget{individual-contributions}{%
+\section{9. Individual contributions}\label{individual-contributions}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Member
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contributions
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Divya Shori & Repository and workflow; Colab setup and reproduction;
+Step 1 audit and report; Step 2 benchmark draft, coverage gaps,
+validation of cases 001--005; Step 3 mechanism, evaluation code, runs,
+robustness and cost-sensitivity analyses, baselines, clarify-branch
+extension, held-out protocol, notebook and test runs; second rating in
+the judge check; final report \\
+Faranak Rahimi & Step 3: Independently evaluated 20 LLM-judge verdicts
+and documented the results in Google Drive and GitHub. \\
+Hanieh Jebeli & Validation of benchmark cases 006--014; benchmark
+submission and fix of the completeness-check formulas in
+G02\_benchmark.xlsx; improvement-track one-pager (Track A vs B, LaTeX);
+Q\&A slides and speaker notes, presented the Q\&A on 3 Dec; review of
+the Step 3 code and design (question families, calibration-vs-ranking
+framing); held-out test Phase B: grading and final evaluation (notebook
+03b) \\
+\end{longtable}
+
+\hypertarget{ai-tool-use-statement}{%
+\section{10. AI tool use statement}\label{ai-tool-use-statement}}
+
+Inside the system, LLMs are part of the method: the reference system's
+own models, the reference judge prompt for correctness labels, and our
+self-check. We also used AI assistants for coding help, documentation
+and drafting this report. Every number in this report was produced by
+our code and cross-checked against the result files in the repository.
+Benchmark cases were verified by hand against the source chunks. The
+full log is in \texttt{docs/ai\_use\_log.md}.
+
+\textbf{Divya Shori:} Used Claude (Anthropic, Claude.ai) for code
+review, review of wording and clarity in documentation and reports, and
+checking consistency between results, report and repository. All outputs
+were manually verified, and every number was checked against the result
+files.
+
+\textbf{Faranak Rahimi:} Used OpenAI ChatGPT (GPT-6) to clarify the
+judge-check process, evaluation criteria, GitHub workflow, and report
+review. Checked the instructions and evaluation records manually and
+made the final judgments independently.
+
+\textbf{Hanieh Jebeli:} Used Claude (Anthropic Opus 5.5) as a helper for
+code, formula checks, LaTeX formatting, code review, and presentation
+support. All outputs were manually verified and edited before use.
+
+\hypertarget{appendix-where-everything-is}{%
+\section{Appendix: where everything
+is}\label{appendix-where-everything-is}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+What
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Where in the repository
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Step 1 audit and report & \texttt{docs/audit/},
+\texttt{docs/reports/G02\_Step1\_report.pdf},
+\texttt{notebooks/01\_failure\_demo.ipynb} \\
+Step 2 benchmark & \texttt{benchmark/G02\_benchmark.xlsx},
+\texttt{docs/benchmark/} \\
+Step 3 design and code & \texttt{docs/step3/design.md},
+\texttt{src/ours/improvement/},
+\texttt{notebooks/02\_step3\_runs.ipynb} \\
+Step 3 results & \texttt{results/step3\_dev\_runs/}:
+\texttt{step3\_results.md} (main), \texttt{robustness\_family10.md},
+\texttt{extras.md} (cost sensitivity, baselines, coefficients,
+self-check check), \texttt{clarify\_branch.md},
+\texttt{diagnostics.md} \\
+Judge check & \texttt{docs/step3/judge\_check.md},
+\texttt{results/step3\_dev\_runs/judge\_check.csv} \\
+Held-out test & \texttt{notebooks/03\_heldout\_test.ipynb} (protocol,
+Phase A outputs), \texttt{notebooks/03b\_heldout\_phaseB\_light.ipynb}
+(Phase B grading and evaluation), \texttt{results/step3\_heldout\_test/}
+(submitted outputs, \texttt{heldout\_results.md}) \\
+Raw runs (traces, grades, self-checks) & shared Drive folder
+\texttt{AdvGenAI/step3/run1--run3} \\
+\end{longtable}
+
+\end{document}
