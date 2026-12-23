@@ -22,7 +22,7 @@ All effects marked in bold hold with folds grouped by question family and withou
 
 | If you want to… | Open |
 |---|---|
-| Read the final report | [`docs/reports/G02_Final_report_DRAFT.pdf`](docs/reports/G02_Final_report_DRAFT.pdf) (draft for team review) |
+| Read the final report | [`docs/reports/G02_Final_report.pdf`](docs/reports/G02_Final_report.pdf) |
 | See the results interactively | [`docs/showcase/index.html`](docs/showcase/index.html): coverage slider on our real predictions, worked examples, team |
 | Understand Step 3 in plain language | [`docs/step3/HANDOVER.md`](docs/step3/HANDOVER.md) |
 | See the full design and every result table | [`docs/step3/design.md`](docs/step3/design.md), [`results/step3_dev_runs/`](results/step3_dev_runs/) |
@@ -36,7 +36,7 @@ All effects marked in bold hold with folds grouped by question family and withou
 | **2 · Benchmark** | 10 self-validated cases covering all 9 categories, with chunk IDs; coverage gaps documented separately | Done, submitted 23 Nov | [`benchmark/G02_benchmark.xlsx`](benchmark/G02_benchmark.xlsx), [`docs/benchmark/`](docs/benchmark/README.md) |
 | **3 · Improvement** | Track A: calibrator on decision-trace features plus self-check, abstention gate; ablation A0–A8, baselines, robustness, cost-sensitive scoring, judge check | Done on dev set | [`docs/step3/design.md`](docs/step3/design.md), [`src/ours/improvement/`](src/ours/improvement/), [`notebooks/02_step3_runs.ipynb`](notebooks/02_step3_runs.ipynb) |
 | **Held-out test** | Configuration frozen before testing (SHA-256 in `frozen.json`), then applied once to the 43 test questions × 3 runs; baseline and improved outputs with decision traces submitted 17 Dec | Phase A done; evaluation after the reference answers are released (21 Dec) | [`results/step3_heldout_test/`](results/step3_heldout_test/), [`notebooks/03_heldout_test.ipynb`](notebooks/03_heldout_test.ipynb) |
-| **Final report** | Analyses, results, limitations, reflection, worked examples, contributions | Draft for team review | [`docs/reports/G02_Final_report_DRAFT.pdf`](docs/reports/G02_Final_report_DRAFT.pdf) (source: [`docs/reports/final/`](docs/reports/final/)) |
+| **Final report** | Analyses, results (development and held-out test), limitations, reflection, worked examples, contributions | Final | [`docs/reports/G02_Final_report.pdf`](docs/reports/G02_Final_report.pdf) (source: [`docs/reports/final/`](docs/reports/final/)) |
 
 ### Step 3 result files (`results/step3_dev_runs/`)
 
@@ -99,7 +99,7 @@ Indexes, API keys and large files are **not** in git. Indexes come from the shar
 - [x] **17 Dec · Held-out test, Phase A:** configuration frozen, 43 questions × 3 runs, outputs and traces submitted
 - [x] **22 Dec · Held-out test, Phase B:** graded and evaluated with the released reference answers (`results/step3_heldout_test/heldout_results.md`, report §5.8)
 - [x] **17 Dec:** individual contributions and AI-tool-use statement completed (`docs/ai_use_log.md`, report §9–10)
-- [ ] **Team review of the report**
+- [x] **Team review of the report**
 - [ ] **Wed 23 Dec · Final submission (ILIAS):** final report and a link to this repository
 
 ## Course requirements we follow

@@ -2,7 +2,7 @@
 title: "Knowing When Not to Answer"
 subtitle: "Evaluating and Improving a Trustworthy Agentic RAG System · Final report · Advanced Generative AI, HS26"
 author: "Group 2 · Divya Shori, Faranak Rahimi, Hanieh Jebeli"
-date: "December 2026 · DRAFT for team review"
+date: "December 2026"
 ---
 
 # Summary

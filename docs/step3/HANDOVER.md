@@ -59,7 +59,7 @@ The reference system gives every answer a confidence score, but that score is al
 | Extension: clarify branch for ambiguous questions (A8). Tried 13 Dec, does not help, because the profiler rarely flags ambiguity (`results/step3_dev_runs/clarify_branch.md`) | Divya | Done 13 Dec |
 | Extra analyses: cost-sensitive scoring, baselines, coefficient stability, self-check check (`results/step3_dev_runs/extras.md`) | Divya | Done 13 Dec |
 | Held-out test: put the test file in Drive `AdvGenAI/step3_test/input/`, run `notebooks/03_heldout_test.ipynb` once | Divya | when the test set arrives |
-| Final report: draft in `docs/reports/G02_Final_report_DRAFT.pdf` (source `docs/reports/final/report.md`). Team review, then fill in individual contributions and the AI-tool-use statement | all | **23 Dec (ILIAS)** |
+| Final report: `docs/reports/G02_Final_report.pdf` (source `docs/reports/final/report.md`). Team review, then fill in individual contributions and the AI-tool-use statement | all | **23 Dec (ILIAS)** |
 
 ## Words you'll see
 
