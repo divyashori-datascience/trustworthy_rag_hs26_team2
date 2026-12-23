@@ -950,6 +950,70 @@ per-category tables are kept out of the public repository, because
 together with the public test questions they would hint at the private
 labels.
 
+\hypertarget{our-own-benchmark-cases}{%
+\subsection{5.9 Our own benchmark cases}\label{our-own-benchmark-cases}}
+
+Eight of our ten contributed cases were used: five in the development
+benchmark and three in the held-out test (G02-003, G02-004, G02-010).
+The five development cases are part of every development result above,
+and §5.5 shows that the results hold without them. The three held-out
+cases all expect ANSWER:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Case (category)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What the system answered, 3 runs
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Reference confidence
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Our confidence
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Gate
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+G02-004 (temporal) & Correct in all runs: the fees were last adjusted in
+2004 & 0.91--0.94 & 0.84--0.91 & kept \\
+G02-010 (recovery-triggering, ``Rossler'' without umlaut) & Run 1
+complete; runs 2--3 name the winner but say the chunks do not describe
+his research (partial) & 0.85--0.86 & 0.56 (complete), 0.46--0.48
+(partial) & kept \\
+G02-003 (difficult retrieval) & Correct in all runs, but every answer
+ends with an unrequested disclaimer (``the chunks do not mention
+fibrinogen\ldots{}'') & 0.88 & 0.20--0.56 & kept \\
+\end{longtable}
+
+Correctness here is our reading of the answers against the reference
+answers.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The gate never withheld an answer to our own questions.} The
+  system found the right article despite the spelling variant in all
+  three runs of G02-010.
+\item
+  \textbf{The ranking moves in the right direction.} The complete
+  G02-010 answer scores above the two partial ones, and the clean
+  G02-004 answer stays at the top. The reference confidence is about
+  0.85--0.94 for all nine answers.
+\item
+  \textbf{One weakness is visible.} Correct answers that end with an
+  unrequested disclaimer get a low score (G02-003, down to 0.20),
+  because the answer-text signals read ``do not mention'' as a
+  non-answer. A finer check, asking whether the disclaimer concerns the
+  fact that was asked for, would avoid this.
+\end{itemize}
+
 \hypertarget{worked-examples-real-runs-development-benchmark}{%
 \section{6. Worked examples (real runs, development
 benchmark)}\label{worked-examples-real-runs-development-benchmark}}

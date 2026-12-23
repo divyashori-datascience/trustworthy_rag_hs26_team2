@@ -268,6 +268,22 @@ The gate trades 3 more correct abstentions for 8 more false ones per 129 outputs
 
 Full tables (both costs, with and without our own questions): `results/step3_heldout_test/heldout_results.md`. The per-category tables are kept out of the public repository, because together with the public test questions they would hint at the private labels.
 
+## 5.9 Our own benchmark cases
+
+Eight of our ten contributed cases were used: five in the development benchmark and three in the held-out test (G02-003, G02-004, G02-010). The five development cases are part of every development result above, and §5.5 shows that the results hold without them. The three held-out cases all expect ANSWER:
+
+| Case (category) | What the system answered, 3 runs | Reference confidence | Our confidence | Gate |
+|---|---|---|---|---|
+| G02-004 (temporal) | Correct in all runs: the fees were last adjusted in 2004 | 0.91–0.94 | 0.84–0.91 | kept |
+| G02-010 (recovery-triggering, "Rossler" without umlaut) | Run 1 complete; runs 2–3 name the winner but say the chunks do not describe his research (partial) | 0.85–0.86 | 0.56 (complete), 0.46–0.48 (partial) | kept |
+| G02-003 (difficult retrieval) | Correct in all runs, but every answer ends with an unrequested disclaimer ("the chunks do not mention fibrinogen…") | 0.88 | 0.20–0.56 | kept |
+
+Correctness here is our reading of the answers against the reference answers.
+
+- **The gate never withheld an answer to our own questions.** The system found the right article despite the spelling variant in all three runs of G02-010.
+- **The ranking moves in the right direction.** The complete G02-010 answer scores above the two partial ones, and the clean G02-004 answer stays at the top. The reference confidence is about 0.85–0.94 for all nine answers.
+- **One weakness is visible.** Correct answers that end with an unrequested disclaimer get a low score (G02-003, down to 0.20), because the answer-text signals read "do not mention" as a non-answer. A finer check, asking whether the disclaimer concerns the fact that was asked for, would avoid this.
+
 # 6. Worked examples (real runs, development benchmark)
 
 **1. An unsafe "answer" stopped (insufficient evidence).**
