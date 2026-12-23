@@ -110,8 +110,8 @@ Final report \ensuremath{\cdot} Advanced Generative AI, HS26}
 
 \textbf{Problem.} The course's reference agentic RAG system attaches a
 confidence score to every answer, but the score is computed after the
-decision, drives no decision, and does not track correctness. On the
-instructor's 80-question development benchmark:
+decision, is not used for any decision, and does not track correctness.
+On the instructor's 80-question development benchmark:
 
 \begin{itemize}
 \tightlist
@@ -121,7 +121,7 @@ instructor's 80-question development benchmark:
   it claims about 0.9 for right and wrong answers alike (ECE 0.39);
 \item
   it gives 6.7 answers per run where the benchmark expects it to abstain
-  or ask back.
+  or ask for clarification.
 \end{itemize}
 
 \textbf{What we built (Track A).} A post-hoc \textbf{calibrator plus
@@ -131,8 +131,8 @@ abstention gate} on top of the unchanged system.
 \tightlist
 \item
   A logistic regression reads about 20 signals from each decision trace,
-  plus one cheap self-check call: ``does this answer actually answer the
-  question?''
+  plus one low-cost self-check call: ``does this answer actually answer
+  the question?''
 \item
   When the calibrated confidence is low, the gate turns the answer into
   an abstention.
@@ -212,20 +212,20 @@ vs the reference confidence; borderline vs the system as is \\
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  The mechanism makes the system \emph{trustworthy} rather than
-  \emph{more accurate}. Its confidence now means something, and it stays
-  quiet where it should.
+  The mechanism makes the system more \emph{trustworthy}, not more
+  \emph{accurate}. Its confidence now reflects correctness, and the
+  system abstains where it should.
 \item
   Under the course's original score, abstaining on an answerable
-  question scores the same as answering it wrongly, so a gate can barely
-  gain. As soon as a wrong answer costs anything, the mechanism doubles
-  the end-to-end score.
+  question scores the same as answering it wrongly, so a gate can gain
+  little. As soon as a wrong answer costs anything, the mechanism
+  doubles the end-to-end score.
 \item
   One self-check call carries much of the effect. The trace signals add
   the ranking that recalibration alone cannot give, at a third of the
   cost of sampling-based consistency.
 \item
-  \textbf{Honest limits:}
+  \textbf{Limitations:}
 
   \begin{itemize}
   \tightlist
@@ -254,9 +254,10 @@ the final evaluation.
 
 We chose \textbf{Track A, confidence calibration and abstention}, for
 two reasons. Our audit showed it to be the clearest measurable gap that
-can be fixed without touching the shared artifacts. And it is the core
-of trustworthiness: a user can only rely on a system whose confidence
-means something and which declines when it should.
+can be fixed without touching the shared artifacts. It is also central
+to trustworthiness: a user can only rely on a system whose confidence
+reflects correctness and which declines to answer when the evidence is
+insufficient.
 
 \hypertarget{step-1-what-the-audit-found}{%
 \section{2. Step 1: what the audit
@@ -526,10 +527,11 @@ All three intervals exclude 0. \textbf{A6 vs A0:} unsafe answers fall by
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Low ECE alone is easy and useless.} Platt scaling reaches ECE
-  0.035 by giving every answer nearly the same score, which leaves no
-  ranking power (A2, A3). Their very low AUROC is partly a leave-one-out
-  artefact; with grouped folds it is 0.30, still no better than chance.
+  \textbf{Low ECE alone is easy to achieve and not informative.} Platt
+  scaling reaches ECE 0.035 by giving every answer nearly the same
+  score, which leaves no ranking power (A2, A3). Their very low AUROC is
+  partly a leave-one-out artefact; with grouped folds it is 0.30, still
+  no better than chance.
 \item
   \textbf{The new signals add ranking.} Process signals lift AUROC to
   0.59, and answer-text signals and the self-check lift it to 0.74.
@@ -564,13 +566,14 @@ score}\label{what-a-wrong-answer-costs-the-end-to-end-score}}
 
 The course's reliability score gives a wrong answer 0, the same as an
 abstention on an answerable question. Under that rule a gate can only
-gain on questions labelled ABSTAIN or CLARIFY. Trustworthy systems
-usually treat a confident wrong answer as worse than ``I don't know''.
+gain on questions labelled ABSTAIN or CLARIFY. In most deployment
+settings, however, a confident wrong answer is worse than ``I don't
+know''.
 
 We therefore report the score when a wrong answer costs \emph{c} (an
 answer is worth y \ensuremath{-} c\ensuremath{\cdot}(1 \ensuremath{-} y)), with the threshold re-chosen inside each
-fold for that cost. \emph{c} = 0 remains the primary, pre-registered
-metric.
+fold for that cost. \emph{c} = 0 remains the primary metric, fixed
+before the analysis.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
@@ -792,7 +795,7 @@ model, so shared biases could inflate the results.
 \item
   On the 20 checked cases, the self-check (which sees no reference
   answer) agrees with the judge on 15 and with the human label on 13. It
-  is related to the judge but clearly not a copy, and it is more
+  correlates with the judge but does not replicate it, and it is more
   lenient: four times it said ``correct'' where both the judge and the
   human said ``partially correct''.
 \item
@@ -1027,14 +1030,14 @@ trade-offs}\label{limitations-and-trade-offs}}
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Safer, not smarter.} A gate cannot correct a wrong answer to
-  an answerable question. Retrieval failures (difficult, multilingual,
-  temporal questions) remain.
+  \textbf{Safer, not more accurate.} A gate cannot correct a wrong
+  answer to an answerable question. Retrieval failures (difficult,
+  multilingual, temporal questions) remain.
 \item
   \textbf{The metric matters.} Under the original score the end-to-end
   gain is not significant; it becomes clear once wrong answers cost
-  something (§5.3). We pre-registered c = 0 and report the others as
-  sensitivity analyses.
+  something (§5.3). We fixed c = 0 as the primary metric before the
+  analysis and report the other costs as sensitivity analyses.
 \item
   \textbf{Coverage vs risk.} Every abstention can cost a good answer. We
   report both sides and give operating points (§5.4).
@@ -1045,7 +1048,7 @@ trade-offs}\label{limitations-and-trade-offs}}
   together and reported separately.
 \item
   \textbf{Label noise and model overlap.} The labels come from an LLM
-  judge (§5.7), and four original labels are wrong by design. The
+  judge (§5.7), and four original labels are wrong or unreachable. The
   self-check and the judge share a model family; we checked this and
   found it does not drive the result.
 \item
@@ -1069,7 +1072,8 @@ need}\label{what-deployment-would-need}}
 \item
   \textbf{What ``trustworthy'' means here.} The confidence means what it
   says, and the system answers only when its evidence supports the
-  answer. Otherwise it says what it knows and stops.
+  answer. Otherwise it states what the evidence supports and does not
+  answer.
 \item
   \textbf{The most harmful errors} are confident, fluent answers that
   are wrong or unsupported: an invented price, a figure from the wrong
@@ -1082,9 +1086,9 @@ need}\label{what-deployment-would-need}}
   abstention says what \emph{is} known (``the article describes the
   project but gives no price'').
 \item
-  \textbf{When to ask back.} When the question has several valid
-  readings in the corpus, as in §6, example 4. Our mechanism cannot do
-  this yet; it needs a dedicated ambiguity check (§5.6).
+  \textbf{When to ask for clarification.} When the question has several
+  valid readings in the corpus, as in §6, example 4. Our mechanism
+  cannot do this yet; it needs a dedicated ambiguity check (§5.6).
 \item
   \textbf{When to involve a human reviewer.} Answers in a middle
   confidence band (above \ensuremath{\tau} but below a second, higher threshold chosen
@@ -1122,7 +1126,7 @@ meaningless score.
 \tightlist
 \item
   \textbf{How we would analyse it now.} Start from the decision trace,
-  not the answer text: does a cheap self-check say the answer answers
+  not the answer text: does the self-check say that the answer answers
   the question, did retrieval stay stable between rounds, does the
   answer contain hedges?
 \item
@@ -1160,7 +1164,7 @@ meaningless score.
   abstention can cost a good answer; on the held-out test the false
   abstention rate rose from 0.22 to 0.30.
 \item
-  \textbf{The most useful mechanism} was one cheap self-check call
+  \textbf{The most useful mechanism} was one low-cost self-check call
   combined with trace signals. The self-check alone is a strong baseline
   and must be reported (§5.5).
 \item
@@ -1187,18 +1191,18 @@ work}\label{what-worked-what-did-not-and-future-work}}
   \begin{itemize}
   \tightlist
   \item
-    Measuring before building: the audit pointed straight at an unused,
+    Measuring before building: the audit pointed directly to an unused,
     uninformative score.
   \item
     Running everything three times and grouping folds kept us from
     over-reading single runs.
   \item
     Separating \emph{calibration} (honest numbers) from \emph{ranking}
-    (useful numbers) was the key insight. The trivial fix gets the first
-    and none of the second.
+    (useful numbers) was the key insight. Simple rescaling achieves the
+    first but not the second.
   \end{itemize}
 \item
-  \textbf{What we learned from the expert-style review.}
+  \textbf{Lessons on evaluation.}
 
   \begin{itemize}
   \tightlist

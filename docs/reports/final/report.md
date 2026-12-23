@@ -7,15 +7,15 @@ date: "December 2026"
 
 # Summary
 
-**Problem.** The course's reference agentic RAG system attaches a confidence score to every answer, but the score is computed after the decision, drives no decision, and does not track correctness. On the instructor's 80-question development benchmark:
+**Problem.** The course's reference agentic RAG system attaches a confidence score to every answer, but the score is computed after the decision, is not used for any decision, and does not track correctness. On the instructor's 80-question development benchmark:
 
 - it ranks answers no better than chance (AUROC 0.46);
 - it claims about 0.9 for right and wrong answers alike (ECE 0.39);
-- it gives 6.7 answers per run where the benchmark expects it to abstain or ask back.
+- it gives 6.7 answers per run where the benchmark expects it to abstain or ask for clarification.
 
 **What we built (Track A).** A post-hoc **calibrator plus abstention gate** on top of the unchanged system.
 
-- A logistic regression reads about 20 signals from each decision trace, plus one cheap self-check call: "does this answer actually answer the question?"
+- A logistic regression reads about 20 signals from each decision trace, plus one low-cost self-check call: "does this answer actually answer the question?"
 - When the calibrated confidence is low, the gate turns the answer into an abstention.
 
 **Results** (3 runs, leave-one-question-out, 95% bootstrap intervals; all effects marked "yes" also hold with family-grouped folds and without our own benchmark questions):
@@ -42,10 +42,10 @@ date: "December 2026"
 
 **Main messages.**
 
-1. The mechanism makes the system *trustworthy* rather than *more accurate*. Its confidence now means something, and it stays quiet where it should.
-2. Under the course's original score, abstaining on an answerable question scores the same as answering it wrongly, so a gate can barely gain. As soon as a wrong answer costs anything, the mechanism doubles the end-to-end score.
+1. The mechanism makes the system more *trustworthy*, not more *accurate*. Its confidence now reflects correctness, and the system abstains where it should.
+2. Under the course's original score, abstaining on an answerable question scores the same as answering it wrongly, so a gate can gain little. As soon as a wrong answer costs anything, the mechanism doubles the end-to-end score.
 3. One self-check call carries much of the effect. The trace signals add the ranking that recalibration alone cannot give, at a third of the cost of sampling-based consistency.
-4. **Honest limits:**
+4. **Limitations:**
    - A gate cannot fix wrong answers on answerable questions.
    - Ambiguous questions need better ambiguity detection; our clarify-branch attempt showed this.
    - On the 43 held-out questions every effect points the same way as on the development benchmark, but with this few questions most intervals include 0 (§5.8).
@@ -54,7 +54,7 @@ date: "December 2026"
 
 The course provides a reference agentic RAG system over about 7,500 chunks of ETH news. Its agents are a profiler, multi-mode retrieval, an evidence analyser, a generator, a verifier, and a policy controller with up to two recoveries. Groups audit it (Step 1), contribute benchmark cases (Step 2), then improve one weakness and evaluate the improvement rigorously (Step 3). A held-out test set of 43 questions is reserved for the final evaluation.
 
-We chose **Track A, confidence calibration and abstention**, for two reasons. Our audit showed it to be the clearest measurable gap that can be fixed without touching the shared artifacts. And it is the core of trustworthiness: a user can only rely on a system whose confidence means something and which declines when it should.
+We chose **Track A, confidence calibration and abstention**, for two reasons. Our audit showed it to be the clearest measurable gap that can be fixed without touching the shared artifacts. It is also central to trustworthiness: a user can only rely on a system whose confidence reflects correctness and which declines to answer when the evidence is insufficient.
 
 # 2. Step 1: what the audit found
 
@@ -143,7 +143,7 @@ The instructor merged all groups' cases into the **80-question development bench
 
 All three intervals exclude 0. **A6 vs A0:** unsafe answers fall by 0.7 to 6.3 per run.
 
-- **Low ECE alone is easy and useless.** Platt scaling reaches ECE 0.035 by giving every answer nearly the same score, which leaves no ranking power (A2, A3). Their very low AUROC is partly a leave-one-out artefact; with grouped folds it is 0.30, still no better than chance.
+- **Low ECE alone is easy to achieve and not informative.** Platt scaling reaches ECE 0.035 by giving every answer nearly the same score, which leaves no ranking power (A2, A3). Their very low AUROC is partly a leave-one-out artefact; with grouped folds it is 0.30, still no better than chance.
 - **The new signals add ranking.** Process signals lift AUROC to 0.59, and answer-text signals and the self-check lift it to 0.74.
 - **Stable model.** The four strongest standardised coefficients keep their sign in at least 90% of folds: self-check +0.77, answer length −0.67, retrieval stability +0.64, retrieval mode changed +0.53 (`results/step3_dev_runs/extras.md`).
 - **The result does not depend on the hedge list.** Without it, AUROC is 0.71 (A7). The list was written after Step 1, so this guards against tuning to what we had seen.
@@ -153,9 +153,9 @@ All three intervals exclude 0. **A6 vs A0:** unsafe answers fall by 0.7 to 6.3 p
 
 ## 5.3 What a wrong answer costs: the end-to-end score
 
-The course's reliability score gives a wrong answer 0, the same as an abstention on an answerable question. Under that rule a gate can only gain on questions labelled ABSTAIN or CLARIFY. Trustworthy systems usually treat a confident wrong answer as worse than "I don't know".
+The course's reliability score gives a wrong answer 0, the same as an abstention on an answerable question. Under that rule a gate can only gain on questions labelled ABSTAIN or CLARIFY. In most deployment settings, however, a confident wrong answer is worse than "I don't know".
 
-We therefore report the score when a wrong answer costs *c* (an answer is worth y − c·(1 − y)), with the threshold re-chosen inside each fold for that cost. *c* = 0 remains the primary, pre-registered metric.
+We therefore report the score when a wrong answer costs *c* (an answer is worth y − c·(1 − y)), with the threshold re-chosen inside each fold for that cost. *c* = 0 remains the primary metric, fixed before the analysis.
 
 | Reliability score (dev, leave-one-question-out) | c = 0 | c = 0.5 | c = 1 |
 |---|---|---|---|
@@ -227,7 +227,7 @@ The labels are usable but noisy. The noise affects all configurations equally, s
 
 **The self-check.** The self-check and the judge use the same small model, so shared biases could inflate the results.
 
-- On the 20 checked cases, the self-check (which sees no reference answer) agrees with the judge on 15 and with the human label on 13. It is related to the judge but clearly not a copy, and it is more lenient: four times it said "correct" where both the judge and the human said "partially correct".
+- On the 20 checked cases, the self-check (which sees no reference answer) agrees with the judge on 15 and with the human label on 13. It correlates with the judge but does not replicate it, and it is more lenient: four times it said "correct" where both the judge and the human said "partially correct".
 - Without the self-check (A5), AUROC is still 0.72. The ranking gain therefore does not rest on this one feature.
 
 ## 5.8 Held-out test (protocol fixed before release)
@@ -302,21 +302,21 @@ The profiler did not flag the question as ambiguous. Better ambiguity detection 
 
 # 7. Limitations and trade-offs
 
-- **Safer, not smarter.** A gate cannot correct a wrong answer to an answerable question. Retrieval failures (difficult, multilingual, temporal questions) remain.
-- **The metric matters.** Under the original score the end-to-end gain is not significant; it becomes clear once wrong answers cost something (§5.3). We pre-registered c = 0 and report the others as sensitivity analyses.
+- **Safer, not more accurate.** A gate cannot correct a wrong answer to an answerable question. Retrieval failures (difficult, multilingual, temporal questions) remain.
+- **The metric matters.** Under the original score the end-to-end gain is not significant; it becomes clear once wrong answers cost something (§5.3). We fixed c = 0 as the primary metric before the analysis and report the other costs as sensitivity analyses.
 - **Coverage vs risk.** Every abstention can cost a good answer. We report both sides and give operating points (§5.4).
 - **Small data.** The study covers 80 + 25 questions over 3 runs, so folds and bootstrap are grouped. τ is chosen on in-sample fold predictions but was stable. Dev and original questions are fitted together and reported separately.
-- **Label noise and model overlap.** The labels come from an LLM judge (§5.7), and four original labels are wrong by design. The self-check and the judge share a model family; we checked this and found it does not drive the result.
+- **Label noise and model overlap.** The labels come from an LLM judge (§5.7), and four original labels are wrong or unreachable. The self-check and the judge share a model family; we checked this and found it does not drive the result.
 - **Generalisation.** On the 43 held-out questions the effects keep their direction, but only AURC and, once wrong answers cost something, the unsafe answers and the end-to-end score against the reference confidence are clear (§5.8). More test questions would be needed to confirm the rest.
 
 # 8. Reflection and deployment readiness
 
 ## 8.1 What deployment would need
 
-- **What "trustworthy" means here.** The confidence means what it says, and the system answers only when its evidence supports the answer. Otherwise it says what it knows and stops.
+- **What "trustworthy" means here.** The confidence means what it says, and the system answers only when its evidence supports the answer. Otherwise it states what the evidence supports and does not answer.
 - **The most harmful errors** are confident, fluent answers that are wrong or unsupported: an invented price, a figure from the wrong year, an accepted false premise. A missed answer costs less, because the user can look elsewhere. The cost-sensitive score (c = 1) puts this into the evaluation.
 - **When to abstain.** When the calibrated confidence is below τ, and always when the corpus does not contain the fact. A good abstention says what *is* known ("the article describes the project but gives no price").
-- **When to ask back.** When the question has several valid readings in the corpus, as in §6, example 4. Our mechanism cannot do this yet; it needs a dedicated ambiguity check (§5.6).
+- **When to ask for clarification.** When the question has several valid readings in the corpus, as in §6, example 4. Our mechanism cannot do this yet; it needs a dedicated ambiguity check (§5.6).
 - **When to involve a human reviewer.** Answers in a middle confidence band (above τ but below a second, higher threshold chosen from the operating points in §5.4), answers about people, money or personal matters ("Who should I contact if I have a problem at ETH?"), and answers where the evidence conflicts. The operating points give the size of the review queue for each threshold.
 - **What to monitor.** Weekly answer and abstention rates; the distribution of calibrated confidence and the self-check "no" rate (drift); the share of hedged answers; latency and cost per question; and a small weekly sample of answers graded by people, to re-check calibration (ECE, reliability table) and refit when it drifts. The calibrator must be refitted after every model or index update, because its inputs come from the models and the retriever.
 - **Before real use.** Refit and validate on a larger labelled set of real user questions; consider thresholds per question type; add ambiguity detection and reranking (§8.4); agree a retention and privacy policy for decision traces, which contain user questions.
@@ -325,7 +325,7 @@ The profiler did not flag the question as ambiguous. Better ambiguity detection 
 
 In Step 1 we analysed **Q20** (student number projections). The system answered *"The provided chunks do not give specific numerical projections…"*, filed it as ANSWER and gave it a confidence of 0.91. The gold facts are in no indexed chunk, so the right action was to abstain. We read it then as a coverage problem plus a meaningless score.
 
-- **How we would analyse it now.** Start from the decision trace, not the answer text: does a cheap self-check say the answer answers the question, did retrieval stay stable between rounds, does the answer contain hedges?
+- **How we would analyse it now.** Start from the decision trace, not the answer text: does the self-check say that the answer answers the question, did retrieval stay stable between rounds, does the answer contain hedges?
 - **Did the diagnosis change?** Partly. The coverage problem is real, but the bigger failure is that the final *action* (ANSWER) contradicts the answer's own content, and nothing in the system noticed.
 - **The most important signal** is the self-check, together with retrieval stability (§4).
 - **The right action** is ABSTAIN, with a statement of what the corpus does say.
@@ -335,17 +335,17 @@ In Step 1 we analysed **Q20** (student number projections). The system answered 
 
 - **What changed in our understanding of RAG reliability.** We started from "better retrieval gives better answers". We ended with "the system must know when its answer is not supported", and most of the signals for that are already in the decision trace.
 - **The hardest trade-off** was coverage against abstention. Every abstention can cost a good answer; on the held-out test the false abstention rate rose from 0.22 to 0.30.
-- **The most useful mechanism** was one cheap self-check call combined with trace signals. The self-check alone is a strong baseline and must be reported (§5.5).
+- **The most useful mechanism** was one low-cost self-check call combined with trace signals. The self-check alone is a strong baseline and must be reported (§5.5).
 - **What surprised us.** The original reliability score barely moves even when unsafe answers fall, and LLM-judge labels are noisy (blind agreement 8 of 20 before a rubric).
 - **What we learned about evaluating GenAI systems.** Repeat runs and report intervals; group folds by question family; write the labelling rubric before anyone labels; freeze the system before the test set is released; report simple baselines next to the full mechanism.
 
 ## 8.4 What worked, what did not, and future work
 
 - **What worked.**
-  - Measuring before building: the audit pointed straight at an unused, uninformative score.
+  - Measuring before building: the audit pointed directly to an unused, uninformative score.
   - Running everything three times and grouping folds kept us from over-reading single runs.
-  - Separating *calibration* (honest numbers) from *ranking* (useful numbers) was the key insight. The trivial fix gets the first and none of the second.
-- **What we learned from the expert-style review.**
+  - Separating *calibration* (honest numbers) from *ranking* (useful numbers) was the key insight. Simple rescaling achieves the first but not the second.
+- **Lessons on evaluation.**
   - The evaluation metric itself can hide the value of abstention, so the cost of a wrong answer has to be part of the design.
   - Simple baselines (one self-check call) are strong and must be reported.
   - An LLM-judged benchmark needs a written rubric before anyone labels anything.
