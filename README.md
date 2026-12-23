@@ -18,15 +18,18 @@ On the instructor's 80-question development benchmark (3 runs, leave-one-questio
 
 All effects marked in bold hold with folds grouped by question family and without our own benchmark questions. The mechanism makes the system **more trustworthy, not more accurate**: a gate can hold back a bad answer but cannot turn it into a good one. The development benchmark was written by all groups to break the system, which is why absolute scores are low. Every number above compares the two systems on the same questions.
 
+**Held-out test** (43 new questions × 3 runs, configuration frozen before release, applied once): every effect points the same way. AUROC 0.58 → 0.78 and AURC 0.31 → 0.18; with a wrong answer costing 1, unsafe answers fall from 4.3 to 0 per run and the end-to-end score rises from 0.29 to 0.46. With so few questions, most intervals include 0 (report §5.8, [`results/step3_heldout_test/heldout_results.md`](results/step3_heldout_test/heldout_results.md)).
+
 ## Start here
 
 | If you want to… | Open |
 |---|---|
 | Read the final report | [`docs/reports/G02_Final_report.pdf`](docs/reports/G02_Final_report.pdf) |
+| Find each required deliverable | [`docs/SUBMISSION.md`](docs/SUBMISSION.md) |
 | See the results interactively | [`docs/showcase/index.html`](docs/showcase/index.html): coverage slider on our real predictions, worked examples, team |
 | Understand Step 3 in plain language | [`docs/step3/HANDOVER.md`](docs/step3/HANDOVER.md) |
 | See the full design and every result table | [`docs/step3/design.md`](docs/step3/design.md), [`results/step3_dev_runs/`](results/step3_dev_runs/) |
-| See the held-out test outputs (baseline and improved, with traces) | [`results/step3_heldout_test/`](results/step3_heldout_test/) · notebook: [`notebooks/03_heldout_test.ipynb`](notebooks/03_heldout_test.ipynb) |
+| See the held-out test (outputs, traces, results) | [`results/step3_heldout_test/`](results/step3_heldout_test/) · notebooks: [`03_heldout_test`](notebooks/03_heldout_test.ipynb), [`03b_heldout_phaseB_light`](notebooks/03b_heldout_phaseB_light.ipynb) |
 
 ## Project steps
 

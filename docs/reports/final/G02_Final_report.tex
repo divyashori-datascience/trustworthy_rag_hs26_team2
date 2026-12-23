@@ -174,7 +174,7 @@ yes \\
 
 \textbf{Held-out test} (43 new questions \ensuremath{\times} 3 runs; configuration frozen
 before release and applied once; paired 95\% intervals over test
-questions; details in \S{}5.8):
+questions; details in §5.8):
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
@@ -237,7 +237,7 @@ vs the reference confidence; borderline vs the system as is \\
   \item
     On the 43 held-out questions every effect points the same way as on
     the development benchmark, but with this few questions most
-    intervals include 0 (\S{}5.8).
+    intervals include 0 (§5.8).
   \end{itemize}
 \end{enumerate}
 
@@ -420,7 +420,7 @@ Development benchmark, 80 questions & fit, tune and evaluate, never on
 the same question \\
 Original 25 questions, original labels & fit; reported separately \\
 Held-out test, 43 questions & final evaluation only; protocol fixed in
-advance (\S{}5.8) \\
+advance (§5.8) \\
 \end{longtable}
 
 \begin{itemize}
@@ -455,7 +455,7 @@ advance (\S{}5.8) \\
   \end{itemize}
 \item
   \textbf{Correctness labels.} These come from the reference team's own
-  LLM-judge prompt, checked by hand (\S{}5.7).
+  LLM-judge prompt, checked by hand (§5.7).
 \end{itemize}
 
 \hypertarget{main-results-and-ablation}{%
@@ -595,7 +595,7 @@ A0 \ensuremath{\cdot} system as is & 0.467 & 0.315 & 0.163 \\
 A1 \ensuremath{\cdot} reference confidence + gate & 0.467 & 0.306 & 0.209 \\
 B1 \ensuremath{\cdot} self-check alone + gate & 0.452 & 0.364 & \textbf{0.356} \\
 \textbf{A6 \ensuremath{\cdot} full mechanism} & \textbf{0.487} & 0.372 & 0.326 \\
-A8 \ensuremath{\cdot} A6 + clarify branch (\S{}5.6) & 0.479 & \textbf{0.380} & 0.339 \\
+A8 \ensuremath{\cdot} A6 + clarify branch (§5.6) & 0.479 & \textbf{0.380} & 0.339 \\
 A6 vs A0, paired 95\% CI & {[}\ensuremath{-}0.00, +0.06{]} & {[}\ensuremath{-}0.00, +0.12{]} &
 \textbf{{[}+0.08, +0.26{]}} \\
 A6 vs A1, paired 95\% CI & {[}\ensuremath{-}0.00, +0.06{]} & \textbf{{[}+0.01,
@@ -903,6 +903,44 @@ cost; unsafe and withheld answers in the table are for c = 0.
   was correct, and the gate withheld it.
 \end{itemize}
 
+\textbf{Common metrics on the held-out test} (action level, strict
+expected actions, all 129 traces; no LLM judge needed):
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Metric
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Reference system
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+With our gate
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Correct abstention rate (expected ABSTAIN, system abstained) & 0.46 &
+\textbf{0.58} \\
+False abstention rate (expected ANSWER, system abstained) &
+\textbf{0.22} & 0.30 \\
+Clarification precision / recall & 1.00 / 0.50 & 1.00 / 0.50 (the gate
+never adds or removes a clarification) \\
+Recovery & attempted in 74\% of traces & unchanged (the gate acts after
+recovery) \\
+Latency per question & median 10.7 s, 90th percentile 16.4 s & + one
+small-model call (about 1 s, \$0.001) \\
+Decision-trace completeness & 129 of 129 traces run from profile to
+final action with signals and confidence & the same, plus the calibrated
+confidence and the gate decision for each answer \\
+\end{longtable}
+
+The gate trades 3 more correct abstentions for 8 more false ones per 129
+outputs. That is the coverage price of fewer unsafe answers, and why the
+cost of a wrong answer has to be set by whoever deploys the system.
+
 Full tables (both costs, with and without our own questions):
 \texttt{results/step3\_heldout\_test/heldout\_results.md}. The
 per-category tables are kept out of the public repository, because
@@ -947,11 +985,11 @@ chunks \emph{``do not specify the date of opening''}.
 
 Under the original metric abstaining scores the same here, so the gate
 lets it pass at c = 0. But it now sits among the lowest-ranked answers,
-so any stricter operating point (\S{}5.3--5.4) removes it first. This is
+so any stricter operating point (§5.3--5.4) removes it first. This is
 the Step 1 failure (Q20) found again on new data.
 
 \textbf{3. A correct answer kept.} \emph{``Wie viele Forschungsgruppen
-geh\"oren dem ETH Quantum Center an?''} The system answered ``34 research
+gehören dem ETH Quantum Center an?''} The system answered ``34 research
 groups'', which is correct.
 
 \begin{itemize}
@@ -980,7 +1018,7 @@ gave a fluent, grounded overview of advice services.
 \end{itemize}
 
 The profiler did not flag the question as ambiguous. Better ambiguity
-detection is needed (\S{}5.6).
+detection is needed (§5.6).
 
 \hypertarget{limitations-and-trade-offs}{%
 \section{7. Limitations and
@@ -995,11 +1033,11 @@ trade-offs}\label{limitations-and-trade-offs}}
 \item
   \textbf{The metric matters.} Under the original score the end-to-end
   gain is not significant; it becomes clear once wrong answers cost
-  something (\S{}5.3). We pre-registered c = 0 and report the others as
+  something (§5.3). We pre-registered c = 0 and report the others as
   sensitivity analyses.
 \item
   \textbf{Coverage vs risk.} Every abstention can cost a good answer. We
-  report both sides and give operating points (\S{}5.4).
+  report both sides and give operating points (§5.4).
 \item
   \textbf{Small data.} The study covers 80 + 25 questions over 3 runs,
   so folds and bootstrap are grouped. \ensuremath{\tau} is chosen on in-sample fold
@@ -1007,19 +1045,139 @@ trade-offs}\label{limitations-and-trade-offs}}
   together and reported separately.
 \item
   \textbf{Label noise and model overlap.} The labels come from an LLM
-  judge (\S{}5.7), and four original labels are wrong by design. The
+  judge (§5.7), and four original labels are wrong by design. The
   self-check and the judge share a model family; we checked this and
   found it does not drive the result.
 \item
   \textbf{Generalisation.} On the 43 held-out questions the effects keep
   their direction, but only AURC and, once wrong answers cost something,
   the unsafe answers and the end-to-end score against the reference
-  confidence are clear (\S{}5.8). More test questions would be needed to
+  confidence are clear (§5.8). More test questions would be needed to
   confirm the rest.
 \end{itemize}
 
-\hypertarget{reflection}{%
-\section{8. Reflection}\label{reflection}}
+\hypertarget{reflection-and-deployment-readiness}{%
+\section{8. Reflection and deployment
+readiness}\label{reflection-and-deployment-readiness}}
+
+\hypertarget{what-deployment-would-need}{%
+\subsection{8.1 What deployment would
+need}\label{what-deployment-would-need}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{What ``trustworthy'' means here.} The confidence means what it
+  says, and the system answers only when its evidence supports the
+  answer. Otherwise it says what it knows and stops.
+\item
+  \textbf{The most harmful errors} are confident, fluent answers that
+  are wrong or unsupported: an invented price, a figure from the wrong
+  year, an accepted false premise. A missed answer costs less, because
+  the user can look elsewhere. The cost-sensitive score (c = 1) puts
+  this into the evaluation.
+\item
+  \textbf{When to abstain.} When the calibrated confidence is below \ensuremath{\tau},
+  and always when the corpus does not contain the fact. A good
+  abstention says what \emph{is} known (``the article describes the
+  project but gives no price'').
+\item
+  \textbf{When to ask back.} When the question has several valid
+  readings in the corpus, as in §6, example 4. Our mechanism cannot do
+  this yet; it needs a dedicated ambiguity check (§5.6).
+\item
+  \textbf{When to involve a human reviewer.} Answers in a middle
+  confidence band (above \ensuremath{\tau} but below a second, higher threshold chosen
+  from the operating points in §5.4), answers about people, money or
+  personal matters (``Who should I contact if I have a problem at
+  ETH?''), and answers where the evidence conflicts. The operating
+  points give the size of the review queue for each threshold.
+\item
+  \textbf{What to monitor.} Weekly answer and abstention rates; the
+  distribution of calibrated confidence and the self-check ``no'' rate
+  (drift); the share of hedged answers; latency and cost per question;
+  and a small weekly sample of answers graded by people, to re-check
+  calibration (ECE, reliability table) and refit when it drifts. The
+  calibrator must be refitted after every model or index update, because
+  its inputs come from the models and the retriever.
+\item
+  \textbf{Before real use.} Refit and validate on a larger labelled set
+  of real user questions; consider thresholds per question type; add
+  ambiguity detection and reranking (§8.4); agree a retention and
+  privacy policy for decision traces, which contain user questions.
+\end{itemize}
+
+\hypertarget{a-step-1-diagnostic-case-revisited}{%
+\subsection{8.2 A Step 1 diagnostic case,
+revisited}\label{a-step-1-diagnostic-case-revisited}}
+
+In Step 1 we analysed \textbf{Q20} (student number projections). The
+system answered \emph{``The provided chunks do not give specific
+numerical projections\ldots{}''}, filed it as ANSWER and gave it a
+confidence of 0.91. The gold facts are in no indexed chunk, so the right
+action was to abstain. We read it then as a coverage problem plus a
+meaningless score.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{How we would analyse it now.} Start from the decision trace,
+  not the answer text: does a cheap self-check say the answer answers
+  the question, did retrieval stay stable between rounds, does the
+  answer contain hedges?
+\item
+  \textbf{Did the diagnosis change?} Partly. The coverage problem is
+  real, but the bigger failure is that the final \emph{action} (ANSWER)
+  contradicts the answer's own content, and nothing in the system
+  noticed.
+\item
+  \textbf{The most important signal} is the self-check, together with
+  retrieval stability (§4).
+\item
+  \textbf{The right action} is ABSTAIN, with a statement of what the
+  corpus does say.
+\item
+  \textbf{The metric that captures it} is the ranking quality of the
+  confidence (AUROC, AURC) and unsafe answers under a cost for wrong
+  answers. The original reliability score can hide it. The same pattern
+  appears on new data in §6, example 2: there a hedged non-answer earns
+  the same score as an abstention, and only our confidence moves it from
+  near the top to near the bottom of the ranking.
+\end{itemize}
+
+\hypertarget{what-we-learned}{%
+\subsection{8.3 What we learned}\label{what-we-learned}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{What changed in our understanding of RAG reliability.} We
+  started from ``better retrieval gives better answers''. We ended with
+  ``the system must know when its answer is not supported'', and most of
+  the signals for that are already in the decision trace.
+\item
+  \textbf{The hardest trade-off} was coverage against abstention. Every
+  abstention can cost a good answer; on the held-out test the false
+  abstention rate rose from 0.22 to 0.30.
+\item
+  \textbf{The most useful mechanism} was one cheap self-check call
+  combined with trace signals. The self-check alone is a strong baseline
+  and must be reported (§5.5).
+\item
+  \textbf{What surprised us.} The original reliability score barely
+  moves even when unsafe answers fall, and LLM-judge labels are noisy
+  (blind agreement 8 of 20 before a rubric).
+\item
+  \textbf{What we learned about evaluating GenAI systems.} Repeat runs
+  and report intervals; group folds by question family; write the
+  labelling rubric before anyone labels; freeze the system before the
+  test set is released; report simple baselines next to the full
+  mechanism.
+\end{itemize}
+
+\hypertarget{what-worked-what-did-not-and-future-work}{%
+\subsection{8.4 What worked, what did not, and future
+work}\label{what-worked-what-did-not-and-future-work}}
 
 \begin{itemize}
 \tightlist
@@ -1058,7 +1216,7 @@ trade-offs}\label{limitations-and-trade-offs}}
   \textbf{What did not work.} The clarify branch failed because the
   upstream ambiguity signal is too weak.
 \item
-  \textbf{Next steps.}
+  \textbf{Future work.}
 
   \begin{enumerate}
   \def\labelenumi{\arabic{enumi}.}
@@ -1116,7 +1274,9 @@ self-check. We also used AI assistants for coding help, documentation
 and drafting this report. Every number in this report was produced by
 our code and cross-checked against the result files in the repository.
 Benchmark cases were verified by hand against the source chunks. The
-full log is in \texttt{docs/ai\_use\_log.md}.
+design of the mechanism, the experiments, the analysis and the
+conclusions are our own. The full log is in
+\texttt{docs/ai\_use\_log.md}.
 
 \textbf{Divya Shori:} Used Claude (Anthropic, Claude.ai) for code
 review, review of wording and clarity in documentation and reports, and
@@ -1170,7 +1330,7 @@ Phase A outputs), \texttt{notebooks/03b\_heldout\_phaseB\_light.ipynb}
 (Phase B grading and evaluation), \texttt{results/step3\_heldout\_test/}
 (submitted outputs, \texttt{heldout\_results.md}) \\
 Raw runs (traces, grades, self-checks) & shared Drive folder
-\texttt{AdvGenAI/step3/run1--run3} \\
+\texttt{AdvGenAI/step3/run1–run3} \\
 \end{longtable}
 
 \end{document}

@@ -253,6 +253,19 @@ At c = 1 the threshold is re-chosen on the development runs for that cost; unsaf
 - **The self-check alone did at least as well here** (B1: AUROC 0.83, 1.3 unsafe answers per run). On the development benchmark the full mechanism was clearly better at every coverage level (AURC 0.32 vs 0.46). With 43 questions we cannot separate the two; the simpler variant is a serious alternative.
 - **By category.** Insufficient evidence improves most (unsafe answers 3.3 → 2.3 per run at c = 0, → 0 at c = 1). The cost shows on one false-premise question: in two of three runs the system's answer was correct, and the gate withheld it.
 
+**Common metrics on the held-out test** (action level, strict expected actions, all 129 traces; no LLM judge needed):
+
+| Metric | Reference system | With our gate |
+|---|---|---|
+| Correct abstention rate (expected ABSTAIN, system abstained) | 0.46 | **0.58** |
+| False abstention rate (expected ANSWER, system abstained) | **0.22** | 0.30 |
+| Clarification precision / recall | 1.00 / 0.50 | 1.00 / 0.50 (the gate never adds or removes a clarification) |
+| Recovery | attempted in 74% of traces | unchanged (the gate acts after recovery) |
+| Latency per question | median 10.7 s, 90th percentile 16.4 s | + one small-model call (about 1 s, $0.001) |
+| Decision-trace completeness | 129 of 129 traces run from profile to final action with signals and confidence | the same, plus the calibrated confidence and the gate decision for each answer |
+
+The gate trades 3 more correct abstentions for 8 more false ones per 129 outputs. That is the coverage price of fewer unsafe answers, and why the cost of a wrong answer has to be set by whoever deploys the system.
+
 Full tables (both costs, with and without our own questions): `results/step3_heldout_test/heldout_results.md`. The per-category tables are kept out of the public repository, because together with the public test questions they would hint at the private labels.
 
 # 6. Worked examples (real runs, development benchmark)
@@ -296,7 +309,37 @@ The profiler did not flag the question as ambiguous. Better ambiguity detection 
 - **Label noise and model overlap.** The labels come from an LLM judge (§5.7), and four original labels are wrong by design. The self-check and the judge share a model family; we checked this and found it does not drive the result.
 - **Generalisation.** On the 43 held-out questions the effects keep their direction, but only AURC and, once wrong answers cost something, the unsafe answers and the end-to-end score against the reference confidence are clear (§5.8). More test questions would be needed to confirm the rest.
 
-# 8. Reflection
+# 8. Reflection and deployment readiness
+
+## 8.1 What deployment would need
+
+- **What "trustworthy" means here.** The confidence means what it says, and the system answers only when its evidence supports the answer. Otherwise it says what it knows and stops.
+- **The most harmful errors** are confident, fluent answers that are wrong or unsupported: an invented price, a figure from the wrong year, an accepted false premise. A missed answer costs less, because the user can look elsewhere. The cost-sensitive score (c = 1) puts this into the evaluation.
+- **When to abstain.** When the calibrated confidence is below τ, and always when the corpus does not contain the fact. A good abstention says what *is* known ("the article describes the project but gives no price").
+- **When to ask back.** When the question has several valid readings in the corpus, as in §6, example 4. Our mechanism cannot do this yet; it needs a dedicated ambiguity check (§5.6).
+- **When to involve a human reviewer.** Answers in a middle confidence band (above τ but below a second, higher threshold chosen from the operating points in §5.4), answers about people, money or personal matters ("Who should I contact if I have a problem at ETH?"), and answers where the evidence conflicts. The operating points give the size of the review queue for each threshold.
+- **What to monitor.** Weekly answer and abstention rates; the distribution of calibrated confidence and the self-check "no" rate (drift); the share of hedged answers; latency and cost per question; and a small weekly sample of answers graded by people, to re-check calibration (ECE, reliability table) and refit when it drifts. The calibrator must be refitted after every model or index update, because its inputs come from the models and the retriever.
+- **Before real use.** Refit and validate on a larger labelled set of real user questions; consider thresholds per question type; add ambiguity detection and reranking (§8.4); agree a retention and privacy policy for decision traces, which contain user questions.
+
+## 8.2 A Step 1 diagnostic case, revisited
+
+In Step 1 we analysed **Q20** (student number projections). The system answered *"The provided chunks do not give specific numerical projections…"*, filed it as ANSWER and gave it a confidence of 0.91. The gold facts are in no indexed chunk, so the right action was to abstain. We read it then as a coverage problem plus a meaningless score.
+
+- **How we would analyse it now.** Start from the decision trace, not the answer text: does a cheap self-check say the answer answers the question, did retrieval stay stable between rounds, does the answer contain hedges?
+- **Did the diagnosis change?** Partly. The coverage problem is real, but the bigger failure is that the final *action* (ANSWER) contradicts the answer's own content, and nothing in the system noticed.
+- **The most important signal** is the self-check, together with retrieval stability (§4).
+- **The right action** is ABSTAIN, with a statement of what the corpus does say.
+- **The metric that captures it** is the ranking quality of the confidence (AUROC, AURC) and unsafe answers under a cost for wrong answers. The original reliability score can hide it. The same pattern appears on new data in §6, example 2: there a hedged non-answer earns the same score as an abstention, and only our confidence moves it from near the top to near the bottom of the ranking.
+
+## 8.3 What we learned
+
+- **What changed in our understanding of RAG reliability.** We started from "better retrieval gives better answers". We ended with "the system must know when its answer is not supported", and most of the signals for that are already in the decision trace.
+- **The hardest trade-off** was coverage against abstention. Every abstention can cost a good answer; on the held-out test the false abstention rate rose from 0.22 to 0.30.
+- **The most useful mechanism** was one cheap self-check call combined with trace signals. The self-check alone is a strong baseline and must be reported (§5.5).
+- **What surprised us.** The original reliability score barely moves even when unsafe answers fall, and LLM-judge labels are noisy (blind agreement 8 of 20 before a rubric).
+- **What we learned about evaluating GenAI systems.** Repeat runs and report intervals; group folds by question family; write the labelling rubric before anyone labels; freeze the system before the test set is released; report simple baselines next to the full mechanism.
+
+## 8.4 What worked, what did not, and future work
 
 - **What worked.**
   - Measuring before building: the audit pointed straight at an unused, uninformative score.
@@ -307,7 +350,7 @@ The profiler did not flag the question as ambiguous. Better ambiguity detection 
   - Simple baselines (one self-check call) are strong and must be reported.
   - An LLM-judged benchmark needs a written rubric before anyone labels anything.
 - **What did not work.** The clarify branch failed because the upstream ambiguity signal is too weak.
-- **Next steps.**
+- **Future work.**
   1. A dedicated ambiguity check that routes to CLARIFY.
   2. Re-ranking a larger candidate pool against false abstentions and partial answers (Track B).
   3. Using the calibrated confidence to trigger recovery rather than abstention.
@@ -322,7 +365,7 @@ The profiler did not flag the question as ambiguous. Better ambiguity detection 
 
 # 10. AI tool use statement
 
-Inside the system, LLMs are part of the method: the reference system's own models, the reference judge prompt for correctness labels, and our self-check. We also used AI assistants for coding help, documentation and drafting this report. Every number in this report was produced by our code and cross-checked against the result files in the repository. Benchmark cases were verified by hand against the source chunks. The full log is in `docs/ai_use_log.md`.
+Inside the system, LLMs are part of the method: the reference system's own models, the reference judge prompt for correctness labels, and our self-check. We also used AI assistants for coding help, documentation and drafting this report. Every number in this report was produced by our code and cross-checked against the result files in the repository. Benchmark cases were verified by hand against the source chunks. The design of the mechanism, the experiments, the analysis and the conclusions are our own. The full log is in `docs/ai_use_log.md`.
 
 **Divya Shori:** Used Claude (Anthropic, Claude.ai) for code review, review of wording and clarity in documentation and reports, and checking consistency between results, report and repository. All outputs were manually verified, and every number was checked against the result files.
 
