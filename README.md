@@ -35,37 +35,35 @@ All effects marked in bold hold with folds grouped by question family and withou
 
 How the project brief's five steps map to the files in this repository:
 
-```mermaid
-flowchart LR
-    P["G02 · Trustworthy Agentic RAG<br/>Track A: calibration + abstention"]
-
-    P --> S1["Step 1 · Audit"]
-    P --> S2["Step 2 · Benchmark"]
-    P --> S3["Step 3 · Improvement"]
-    P --> S4["Step 4 · Evaluation"]
-    P --> S5["Step 5 · Reflection + report"]
-
-    S1 --> S1a["docs/reports/G02_Step1_report.pdf"]
-    S1 --> S1b["docs/audit/ · traces, cases, taxonomy"]
-    S1 --> S1c["notebooks/01_failure_demo.ipynb"]
-
-    S2 --> S2a["benchmark/G02_benchmark.xlsx"]
-    S2 --> S2b["docs/benchmark/ · validation notes"]
-    S2 --> S2c["docs/reports/G02_coverage_gaps.pdf"]
-
-    S3 --> S3a["docs/reports/G02_Step3_track_onepager.pdf"]
-    S3 --> S3b["docs/step3/design.md"]
-    S3 --> S3c["src/ours/improvement/ · mechanism code"]
-    S3 --> S3d["notebooks/02_step3_runs.ipynb"]
-
-    S4 --> S4a["Development benchmark<br/>results/step3_dev_runs/"]
-    S4 --> S4b["Held-out test<br/>results/step3_heldout_test/"]
-    S4b --> S4c["Phase A · outputs + traces<br/>notebooks/03_heldout_test.ipynb"]
-    S4b --> S4d["Phase B · evaluation<br/>notebooks/03b_heldout_phaseB_light.ipynb"]
-
-    S5 --> S5a["docs/reports/G02_Final_report.pdf"]
-    S5 --> S5b["docs/ai_use_log.md"]
-    S5 --> S5c["docs/showcase/index.html"]
+```text
+G02 · Trustworthy Agentic RAG (Track A: calibration + abstention)
+│
+├── Step 1 · Reproduction and failure audit
+│   ├── docs/reports/G02_Step1_report.pdf ........ Step 1 report
+│   ├── docs/audit/ .............................. trace audit, diagnostic cases, failure taxonomy
+│   └── notebooks/01_failure_demo.ipynb .......... demo of the audited cases
+│
+├── Step 2 · Benchmark contribution
+│   ├── benchmark/G02_benchmark.xlsx ............. our 10 validated cases
+│   ├── docs/benchmark/ .......................... validation notes
+│   └── docs/reports/G02_coverage_gaps.pdf ....... index coverage gaps
+│
+├── Step 3 · Improvement (the mechanism)
+│   ├── docs/reports/G02_Step3_track_onepager.pdf  track choice (A vs B)
+│   ├── docs/step3/design.md ..................... design
+│   ├── src/ours/improvement/ .................... code: calibrator + gate
+│   └── notebooks/02_step3_runs.ipynb ............ runs on the development benchmark
+│
+├── Step 4 · Evaluation, calibration and ablation
+│   ├── results/step3_dev_runs/ .................. development benchmark (80 questions × 3 runs)
+│   └── results/step3_heldout_test/ .............. held-out test (43 questions × 3 runs)
+│       ├── Phase A (17 Dec) ..................... notebooks/03_heldout_test.ipynb: frozen config, outputs, traces
+│       └── Phase B (22 Dec) ..................... notebooks/03b_heldout_phaseB_light.ipynb: evaluation
+│
+└── Step 5 · Reflection and final report
+    ├── docs/reports/G02_Final_report.pdf ........ final report
+    ├── docs/ai_use_log.md ....................... AI tool use
+    └── docs/showcase/index.html ................. project page
 ```
 
 The same map with links:
