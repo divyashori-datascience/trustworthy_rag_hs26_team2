@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Knowing when not to answer</title>
-<meta name="claude:search" content="Project page for a university group project on trustworthy retrieval-augmented question answering. It explains a calibrated confidence score and abstention gate for an agentic RAG system, with an interactive slider showing how answer quality changes as the system answers fewer questions. Black and white with a mint accent, results bars, worked examples and the team.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -158,7 +157,7 @@ blockquote{margin:28px 0 0;padding:18px 22px;background:var(--card);border-radiu
   <div><h3>Ambiguity needs its own detector</h3><p>We tried routing stopped answers to a clarifying question. The profiler flagged only 3 of 14 answered ambiguous questions, so it barely helped: a documented negative result.</p></div>
   <div><h3>One self-check does a lot</h3><p>On its own it reaches AUROC 0.66–0.73. Our full mechanism ranks best, and comparing three runs adds nothing on top of it.</p></div>
  </div>
- <p class="mute" style="margin-top:22px">Labels come from an LLM judge, which we checked by hand (blind agreement 8/20; with a rubric, 10 of 12 disputed cases). The 43-question held-out test is run once with a protocol fixed in advance; its results will be added here.</p>
+ <p class="mute" style="margin-top:22px">Labels come from an LLM judge, which we checked by hand (blind agreement 8/20; with a rubric, 10 of 12 disputed cases). On the 43-question held-out test (configuration frozen before release, applied once) every effect points the same way: AUROC 0.58 → 0.78, AURC 0.31 → 0.18, and with wrong answers costing 1, unsafe answers fall from 4.3 to 0 per run and the score rises from 0.29 to 0.46. With so few questions, most intervals include 0 (report §5.8).</p>
 </div></section>
 
 <style>
@@ -173,7 +172,7 @@ blockquote{margin:28px 0 0;padding:18px 22px;background:var(--card);border-radiu
  <div class="ppl">
   <div class="p"><h3>Divya Shori</h3><p>Repository and workflow, reproduction, Step 1 audit and report, benchmark draft, the Step 3 mechanism, evaluation, robustness and extension analyses, held-out protocol, final report.</p></div>
   <div class="p"><h3>Faranak Rahimi</h3><p>Human evaluation of the LLM judge: the blind first rating of 20 verdicts that exposed how differently "correct" can be read.</p></div>
-  <div class="p"><h3>Hanieh Jebeli</h3><p>Benchmark validation, the Track A vs B decision paper, the Q&amp;A slides, and the review that added question families and the calibration-vs-ranking framing.</p></div>
+  <div class="p"><h3>Hanieh Jebeli</h3><p>Benchmark validation, the Track A vs B decision paper, the Q&amp;A slides, and the review that added question families and the calibration-vs-ranking framing, and the held-out Phase B evaluation.</p></div>
  </div>
  <p style="margin-top:26px">Code, notebooks, benchmark and every result file: <a href="https://github.com/divyashori-datascience/trustworthy_rag_hs26_team2">github.com/divyashori-datascience/trustworthy_rag_hs26_team2</a></p>
 </div></section>
