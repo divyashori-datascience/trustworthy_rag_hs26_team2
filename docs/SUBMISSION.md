@@ -27,7 +27,7 @@ This page maps each deliverable in the project brief to where it is.
 | 1 · Reproduction and failure audit (15) | Reproduction, trace audit, diagnostic cases, failure taxonomy | [`docs/reports/G02_Step1_report.pdf`](reports/G02_Step1_report.pdf), [`docs/audit/`](audit/), report §2 |
 | 2 · Benchmark (15) | Validated cases with evidence, categories, expected actions | [`benchmark/G02_benchmark.xlsx`](../benchmark/G02_benchmark.xlsx), report §3 |
 | 3 · Improvement (20) | Track, bottleneck, mechanism, expected effect, metric, trade-off, ablation; before/after examples | [`docs/reports/G02_Step3_track_onepager.pdf`](reports/G02_Step3_track_onepager.pdf), [`docs/step3/design.md`](step3/design.md), report §4 and §6 |
-| 4 · Evaluation, calibration, ablation (15) | Baseline vs improved; ablation; shared benchmark; own cases; calibration and threshold analysis; qualitative examples; trade-offs; common metrics | Report §5.1 to §5.8 (ablation A0 to A8, baselines B1 to B3, operating points, cost sensitivity, judge check, held-out test with common metrics), §6, §7 |
+| 4 · Evaluation, calibration, ablation (15) | Baseline vs improved; ablation; shared benchmark; own cases; calibration and threshold analysis; qualitative examples; trade-offs; common metrics | Report §5.1 to §5.9 (ablation A0 to A8, baselines B1 to B3, operating points, cost sensitivity, judge check, held-out test with common metrics, our own benchmark cases), §6, §7 |
 | 5 · Reflection and deployment (10) | Deployment reflection; Step 1 case revisited; learning reflection; limitations; future work | Report §7 and §8.1 to §8.4 |
 
 ## Held-out test
