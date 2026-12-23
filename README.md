@@ -31,15 +31,67 @@ All effects marked in bold hold with folds grouped by question family and withou
 | See the full design and every result table | [`docs/step3/design.md`](docs/step3/design.md), [`results/step3_dev_runs/`](results/step3_dev_runs/) |
 | See the held-out test (outputs, traces, results) | [`results/step3_heldout_test/`](results/step3_heldout_test/) · notebooks: [`03_heldout_test`](notebooks/03_heldout_test.ipynb), [`03b_heldout_phaseB_light`](notebooks/03b_heldout_phaseB_light.ipynb) |
 
-## Project steps
+## Project map
 
-| Step | What we did | Status | Main files |
-|---|---|---|---|
-| **1 · Audit** | Reproduced the reference system (21/25 actions match), audited all 25 traces, 3 diagnostic cases, failure taxonomy, index-coverage finding | Done | [`docs/reports/G02_Step1_report.pdf`](docs/reports/G02_Step1_report.pdf), [`docs/audit/`](docs/audit/README.md), [`notebooks/01_failure_demo.ipynb`](notebooks/01_failure_demo.ipynb) |
-| **2 · Benchmark** | 10 self-validated cases covering all 9 categories, with chunk IDs; coverage gaps documented separately | Done, submitted 23 Nov | [`benchmark/G02_benchmark.xlsx`](benchmark/G02_benchmark.xlsx), [`docs/benchmark/`](docs/benchmark/README.md) |
-| **3 · Improvement** | Track A: calibrator on decision-trace features plus self-check, abstention gate; ablation A0–A8, baselines, robustness, cost-sensitive scoring, judge check | Done on dev set | [`docs/step3/design.md`](docs/step3/design.md), [`src/ours/improvement/`](src/ours/improvement/), [`notebooks/02_step3_runs.ipynb`](notebooks/02_step3_runs.ipynb) |
-| **Held-out test** | Configuration frozen before testing (SHA-256 in `frozen.json`), then applied once to the 43 test questions × 3 runs; baseline and improved outputs with decision traces submitted 17 Dec | Phase A done; evaluation after the reference answers are released (21 Dec) | [`results/step3_heldout_test/`](results/step3_heldout_test/), [`notebooks/03_heldout_test.ipynb`](notebooks/03_heldout_test.ipynb) |
-| **Final report** | Analyses, results (development and held-out test), limitations, reflection, worked examples, contributions | Final | [`docs/reports/G02_Final_report.pdf`](docs/reports/G02_Final_report.pdf) (source: [`docs/reports/final/`](docs/reports/final/)) |
+How the project brief's five steps map to the files in this repository:
+
+```mermaid
+flowchart LR
+    P["G02 · Trustworthy Agentic RAG<br/>Track A: calibration + abstention"]
+
+    P --> S1["Step 1 · Audit"]
+    P --> S2["Step 2 · Benchmark"]
+    P --> S3["Step 3 · Improvement"]
+    P --> S4["Step 4 · Evaluation"]
+    P --> S5["Step 5 · Reflection + report"]
+
+    S1 --> S1a["docs/reports/G02_Step1_report.pdf"]
+    S1 --> S1b["docs/audit/ · traces, cases, taxonomy"]
+    S1 --> S1c["notebooks/01_failure_demo.ipynb"]
+
+    S2 --> S2a["benchmark/G02_benchmark.xlsx"]
+    S2 --> S2b["docs/benchmark/ · validation notes"]
+    S2 --> S2c["docs/reports/G02_coverage_gaps.pdf"]
+
+    S3 --> S3a["docs/reports/G02_Step3_track_onepager.pdf"]
+    S3 --> S3b["docs/step3/design.md"]
+    S3 --> S3c["src/ours/improvement/ · mechanism code"]
+    S3 --> S3d["notebooks/02_step3_runs.ipynb"]
+
+    S4 --> S4a["Development benchmark<br/>results/step3_dev_runs/"]
+    S4 --> S4b["Held-out test<br/>results/step3_heldout_test/"]
+    S4b --> S4c["Phase A · outputs + traces<br/>notebooks/03_heldout_test.ipynb"]
+    S4b --> S4d["Phase B · evaluation<br/>notebooks/03b_heldout_phaseB_light.ipynb"]
+
+    S5 --> S5a["docs/reports/G02_Final_report.pdf"]
+    S5 --> S5b["docs/ai_use_log.md"]
+    S5 --> S5c["docs/showcase/index.html"]
+```
+
+The same map with links:
+
+- **Step 1 · Reproduction and failure audit**
+  - Report: [`docs/reports/G02_Step1_report.pdf`](docs/reports/G02_Step1_report.pdf)
+  - Trace audit, diagnostic cases, failure taxonomy, index coverage: [`docs/audit/`](docs/audit/README.md)
+  - Demo notebook: [`notebooks/01_failure_demo.ipynb`](notebooks/01_failure_demo.ipynb) (setup: [`00_setup_reference_system.ipynb`](notebooks/00_setup_reference_system.ipynb))
+- **Step 2 · Benchmark contribution** (10 validated cases, all 9 categories)
+  - Cases: [`benchmark/G02_benchmark.xlsx`](benchmark/G02_benchmark.xlsx)
+  - Validation notes: [`docs/benchmark/`](docs/benchmark/README.md); coverage gaps: [`docs/reports/G02_coverage_gaps.pdf`](docs/reports/G02_coverage_gaps.pdf)
+- **Step 3 · Improvement** (Track A: calibrator on decision-trace signals + self-check, abstention gate)
+  - Track choice: [`docs/reports/G02_Step3_track_onepager.pdf`](docs/reports/G02_Step3_track_onepager.pdf)
+  - Design: [`docs/step3/design.md`](docs/step3/design.md); plain-language summary: [`docs/step3/HANDOVER.md`](docs/step3/HANDOVER.md)
+  - Code: [`src/ours/improvement/`](src/ours/improvement/); runs: [`notebooks/02_step3_runs.ipynb`](notebooks/02_step3_runs.ipynb)
+- **Step 4 · Evaluation, calibration and ablation**
+  - Development benchmark (80 questions × 3 runs): [`results/step3_dev_runs/`](results/step3_dev_runs/) (files listed below)
+  - Held-out test (43 questions × 3 runs): [`results/step3_heldout_test/`](results/step3_heldout_test/)
+    - Phase A, 17 Dec: configuration frozen, baseline and improved outputs with decision traces ([`03_heldout_test.ipynb`](notebooks/03_heldout_test.ipynb))
+    - Phase B, 22 Dec: evaluation with the released reference answers ([`03b_heldout_phaseB_light.ipynb`](notebooks/03b_heldout_phaseB_light.ipynb), [`heldout_results.md`](results/step3_heldout_test/heldout_results.md))
+- **Step 5 · Reflection, deployment readiness and report**
+  - Final report: [`docs/reports/G02_Final_report.pdf`](docs/reports/G02_Final_report.pdf) (source: [`docs/reports/final/`](docs/reports/final/))
+  - AI tool use: [`docs/ai_use_log.md`](docs/ai_use_log.md); contributions: report §9 and the team table below
+  - Project page: [`docs/showcase/index.html`](docs/showcase/index.html)
+
+A checklist from each deliverable in the brief to its location: [`docs/SUBMISSION.md`](docs/SUBMISSION.md).
 
 ### Step 3 result files (`results/step3_dev_runs/`)
 
@@ -60,7 +112,7 @@ Raw runs (every trace, grade and self-check) are in the shared Drive folder `Adv
 ```
 reference/        reference implementation, unchanged (never edit)
 src/ours/         our code: traces/ (audit), benchmark/ (chunk IDs), eval/ (run comparison), improvement/ (Step 3)
-notebooks/        00 setup · 01 failure demo · 02 Step 3 runs · 03 held-out test
+notebooks/        00 setup · 01 failure demo · 02 Step 3 runs · 03 held-out test (Phase A) · 03b held-out evaluation (Phase B)
 tools/            notebook builders and the extra-analysis script
 benchmark/        our submission (G02_benchmark.xlsx) and the instructor's dev set (dev/)
 results/          one folder per run; Step 3 results in step3_dev_runs/, held-out outputs in step3_heldout_test/
