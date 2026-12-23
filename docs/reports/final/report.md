@@ -29,6 +29,17 @@ date: "December 2026 · DRAFT for team review"
 | Reliability score, wrong answer costs 0 (original metric) | 0.467 | 0.487 | no |
 | Reliability score, wrong answer costs 1 | 0.163 | **0.326** | yes |
 
+**Held-out test** (43 new questions × 3 runs; configuration frozen before release and applied once; paired 95% intervals over test questions; details in §5.8):
+
+| Held-out test (43 questions × 3 runs) | Reference system | With our mechanism | Clear effect? |
+|---|---|---|---|
+| Confidence ranks answers (AUROC ↑) | 0.58 | **0.78** | no (interval includes 0) |
+| Confidence is honest (ECE ↓) | 0.26 | **0.15** | no |
+| Risk over all coverage levels (AURC ↓) | 0.31 | **0.18** | yes |
+| Unsafe answers per run ↓ | 4.3 | **3.3** | no (borderline) |
+| Reliability score, wrong answer costs 0 (original metric) | 0.554 | 0.562 | no |
+| Reliability score, wrong answer costs 1 | 0.287 | **0.457** | yes vs the reference confidence; borderline vs the system as is |
+
 **Main messages.**
 
 1. The mechanism makes the system *trustworthy* rather than *more accurate*. Its confidence now means something, and it stays quiet where it should.
@@ -37,7 +48,7 @@ date: "December 2026 · DRAFT for team review"
 4. **Honest limits:**
    - A gate cannot fix wrong answers on answerable questions.
    - Ambiguous questions need better ambiguity detection; our clarify-branch attempt showed this.
-   - The held-out test is pending, with the protocol fixed in advance.
+   - On the 43 held-out questions every effect points the same way as on the development benchmark, but with this few questions most intervals include 0 (§5.8).
 
 # 1. Task and approach
 
@@ -223,9 +234,26 @@ The labels are usable but noisy. The noise affects all configurations equally, s
 
 The calibrator and τ are fitted **once** on all development runs. The unchanged system then answers the 43 test questions three times, and the mechanism is applied **once**. Nothing is tuned on the test set, and nothing is re-run to choose results. We report the c = 0 and c = 1 tables with intervals over test questions.
 
-The procedure is a ready-to-run notebook (`notebooks/03_heldout_test.ipynb`), tested end to end on simulated data.
+Phase A (outputs, 17 Dec) ran in `notebooks/03_heldout_test.ipynb`. Phase B (grading and evaluation, 22 Dec) ran in `notebooks/03b_heldout_phaseB_light.ipynb` on exactly the submitted outputs (`results/step3_heldout_test/`). It uses the same code and the same judge call. Before grading it checks that `frozen.json` is the submitted file (SHA-256) and that refitting on the 314 development rows gives the frozen τ = 0.125. The 76 answers that needed grading were graded once.
 
-*[Held-out results: to be added when the instructor releases the test set.]*
+| Held-out test (43 questions × 3 runs) | ECE ↓ | AUROC ↑ | AURC ↓ | Unsafe / run ↓ | Good withheld / run | Reliability, c = 0 ↑ | Reliability, c = 1 ↑ |
+|---|---|---|---|---|---|---|---|
+| A0 · system as is | – | – | – | 4.33 | – | 0.554 | 0.287 |
+| A1 · reference confidence + gate | 0.256 | 0.581 | 0.314 | 4.33 | 0 | 0.554 | 0.233 |
+| B1 · self-check alone + gate | 0.156 | 0.826 | 0.179 | 1.33 | 0.67 | 0.609 | 0.442 |
+| A6 · full mechanism | 0.146 | 0.783 | 0.180 | 3.33 | 0.67 | 0.562 | 0.457 |
+
+At c = 1 the threshold is re-chosen on the development runs for that cost; unsafe and withheld answers in the table are for c = 0.
+
+- **Same direction as on the development benchmark.** Ranking improves (AUROC 0.58 → 0.78) and the risk over all coverage levels falls (AURC 0.31 → 0.18, paired interval [−0.28, −0.00]). Unsafe answers fall from 4.3 to 3.3 per run.
+- **But the test set is small.** With 43 questions most intervals include 0: AUROC [−0.06, +0.48], ECE [−0.28, +0.12], unsafe answers [−3.0, 0.0], and the original reliability score barely moves (0.554 → 0.562, [−0.04, +0.05]).
+- **Once a wrong answer costs something, the effect is clear again.** At c = 1 the score rises from 0.287 to 0.457: clear against the reference confidence with the same gate ([+0.12, +0.34]), borderline against the system as is ([0.00, +0.36]). Unsafe answers fall to 0 per run ([−8.3, −1.0]). The price, as on dev, is caution: about 8 good or partial answers withheld per run.
+- **Without our own three questions** (G02-003, -004, -010) the picture is the same: AUROC 0.78, unsafe 4.3 → 3.3, and at c = 1 the gain over the system as is becomes clear ([+0.02, +0.43]).
+- **Calibration is weaker than on dev** (ECE 0.15 vs 0.08). The test set differs from the dev set (the reference system scores 0.554 here vs 0.467 on dev), and the calibrator was fitted on dev only.
+- **The self-check alone did at least as well here** (B1: AUROC 0.83, 1.3 unsafe answers per run). On the development benchmark the full mechanism was clearly better at every coverage level (AURC 0.32 vs 0.46). With 43 questions we cannot separate the two; the simpler variant is a serious alternative.
+- **By category.** Insufficient evidence improves most (unsafe answers 3.3 → 2.3 per run at c = 0, → 0 at c = 1). The cost shows on one false-premise question: in two of three runs the system's answer was correct, and the gate withheld it.
+
+Full tables (both costs, with and without our own questions): `results/step3_heldout_test/heldout_results.md`. The per-category tables are kept out of the public repository, because together with the public test questions they would hint at the private labels.
 
 # 6. Worked examples (real runs, development benchmark)
 
@@ -266,7 +294,7 @@ The profiler did not flag the question as ambiguous. Better ambiguity detection 
 - **Coverage vs risk.** Every abstention can cost a good answer. We report both sides and give operating points (§5.4).
 - **Small data.** The study covers 80 + 25 questions over 3 runs, so folds and bootstrap are grouped. τ is chosen on in-sample fold predictions but was stable. Dev and original questions are fitted together and reported separately.
 - **Label noise and model overlap.** The labels come from an LLM judge (§5.7), and four original labels are wrong by design. The self-check and the judge share a model family; we checked this and found it does not drive the result.
-- **Generalisation.** The held-out test is pending (§5.8).
+- **Generalisation.** On the 43 held-out questions the effects keep their direction, but only AURC and, once wrong answers cost something, the unsafe answers and the end-to-end score against the reference confidence are clear (§5.8). More test questions would be needed to confirm the rest.
 
 # 8. Reflection
 
@@ -290,7 +318,7 @@ The profiler did not flag the question as ambiguous. Better ambiguity detection 
 |---|---|
 | Divya Shori | Repository and workflow; Colab setup and reproduction; Step 1 audit and report; Step 2 benchmark draft, coverage gaps, validation of cases 001–005; Step 3 mechanism, evaluation code, runs, robustness and cost-sensitivity analyses, baselines, clarify-branch extension, held-out protocol, notebook and test runs; second rating in the judge check; final report |
 | Faranak Rahimi | Step 3: Independently evaluated 20 LLM-judge verdicts and documented the results in Google Drive and GitHub. |
-| Hanieh Jebeli | Validation of benchmark cases 006–014; benchmark submission and fix of the completeness-check formulas in G02_benchmark.xlsx; improvement-track one-pager (Track A vs B, LaTeX); Q&A slides and speaker notes, presented the Q&A on 3 Dec; review of the Step 3 code and design (question families, calibration-vs-ranking framing) |
+| Hanieh Jebeli | Validation of benchmark cases 006–014; benchmark submission and fix of the completeness-check formulas in G02_benchmark.xlsx; improvement-track one-pager (Track A vs B, LaTeX); Q&A slides and speaker notes, presented the Q&A on 3 Dec; review of the Step 3 code and design (question families, calibration-vs-ranking framing); held-out test Phase B: grading and final evaluation (notebook 03b) |
 
 # 10. AI tool use statement
 
@@ -311,5 +339,5 @@ Inside the system, LLMs are part of the method: the reference system's own model
 | Step 3 design and code | `docs/step3/design.md`, `src/ours/improvement/`, `notebooks/02_step3_runs.ipynb` |
 | Step 3 results | `results/step3_dev_runs/`: `step3_results.md` (main), `robustness_family10.md`, `extras.md` (cost sensitivity, baselines, coefficients, self-check check), `clarify_branch.md`, `diagnostics.md` |
 | Judge check | `docs/step3/judge_check.md`, `results/step3_dev_runs/judge_check.csv` |
-| Held-out test | `notebooks/03_heldout_test.ipynb` (protocol in its first cell) |
+| Held-out test | `notebooks/03_heldout_test.ipynb` (protocol, Phase A outputs), `notebooks/03b_heldout_phaseB_light.ipynb` (Phase B grading and evaluation), `results/step3_heldout_test/` (submitted outputs, `heldout_results.md`) |
 | Raw runs (traces, grades, self-checks) | shared Drive folder `AdvGenAI/step3/run1–run3` |
